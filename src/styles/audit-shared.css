@@ -40,7 +40,9 @@ html .cs-nav {
   max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); overflow-y: auto; overscroll-behavior: contain;
   padding-inline: 4px 6px; scrollbar-width: thin;
 }
-html .cs-nav__link { align-items: center; min-height: 32px; padding-block: 6px; }
+html .cs-nav__link { align-items: center; min-height: 44px; padding-block: 6px; }
+html .btn { min-height: 44px; }
+.renewly-screen-entry__note { max-width: 68ch; border-radius: 14px; }
 @media (pointer: coarse) {
   html .cs-nav__link { min-height: 44px; }
 }

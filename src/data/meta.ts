@@ -10,9 +10,9 @@ export interface RouteMetaInfo {
 }
 
 const HOME: RouteMetaInfo = {
-  title: `UX/UI Product Designer | ${SITE_NAME}`,
+  title: `Senior UX Designer | ${SITE_NAME}`,
   description:
-    'Vijaya Chandra Jonnadula (Vijay), UX/UI product designer in Hyderabad, India. Product case studies, working prototypes, design systems and an AI-assisted workflow where the design judgement stays human.',
+    'Vijay is a Senior UX Designer at ValGenesis, based in Hyderabad. He designs and builds: case studies, working React prototypes and design systems.',
 };
 
 const ASK: RouteMetaInfo = {

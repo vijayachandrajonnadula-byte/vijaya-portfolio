@@ -180,3 +180,6 @@ html[data-page='case'] .cd-btn-primary { background: var(--cs-wf-blue); }
 html[data-page='case'] .cd-add-link { color: var(--cs-wf-blue); }html[data-page='case'] [style*='color: rgb(156, 163, 175)'] { color: #5b6472 !important; }
 html[data-page='case'] [style*='color: rgb(107, 114, 128)'] { color: #4b5563 !important; }
 html[data-page='case'] [style*='color: rgb(27, 122, 255)'][style*='border-bottom'] { color: var(--cs-wf-blue) !important; }html[data-page='case'] .afs-feature-tree__item--active { color: #b92f10; }
+
+/* these pages are light only, so scrollbars and browser controls must be light too */
+html[data-page='case'], html[data-page='case'][data-theme='dark'] { color-scheme: light; }

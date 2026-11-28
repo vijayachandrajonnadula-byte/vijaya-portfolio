@@ -211,7 +211,7 @@ export default function PulseCaseStudyPage() {
               { step: '05', kicker: 'Recipe', title: 'Dashboard', body: 'KPI cards, charts with legends, trend lines in table cells and an empty state for empty widgets.' },
             ]} />
             <h3 className="pk-h3">What one intent looks like</h3>
-            <pre className="pk-code" tabIndex={0} aria-label="Example intent"><code>{intentExample}</code></pre>
+            <pre className="pk-code" tabIndex={0} role="region" aria-label="Example intent"><code>{intentExample}</code></pre>
           </Sec>
 
           {/* 09 */}
