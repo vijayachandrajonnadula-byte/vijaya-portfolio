@@ -55,7 +55,7 @@ export default function CareSyncCaseStudyPage() {
           prototypeUrlLabel={`${URL}/shift-briefing`}
           statusLabel="Working prototype"
           myPart="Product framing, UX/UI and visual design, and the React build. AI tools helped with implementation. The clinical framing, colour rules and review were mine."
-          outcome="A live prototype on mock data, with eight connected screens in the sidebar and a patient profile. It has not been tested with practising clinicians, and four screens still clip content at 390px."
+          outcome="A live prototype on mock data, with eight connected screens in the sidebar and a patient profile. It has not been tested with practising clinicians."
         />
 
         <div className="cs-layout">

@@ -6,7 +6,7 @@
 
   /* ---------- arrivals ---------- */
   .mo-pic { clip-path: inset(0 0 100% 0 round 12px); }
-  .mo-pic.mo-in { clip-path: inset(-60px -60px -60px -60px); transition: clip-path 0.9s var(--mo-ease); }
+  .mo-pic.mo-in { clip-path: inset(-60px -60px -60px -60px); transition: clip-path 0.35s var(--mo-ease); }
   .mo-row { opacity: 0; translate: 0 14px; }
   .mo-row.mo-in {
     opacity: 1; translate: 0 0;
@@ -17,10 +17,9 @@
   html .btn-c, html .case-study-page .btn { transition: translate 0.25s var(--mo-ease), scale 0.15s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease; }
   html .btn-c:active, html .case-study-page .btn:active { scale: 0.97; }
 
-  .wk-frame, .wk-mini__vis { transition: translate 0.5s var(--mo-ease), box-shadow 0.5s var(--mo-ease), clip-path 0.9s var(--mo-ease); }
+  .wk-frame, .wk-mini__vis { transition: translate 0.5s var(--mo-ease), box-shadow 0.5s var(--mo-ease), clip-path 0.35s var(--mo-ease); }
   .wk-frame .gv__video, .wk-mini__vis .gv__video { transition: scale 0.8s var(--mo-ease); }
   .link-q svg, .wk-cta svg, .contact__links a span { transition: translate 0.3s var(--mo-ease); }
-  .jobs li { transition: opacity 0.5s var(--mo-ease), translate 0.6s var(--mo-ease), background-color 0.25s ease; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -29,7 +28,6 @@
   .wk-row2:hover .gv__video, .wk-mini:hover .gv__video { scale: 1.025; }
   .link-q:hover svg, .wk-row2:hover .wk-cta svg, .wk-mini:hover .wk-cta svg { translate: 5px 0; }
   .contact__links a:hover span { translate: -6px 0; }
-  .jobs li:hover { background: color-mix(in srgb, var(--c-ink) 5%, transparent); }
 }
 
 /* ---------- Clay ---------- */

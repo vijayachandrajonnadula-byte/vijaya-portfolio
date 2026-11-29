@@ -279,7 +279,7 @@ export default function RenewlyCaseStudyPage() {
                   <span className="renewly-ds-btn renewly-ds-btn--secondary">Request changes</span>
                   <span className="renewly-ds-btn renewly-ds-btn--outline">View details</span>
                   <span className="renewly-ds-btn renewly-ds-btn--destructive">Mark for cancellation</span>
-                  <span className="renewly-ds-btn renewly-ds-btn--disabled">Unavailable</span>
+                  <button type="button" className="renewly-ds-btn renewly-ds-btn--disabled" disabled>Unavailable</button>
                 </div>
               </div>
 

@@ -3,9 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { useCalm } from '../../lib/calm';
 import '../../styles/motion.css';
 
-/** Pictures wipe into place; list rows follow one another. */
+/** Pictures wipe into place; case study cards follow one another. */
 const PICTURES = '.wk-frame, .wk-mini__vis, .ab-photo, .af-shot, .af-wf__frame, .renewly-wireframe-frame, .pk-lead .pk-panel__frame, .aud-screen__frame, .illus-portrait-card, .illus-artwork-card';
-const ROWS = '.jobs li, .contact__links li, .ab-about__text .el-spec > *, .iteration-card, .tech-stack-card, .af-phase, .wf-ci-card';
+const ROWS = '.iteration-card, .tech-stack-card, .af-phase, .wf-ci-card';
 
 /**
  * One-time arrivals. Everything is visible by default: only elements that are still below the screen are marked as
@@ -26,7 +26,7 @@ export default function Reveals() {
     // Anything already above the line (a jump link can skip it) is released too.
     const release = () => {
       raf = 0;
-      const line = window.innerHeight * 0.92;
+      const line = window.innerHeight * 1.1; // just before it scrolls into view
       waiting.forEach(el => {
         if (el.getBoundingClientRect().top > line) return;
         el.classList.add('mo-in');

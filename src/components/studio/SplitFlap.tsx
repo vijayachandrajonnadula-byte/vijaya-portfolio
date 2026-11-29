@@ -78,7 +78,7 @@ export default function SplitFlap() {
   const targets = armed ? targetsFor(line) : blank.current;
 
   useEffect(() => {
-    const t = window.setTimeout(() => setArmed(true), calm ? 0 : 450);
+    const t = window.setTimeout(() => setArmed(true), calm ? 0 : 60);
     return () => window.clearTimeout(t);
   }, [calm]);
 
@@ -95,7 +95,7 @@ export default function SplitFlap() {
         <span className="sf__grid" aria-hidden="true">
           {targets.map((ch, i) => {
             const r = Math.floor(i / COLS), c = i % COLS;
-            return <Cell key={i} target={ch} delay={c * 34 + r * 70 + ((i * 37) % 90)} accent={r === BOARD_LINES[line].accent} calm={calm} />;
+            return <Cell key={i} target={ch} delay={c * 16 + r * 36 + ((i * 37) % 40)} accent={r === BOARD_LINES[line].accent} calm={calm} />;
           })}
         </span>
       </button>
