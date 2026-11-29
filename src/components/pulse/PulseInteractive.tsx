@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { arrowKeys } from '../../lib/arrowKeys';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { Panel } from './PulseKit';
 import type { Slot } from '../../data/pulseImages';
@@ -27,10 +28,10 @@ export function TokenExplorer() {
 
   return (
     <div className="ix ix--dark">
-      <div className="ix__tabs" role="tablist" aria-label="Token groups">
+      <div className="ix__tabs" role="tablist" aria-label="Token groups" onKeyDown={arrowKeys}>
         <LayoutGroup id="tx-tabs">
           {tabs.map(t => (
-            <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'is-on' : undefined} onClick={() => setTab(t)}>
+            <button key={t} type="button" role="tab" aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className={tab === t ? 'is-on' : undefined} onClick={() => setTab(t)}>
               {tab === t && <motion.span layoutId="tx-pill" className="ix__pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
               <span>{t}</span>
             </button>
@@ -38,7 +39,7 @@ export function TokenExplorer() {
         </LayoutGroup>
       </div>
 
-      <div className="ix__stage ix__stage--tx" role="tabpanel">
+      <div className="ix__stage ix__stage--tx" role="tabpanel" aria-label={tab}>
         <AnimatePresence mode="wait">
           <motion.div key={tab} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
             {tab === 'Type' && (
@@ -187,10 +188,10 @@ export function AtomicBuilder({ counts }: { counts: { atoms: number; molecules: 
   return (
     <div className="ix ab">
       <div className="ab__side">
-        <div role="radiogroup" aria-label="Level"><ol>
+        <div role="radiogroup" aria-label="Level" onKeyDown={arrowKeys}><ol>
           {levels.map((l, i) => (
             <li key={l.name}>
-              <button type="button" role="radio" aria-checked={lv === i + 1} className={lv >= i + 1 ? 'is-on' : undefined} onClick={() => { setPlaying(false); setLv(i + 1); }}>
+              <button type="button" role="radio" aria-checked={lv === i + 1} tabIndex={Math.max(1, lv) === i + 1 ? 0 : -1} className={lv >= i + 1 ? 'is-on' : undefined} onClick={() => { setPlaying(false); setLv(i + 1); }}>
                 <b>{String(i + 1).padStart(2, '0')}</b>
                 <span>{l.name}</span>
                 {l.n > 0 && <em>{l.n}</em>}
@@ -266,10 +267,10 @@ export function IntentChooser() {
   const cur = intents[i] ?? intents[0]!;
   return (
     <div className="ix in">
-      <div className="in__cues" role="radiogroup" aria-label="What is on the screen?">
+      <div className="in__cues" role="radiogroup" aria-label="What is on the screen?" onKeyDown={arrowKeys}>
         <p className="in__h">What is on the screen?</p>
         {intents.map((it, k) => (
-          <button key={it.cue} type="button" role="radio" aria-checked={i === k} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>{it.cue}</button>
+          <button key={it.cue} type="button" role="radio" aria-checked={i === k} tabIndex={i === k ? 0 : -1} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>{it.cue}</button>
         ))}
       </div>
       <div className="in__out" aria-live="polite">
@@ -392,9 +393,9 @@ export function AssistantCompare({ intents, templates }: { intents: number; temp
     <div className="ix ac">
       <div className="ac__head">
         <p className="ac__prompt"><span>Request</span> Build a list page with a status column</p>
-        <div className="pg__seg" role="radiogroup" aria-label="Which setup">
-          <button type="button" role="radio" aria-checked={!after} className={!after ? 'is-on' : undefined} onClick={() => setAfter(false)}>Before</button>
-          <button type="button" role="radio" aria-checked={after} className={after ? 'is-on' : undefined} onClick={() => setAfter(true)}>After</button>
+        <div className="pg__seg" role="radiogroup" aria-label="Which setup" onKeyDown={arrowKeys}>
+          <button type="button" role="radio" aria-checked={!after} tabIndex={!after ? 0 : -1} className={!after ? 'is-on' : undefined} onClick={() => setAfter(false)}>Before</button>
+          <button type="button" role="radio" aria-checked={after} tabIndex={after ? 0 : -1} className={after ? 'is-on' : undefined} onClick={() => setAfter(true)}>After</button>
         </div>
       </div>
       <AnimatePresence mode="wait">
@@ -424,17 +425,17 @@ export function ScreenShowcase({ screens }: { screens: { name: string; slot: Slo
   const cur = screens[i] ?? screens[0]!;
   return (
     <div className="ss">
-      <div className="ss__tabs" role="tablist" aria-label="Screens built from the system">
+      <div className="ss__tabs" role="tablist" aria-label="Screens built from the system" onKeyDown={arrowKeys}>
         <LayoutGroup id="ss-tabs">
           {screens.map((s, k) => (
-            <button key={s.name} type="button" role="tab" aria-selected={i === k} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>
+            <button key={s.name} type="button" role="tab" aria-selected={i === k} tabIndex={i === k ? 0 : -1} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>
               {i === k && <motion.span layoutId="ss-pill" className="ss__pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
               <span>{s.name}</span>
             </button>
           ))}
         </LayoutGroup>
       </div>
-      <div role="tabpanel">
+      <div role="tabpanel" aria-label={cur.name}>
         <AnimatePresence mode="wait">
           <motion.div key={cur.name} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE }}>
             <Panel slot={cur.slot} />
@@ -456,7 +457,7 @@ export function LayersDiagram({ layers }: { layers: { name: string; body: string
   const kind = (k: number) => (k === 0 || k === layers.length - 1 ? 'Control' : 'Knowledge');
   return (
     <div className="ix ld">
-      <div role="radiogroup" aria-label="Layers an assistant reads"><ol className="ld__stack">
+      <div role="radiogroup" aria-label="Layers an assistant reads" onKeyDown={arrowKeys}><ol className="ld__stack">
         {layers.map((l, k) => (
           <motion.li
             key={l.name}
@@ -465,7 +466,7 @@ export function LayersDiagram({ layers }: { layers: { name: string; body: string
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, ease: EASE, delay: k * 0.08 }}
           >
-            <button type="button" role="radio" aria-checked={i === k} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)} onMouseEnter={() => setI(k)} onFocus={() => setI(k)}>
+            <button type="button" role="radio" aria-checked={i === k} tabIndex={i === k ? 0 : -1} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)} onMouseEnter={() => setI(k)} onFocus={() => setI(k)}>
               <b>{String(k + 1).padStart(2, '0')}</b>
               <span>{l.name}</span>
               <em>{kind(k)}</em>
@@ -554,9 +555,9 @@ export function CodePanel() {
   return (
     <div className="ix cp">
       <div className="cp__bar">
-        <div className="pg__seg" role="tablist" aria-label="Code">
-          <button type="button" role="tab" aria-selected={tab === 'page'} className={tab === 'page' ? 'is-on' : undefined} onClick={() => setTab('page')}>A page</button>
-          <button type="button" role="tab" aria-selected={tab === 'rule'} className={tab === 'rule' ? 'is-on' : undefined} onClick={() => setTab('rule')}>The rule that guards it</button>
+        <div className="pg__seg" role="tablist" aria-label="Code" onKeyDown={arrowKeys}>
+          <button type="button" role="tab" aria-selected={tab === 'page'} tabIndex={tab === 'page' ? 0 : -1} className={tab === 'page' ? 'is-on' : undefined} onClick={() => setTab('page')}>A page</button>
+          <button type="button" role="tab" aria-selected={tab === 'rule'} tabIndex={tab === 'rule' ? 0 : -1} className={tab === 'rule' ? 'is-on' : undefined} onClick={() => setTab('rule')}>The rule that guards it</button>
         </div>
         <button type="button" className="cp__copy" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       </div>

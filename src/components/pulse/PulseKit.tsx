@@ -177,7 +177,7 @@ export function Timeline({ steps }: { steps: { title: string; body: string; tag?
       <ol className="pk-list">
       {steps.map((s, i) => (
         <TrackItem key={s.title} className="pk-time__item">
-          <span className="pk-time__dot">{String(i + 1).padStart(2, '0')}</span>
+          <span className="pk-time__dot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div>
             <h3>{s.title}</h3>
             {s.body && <p>{s.body}</p>}

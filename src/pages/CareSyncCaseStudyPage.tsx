@@ -134,14 +134,14 @@ export default function CareSyncCaseStudyPage() {
 
               <h3 className="cs-section__subtitle">Clinician flow</h3>
               <p className="cs-section__body">{cs.userJourneyDescription}</p>
-              <div className="journey-flow">
+              <ol className="journey-flow" role="list">
                 {cs.userJourneySteps.map((step, i) => (
-                  <div key={step} className="journey-flow__step">
+                  <li key={step} className="journey-flow__step">
                     <span className="journey-flow__label">{step}</span>
                     {i < cs.userJourneySteps.length - 1 && <span className="journey-flow__arrow" aria-hidden="true">&#x2192;</span>}
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
 
               <h3 className="cs-section__subtitle">Information architecture</h3>
               <p className="cs-section__body">{cs.iaDescription}</p>

@@ -24,6 +24,14 @@ html:has(:focus-visible) .guide:not(:focus-within) { opacity: 0; pointer-events:
 }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 
+/* step lists: show the order, and point the way the steps actually run */
+html ol.journey-flow { list-style: none; }
+html .af-diagram__steps { list-style: decimal; }
+@media (max-width: 768px) {
+  html .journey-flow__step { flex-direction: column; align-items: flex-start; }
+  html .journey-flow__arrow { rotate: 90deg; margin-left: var(--space-5); }
+}
+
 /* the new Résumé link has to fit a narrow phone */
 @media (max-width: 480px) { html .nav__link { padding: 0 6px; min-width: 44px; justify-content: center; font-size: 0.875rem; } html .nav__pill { gap: 0; } }
 @media (max-width: 360px) { html .nav__mark { display: none; } html .nav__link { padding: 0 2px; font-size: 0.8125rem; } }

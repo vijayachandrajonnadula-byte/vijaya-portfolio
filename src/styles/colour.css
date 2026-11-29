@@ -41,3 +41,6 @@ html .in__not span { color: var(--c-clay-ink); }
 /* this button sits on a dark code panel in both themes */
 html .cp__copy { color: #b4ccff; }
 html .hs__r.is-on { background: rgba(30, 58, 110, 0.12); }
+
+/* step numbers on the accent: the older rules set near-black text, which vanished on navy */
+html .pk-time__item.is-on .pk-time__dot, html .pk-layers__item.is-on .pk-layers__n, html .fd__step--out i { color: var(--c-bg); }
