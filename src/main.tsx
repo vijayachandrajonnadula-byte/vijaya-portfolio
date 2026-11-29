@@ -6,6 +6,7 @@ import './styles/modern.css';
 import './styles/site.css';
 import './styles/case.css';
 import App from './App';
+import './styles/colour.css'; // last: overrides the colour tokens above
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

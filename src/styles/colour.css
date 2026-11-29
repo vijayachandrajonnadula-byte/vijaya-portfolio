@@ -1,0 +1,43 @@
+/* Colours chosen 2026-11-29: no cream, peach or orange. Near-black hero and navy chapters stay; light surfaces are white
+   and light grey; navy is the accent on light, pale blue on dark. `--c-clay` is the old name of the small accent.
+   Delete this file and its import in main.tsx to return to the previous colours. */
+
+html[data-theme='light'], html[data-theme='light'] .band--clay, html[data-page='case'], html[data-page='case'][data-theme='dark'] {
+  --c-bg: #ffffff; --c-tile: #f4f4f5; --c-tile2: #e9e9ec; --c-obj: #ffffff; --c-line: #e4e4e7;
+  --c-ink: #141416; --c-ink2: #46464d; --c-mute: #46464d;
+  --c-accent: #1e3a6e; --c-accent-ink: #ffffff; --c-clay: #1e3a6e; --c-clay-ink: #1e3a6e;
+  --c-glow: transparent; --c-pill: rgba(255, 255, 255, 0.94);
+}
+html[data-theme='light'] .band--clay { background: #f4f4f5; --c-tile: #ffffff; }
+
+html[data-theme='dark'] { --c-clay: #b4ccff; --c-clay-ink: #cdddff; --c-glow: transparent; }
+html[data-theme='dark'] .band--clay {
+  --c-bg: #1b1b1e; --c-tile: #242428; --c-tile2: #2c2c31; --c-obj: #242428; --c-line: #38383e;
+  --c-ink: #f3f3f5; --c-ink2: #c9c9cf; --c-mute: #b8b8bf; --c-accent: #b4ccff; --c-accent-ink: #0f1b3d; --c-clay: #b4ccff; --c-clay-ink: #cdddff;
+  background: #1b1b1e;
+}
+
+html .band--ink, html main.home + .site-foot { --c-clay: #b4ccff; --c-clay-ink: #cdddff; --c-glow: transparent; }
+html .hhero { --h-clay: #b4ccff; }
+html .sf:hover { box-shadow: 0 0 0 1px rgba(180, 204, 255, 0.4) inset; }
+html .rx__dot[aria-current='true']::before { box-shadow: none; }
+
+/* older case studies */
+html[data-page='case'] { --color-accent: #1e3a6e; --color-accent-hover: #15294f; --color-accent-light: #eef2fb; }
+html .case-study-page .btn:not(.btn--secondary) { background: #1e3a6e; border-color: #1e3a6e; color: #ffffff; }
+html .case-study-page .cs-hero .btn:not(.btn--secondary) { background: #ffffff; border-color: #ffffff; color: #141416; }
+html .cs-nav__rail-fill { background: #1e3a6e; }
+html .limitations-item__arrow, html .journey-flow__arrow, html .rqa-card__breakpoint, html .aud-decision__basis,
+html .afs-user-card__type, html .case-study-page summary, html .wf-why-callout__icon, html .wf-human-led-badge__label,
+html .cs-question-item__bullet, html .afs-highlight-callout__arrow { color: #1e3a6e; }
+html .wf-activities__dot, html .afs-user-card__task-dot { background: #1e3a6e; }
+html .next-project__card::before { background: radial-gradient(closest-side, rgba(180, 204, 255, 0.3), transparent); }
+
+/* the remaining orange in older rules */
+html[data-page='case'] { --orange: #1e3a6e; --orange-btn: #1e3a6e; }
+html[data-page='case'] .afs-feature-tree__item--active { color: #1e3a6e; }
+html .ab__el--panel span { color: #1e3a6e; }
+html .in__not span { color: var(--c-clay-ink); }
+/* this button sits on a dark code panel in both themes */
+html .cp__copy { color: #b4ccff; }
+html .hs__r.is-on { background: rgba(30, 58, 110, 0.12); }
