@@ -5,7 +5,7 @@ import '../../styles/motion.css';
 
 /** Pictures wipe into place; case study cards follow one another. */
 const PICTURES = '.wk-frame, .wk-mini__vis, .ab-photo, .af-shot, .af-wf__frame, .renewly-wireframe-frame, .pk-lead .pk-panel__frame, .aud-screen__frame, .illus-portrait-card, .illus-artwork-card';
-const ROWS = '.iteration-card, .tech-stack-card, .af-phase, .wf-ci-card';
+const ROWS = '.gr, .iteration-card, .tech-stack-card, .af-phase, .wf-ci-card';
 
 /**
  * One-time arrivals. Everything is visible by default: only elements that are still below the screen are marked as
