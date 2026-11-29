@@ -1,0 +1,54 @@
+/* Subtle motion. Two kinds only: things arriving once (Reveals.tsx), and things answering the visitor. Plus Clay's
+   idle antenna. Everything here is off under reduced motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --mo-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* ---------- arrivals ---------- */
+  .mo-pic { clip-path: inset(0 0 100% 0 round 12px); }
+  .mo-pic.mo-in { clip-path: inset(-60px -60px -60px -60px); transition: clip-path 0.9s var(--mo-ease); }
+  .mo-row { opacity: 0; translate: 0 14px; }
+  .mo-row.mo-in {
+    opacity: 1; translate: 0 0;
+    transition: opacity 0.5s var(--mo-ease) calc(var(--mo-i, 0) * 60ms), translate 0.6s var(--mo-ease) calc(var(--mo-i, 0) * 60ms);
+  }
+
+  /* ---------- answering the pointer and keyboard ---------- */
+  html .btn-c, html .case-study-page .btn { transition: translate 0.25s var(--mo-ease), scale 0.15s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease; }
+  html .btn-c:active, html .case-study-page .btn:active { scale: 0.97; }
+
+  .wk-frame, .wk-mini__vis { transition: translate 0.5s var(--mo-ease), box-shadow 0.5s var(--mo-ease), clip-path 0.9s var(--mo-ease); }
+  .wk-frame .gv__video, .wk-mini__vis .gv__video { transition: scale 0.8s var(--mo-ease); }
+  .link-q svg, .wk-cta svg, .contact__links a span { transition: translate 0.3s var(--mo-ease); }
+  .jobs li { transition: opacity 0.5s var(--mo-ease), translate 0.6s var(--mo-ease), background-color 0.25s ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html .btn-c:hover, html .case-study-page .btn:hover { translate: 0 -2px; }
+  .wk-row2:hover .wk-frame, .wk-mini:hover .wk-mini__vis { translate: 0 -6px; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, 0.6); }
+  .wk-row2:hover .gv__video, .wk-mini:hover .gv__video { scale: 1.025; }
+  .link-q:hover svg, .wk-row2:hover .wk-cta svg, .wk-mini:hover .wk-cta svg { translate: 5px 0; }
+  .contact__links a:hover span { translate: -6px 0; }
+  .jobs li:hover { background: color-mix(in srgb, var(--c-ink) 5%, transparent); }
+}
+
+/* ---------- Clay ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* the antenna sways a little, then settles */
+  .clay__ant { transform-box: fill-box; transform-origin: 50% 100%; animation: mo-ant 5s ease-in-out infinite; }
+  .clay__ant circle { animation: mo-bulb 2.5s ease-in-out infinite; }
+  .clay[data-paused='true'] .clay__ant, .clay[data-paused='true'] .clay__ant circle { animation-play-state: paused; }
+  .clay { transition: translate 0.35s cubic-bezier(0.34, 1.5, 0.64, 1); }
+  .clay__eye rect { transform-box: fill-box; transform-origin: center; transition: scale 0.2s ease; }
+}
+
+/* hovering (or focusing) the Ask button, or Clay himself: a hop, a wave and happy eyes */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .guide__btn:hover .clay, .guide__btn:focus-visible .clay, .clay:hover { translate: 0 -4px; }
+  .guide__btn:hover .clay__arm--r, .guide__btn:focus-visible .clay__arm--r, .clay:hover .clay__arm--r { animation: mo-wave 0.45s ease-in-out 3 alternate; }
+  .guide__btn:hover .clay__eye rect, .clay:hover .clay__eye rect { scale: 1 0.45; }
+}
+
+@keyframes mo-ant { 0%, 70%, 100% { rotate: 0deg; } 76% { rotate: 9deg; } 82% { rotate: -7deg; } 88% { rotate: 4deg; } 94% { rotate: -2deg; } }
+@keyframes mo-bulb { 0%, 100% { fill: #b4ccff; } 50% { fill: #ffffff; } }
+@keyframes mo-wave { from { transform: rotate(-130deg); } to { transform: rotate(-165deg); } }

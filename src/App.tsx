@@ -18,6 +18,7 @@ import Guide from './components/studio/Guide';
 import SmoothScroll from './components/motion/SmoothScroll';
 import ScrollProgress from './components/motion/ScrollProgress';
 import CursorLabel from './components/motion/CursorLabel';
+import Reveals from './components/motion/Reveals';
 import { getRouteMeta } from './data/meta';
 import './styles/a11y.css';
 
@@ -162,6 +163,7 @@ export default function App() {
       <SmoothScroll />
       <ScrollProgress />
       <CursorLabel />
+      <Reveals />
       <RouteFade>
       <Routes>
         <Route path="/" element={<HomePage />} />
