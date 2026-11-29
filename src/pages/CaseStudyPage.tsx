@@ -14,12 +14,20 @@ import { riversideCaseStudy as cs } from '../data/caseStudies';
 import '../styles/audit-riverside.css';
 
 const navItems = [
+  { id: 'snapshot', label: 'Project snapshot' },
   { id: 'overview', label: 'Overview' },
-  { id: 'flow', label: 'Flow and wireframes' },
-  { id: 'decisions', label: 'Decisions' },
-  { id: 'screens', label: 'Screens' },
-  { id: 'iterations', label: 'What I changed' },
-  { id: 'limits', label: 'Limits' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'goals', label: 'Goals' },
+  { id: 'research', label: 'Assumptions' },
+  { id: 'early-structure', label: 'Early structure' },
+  { id: 'decisions', label: 'Key UX decisions' },
+  { id: 'design-system', label: 'Design system' },
+  { id: 'screenshots', label: 'Desktop screens' },
+  { id: 'mobile-screens', label: 'Mobile screens' },
+  { id: 'ai-workflow', label: 'AI-assisted workflow' },
+  { id: 'iterations', label: 'Testing and iterations' },
+  { id: 'details', label: 'Details' },
+  { id: 'reflection', label: 'Reflection' },
 ];
 
 const URL = 'hospital-booking-portfolio.vercel.app';
@@ -39,23 +47,67 @@ export default function CaseStudyPage() {
           heroImageAlt="Riverside General homepage: a booking headline, a search bar, and a card of today's appointments"
           prototypeUrlLabel={URL}
           statusLabel="Working prototype"
-          myPart="UX/UI design and the React build. AI tools helped; the decisions were mine."
-          outcome="A live prototype that works end to end on mock data. Not tested with patients."
+          myPart="UX/UI design, product framing and the React prototype build. AI tools helped with exploration and implementation; the decisions and reviews were mine."
+          outcome="A live prototype you can click through end to end, on mock data. I checked it myself at five widths; it has not been tested with patients."
         />
 
         <div className="cs-layout">
           <CaseStudyNav items={navItems} />
           <div className="cs-content">
 
-            <section className="cs-section" id="overview">
-              <h2 className="cs-section__title">Overview</h2>
-              <p className="cs-section__body">{cs.overview}</p>
-              <p className="cs-section__body">{cs.problem}</p>
+            <section className="cs-section" id="snapshot">
+              <h2 className="cs-section__title">Project snapshot</h2>
               <SnapshotGrid snapshot={cs.snapshot} />
             </section>
 
-            <section className="cs-section" id="flow">
-              <h2 className="cs-section__title">Flow and wireframes</h2>
+            <section className="cs-section" id="overview">
+              <h2 className="cs-section__title">Overview</h2>
+              <p className="cs-section__body">{cs.overview}</p>
+            </section>
+
+            <section className="cs-section" id="problem">
+              <h2 className="cs-section__title">Problem</h2>
+              <p className="cs-section__body">{cs.problem}</p>
+              <div className="problem-highlight">{cs.problemHighlight}</div>
+            </section>
+
+            <section className="cs-section" id="goals">
+              <h2 className="cs-section__title">Goals</h2>
+              <div className="cs-cards-grid">
+                {cs.goals.map((g, i) => (
+                  <div key={g.title} className="cs-card">
+                    <div className="cs-card__number">{String(i + 1).padStart(2, '0')}</div>
+                    <div className="cs-card__title">{g.title}</div>
+                    <p className="cs-card__body">{g.body}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="cs-section" id="research">
+              <h2 className="cs-section__title">Assumptions</h2>
+              <p className="cs-section__body">{cs.assumptionsIntro}</p>
+              <div className="cs-cards-grid">
+                {cs.researchInsights.map((r, i) => (
+                  <div key={r.title} className="cs-card cs-card--insight">
+                    <div className="cs-card__number">{String(i + 1).padStart(2, '0')}</div>
+                    <div className="cs-card__title">{r.title}</div>
+                    <div className="cs-insight-row cs-insight-row--issue">
+                      <span className="cs-insight-label">Assumption</span>
+                      <p className="cs-card__body">{r.issue}</p>
+                    </div>
+                    <div className="cs-insight-row cs-insight-row--response">
+                      <span className="cs-insight-label cs-insight-label--green">Design response</span>
+                      <p className="cs-card__body">{r.response}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="cs-section" id="early-structure">
+              <h2 className="cs-section__title">Early structure: wireframes, IA, and flow mapping</h2>
+              <p className="cs-section__body">{cs.earlyStructureIntro}</p>
 
               <h3 className="cs-section__subtitle">User flow</h3>
               <p className="cs-section__body">{cs.userJourneyDescription}</p>
@@ -97,7 +149,8 @@ export default function CaseStudyPage() {
             </section>
 
             <section className="cs-section" id="decisions">
-              <h2 className="cs-section__title">Decisions</h2>
+              <h2 className="cs-section__title">Key UX decisions</h2>
+              <p className="cs-section__body">Five decisions shaped the structure and clarity of the booking experience.</p>
               <div className="cs-cards-grid cs-cards-grid--decisions">
                 {cs.uxDecisions.map((d, i) => (
                   <div key={d.title} className="cs-card">
@@ -126,9 +179,11 @@ export default function CaseStudyPage() {
               </Fold>
             </section>
 
-            <section className="cs-section" id="screens">
-              <h2 className="cs-section__title">Screens</h2>
-              <p className="cs-section__body">From the running prototype. Click any screen to see it in full.</p>
+            <section className="cs-section" id="screenshots">
+              <h2 className="cs-section__title">Desktop prototype screens</h2>
+              <p className="cs-section__body">
+                Six screens from the React prototype, one for each step of the booking journey. It is deployed to Vercel and works end to end on mock data. Each screen went through several critique and iteration rounds. Click any screen to see it in full.
+              </p>
               {cs.desktopScreenshots.map((s, i) => (
                 <div key={s.title} className="renewly-screen-entry">
                   <div className="renewly-screen-entry__header">
@@ -145,7 +200,10 @@ export default function CaseStudyPage() {
             </section>
 
             <section className="cs-section" id="mobile-screens">
-              <h2 className="cs-section__title">On a phone</h2>
+              <h2 className="cs-section__title">Mobile prototype screens</h2>
+              <p className="cs-section__body">
+                The same journey at 430px and 390px widths: single-column layout, stacked forms, a tappable slot picker, a compact progress indicator, and bottom tab navigation.
+              </p>
               <MobileGallery
                 label="Riverside General mobile screens"
                 cols={3}
@@ -156,24 +214,58 @@ export default function CaseStudyPage() {
               />
             </section>
 
-            <section className="cs-section" id="iterations">
-              <h2 className="cs-section__title">What I changed</h2>
-              <p className="cs-section__body">I found these by using the prototype myself. No patients were involved.</p>
-              <IterationLog iterations={cs.iterations} />
+            <section className="cs-section" id="ai-workflow">
+              <h2 className="cs-section__title">AI-assisted workflow</h2>
+              <p className="cs-section__body">
+                I used AI tools for research prompts, critique, implementation planning, and code review. Every product decision, UX call, and QA check was mine. The tools accelerated the work; they did not make the calls.
+              </p>
+              <Fold title="The five stages and what stayed human" count={`${cs.aiWorkflow.length} stages`}>
+                <div className="cs-ai-workflow-grid">
+                  {cs.aiWorkflow.map(w => (
+                    <div key={w.stage} className="cs-ai-card">
+                      <span className="cs-ai-card__stage">{w.stage}</span>
+                      <div className="cs-ai-card__title">{w.title}</div>
+                      <p className="cs-ai-card__body">{w.body}</p>
+                      <p className="cs-ai-card__note">{w.note}</p>
+                    </div>
+                  ))}
+                </div>
+              </Fold>
             </section>
 
-            <section className="cs-section" id="limits">
-              <h2 className="cs-section__title">Limits</h2>
-              <Checklist items={cs.limitations} mark="dot" />
-              <p className="cs-section__body">AI tools (ChatGPT, Claude, Roo Code, Cline and Codex) helped with research prompts, layout options and code. I made the decisions and reviewed their output.</p>
-              <Fold title="Responsive checks" count={`${cs.responsiveQA.length} widths`}>
+            <section className="cs-section" id="iterations">
+              <h2 className="cs-section__title">Testing and iterations</h2>
+              <p className="cs-section__body">
+                I clicked through the full booking flow myself before each share. This was a self-review, not a usability test with patients, and no participants were recruited. Seven rounds fixed the issues I found.
+              </p>
+              <IterationLog iterations={cs.iterations} />
+              <Fold title="The review path and the questions I asked" count={`${cs.testingChecklist.length} questions`}>
+                <p className="cs-section__body">{cs.testingFlow}</p>
+                <Checklist items={cs.testingChecklist} mark="dot" />
+              </Fold>
+              <Fold title="Responsive QA" count={`${cs.responsiveQA.length} widths`}>
                 <p className="cs-section__body">{cs.responsiveQADescription}</p>
                 <ResponsiveQA items={cs.responsiveQA} />
               </Fold>
-              <Fold title="Accessibility" count={`${cs.accessibilityChecklist.length} notes`}>
-                <p className="cs-section__body">{cs.accessibilityNote}</p>
-                <Checklist items={cs.accessibilityChecklist} mark="dot" />
+            </section>
+
+            <section className="cs-section" id="details">
+              <h2 className="cs-section__title">Details</h2>
+              <p className="cs-section__body">Reference material, folded so the story above reads quickly.</p>
+
+              <Fold title="What this case study demonstrates" count={`${cs.demonstrates.length} points`}>
+                <ul className="af-list">
+                  {cs.demonstrates.map(d => (
+                    <li key={d.title} className="af-list__item"><span className="af-mark af-mark--dot" aria-hidden="true" /><span><strong>{d.title}.</strong> {d.body}</span></li>
+                  ))}
+                </ul>
               </Fold>
+
+              <Fold title="Technical implementation" count={`${cs.technicalPoints.length} points`}>
+                <p className="cs-section__body">{cs.technicalDescription}</p>
+                <Checklist items={cs.technicalPoints} mark="dot" />
+              </Fold>
+
               <Fold title="Technical stack" count={`${cs.techStack.length} items`}>
                 <div className="tech-stack-grid">
                   {cs.techStack.map(t => (
@@ -184,7 +276,42 @@ export default function CaseStudyPage() {
                   ))}
                 </div>
               </Fold>
-              <h3 className="cs-section__subtitle">Looking back</h3>
+
+              <Fold title="Accessibility notes" count={`${cs.accessibilityChecklist.length} notes`}>
+                <p className="cs-section__body">{cs.accessibilityNote}</p>
+                <Checklist items={cs.accessibilityChecklist} mark="dot" />
+              </Fold>
+
+              <Fold title="Limitations and next steps" count={`${cs.limitations.length} limits, ${cs.nextSteps.length} next steps`}>
+                <p className="cs-section__body">This is a portfolio prototype using mock data. It does not include:</p>
+                <div className="limitations-next-grid">
+                  <div className="limitations-box">
+                    <div className="limitations-box__heading">Current limitations</div>
+                    <div className="limitations-list">
+                      {cs.limitations.map(l => (
+                        <div key={l} className="limitations-item"><span className="limitations-item__dot" /><span>{l}</span></div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="next-steps-box">
+                    <div className="next-steps-box__heading">If taken further</div>
+                    <div className="limitations-list">
+                      {cs.nextSteps.map(s => (
+                        <div key={s} className="limitations-item"><span className="limitations-item__arrow">&#x2192;</span><span>{s}</span></div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Fold>
+
+              <Fold title="Self-check before sharing" count={`${cs.finalValidation.length} items`}>
+                <p className="cs-section__body">What I looked for in the running build before sharing the link. It is my own review, not an independent test.</p>
+                <Checklist items={cs.finalValidation} mark="dot" />
+              </Fold>
+            </section>
+
+            <section className="cs-section" id="reflection">
+              <h2 className="cs-section__title">Reflection</h2>
               <p className="cs-section__body">{cs.reflection}</p>
             </section>
 
@@ -193,7 +320,8 @@ export default function CaseStudyPage() {
 
         <section className="cs-cta">
           <div className="container">
-            <h2 className="cs-cta__title">Try the prototype</h2>
+            <h2 className="cs-cta__title">Explore the working prototype.</h2>
+            <p className="cs-cta__sub">React and TypeScript, built through a documented product workflow from problem framing to a shareable prototype.</p>
             <div className="cs-cta__actions">
               <Button href={cs.prototypeUrl} variant="dark" external size="lg">
                 View live prototype &#x2197;
