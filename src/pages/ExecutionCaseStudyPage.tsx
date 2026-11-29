@@ -39,7 +39,6 @@ export default function ExecutionCaseStudyPage() {
       <Header />
       <main className="pk">
         <CaseHero
-          kicker="Case study · Regulated software"
           minutes={minutes}
           title="Electronic execution: running a validation protocol on screen"
           summary="In regulated life-science work, a test protocol is carried out step by step, and every step has to be recorded, signed and checked by someone else. I rebuilt an existing single-file prototype of this as a working app, using the PULSE design system. It is still a prototype that has not been validated or tested with users."
@@ -57,6 +56,8 @@ export default function ExecutionCaseStudyPage() {
             </>
           }
         />
+
+        <div className="pk-lead"><Panel slot={im.execution!} /></div>
 
         <CaseShell
           sections={sections}
@@ -104,7 +105,6 @@ export default function ExecutionCaseStudyPage() {
               { icon: 'layers', title: 'What I built', items: ['A single screen with the protocol and the step in hand', 'Recording, e-signature, verification and discrepancies', 'Status, metrics, audit trail, split execution and an AI assistant'] },
               { icon: 'check', title: 'Where it stands', items: ['The rebuilt functions work end to end', 'Built only from PULSE components', 'Still a prototype, not validated or tested with users'] },
             ]} />
-            <Panel slot={im.execution!} />
           </Sec>
 
           <section className="pk-try" id="try" aria-labelledby="try-h">

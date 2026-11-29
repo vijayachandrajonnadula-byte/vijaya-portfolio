@@ -133,3 +133,20 @@ html.cs-sheet-open .guide { visibility: hidden; }
   html .cs-sheet-chip { min-height: 44px; padding: 4px 14px 4px 6px; gap: 8px; }
   html .cs-sheet-chip[data-hero='true']:not(:focus-visible) { opacity: 0; visibility: hidden; pointer-events: none; }
 }
+
+/* ---------- plain case studies (loaded by every older case study) ---------- */
+/* no section or card numbering: the headings carry the order */
+html .cs-card__number, html .cs-nav__num, html .renewly-screen-entry__counter { display: none; }
+/* no one-sided accent bars: a tint says "note" without the stripe */
+html .problem-highlight, html .aud-note, html .afs-highlight-callout, html .af-lead, html .wf-why-callout, html .wf-lesson-card, html .wf-ci-card {
+  border-left-width: 0; border-radius: 10px;
+}
+/* sentence-case labels in the reading face, not tracked capitals */
+html .cs-hero__brief dt, html .cs-hero__meta dt, html .snapshot-card__label, html .tech-stack-card__label, html .cs-insight-label,
+html .cs-nav__title, html .cs-nav__heading, html .cs-ai-card__stage, html .limitations-box__heading, html .next-steps-box__heading, html .iteration-card__num {
+  font-family: var(--font-sans); letter-spacing: 0; text-transform: none;
+}
+/* the window frame keeps the address, without pretend window buttons */
+html .renewly-browser-dot, html .afs-screen-frame__dot, html .wf-command-block__dot { display: none; }
+/* content is simply there */
+html .cs-section { opacity: 1 !important; transform: none !important; }

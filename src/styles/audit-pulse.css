@@ -110,3 +110,18 @@ html[data-theme='dark'] .pk-panel figcaption { color: var(--c-ink2); }
 
 /* ---- hotspot regions are clickable and focusable ---- */
 .hs__r { cursor: pointer; }
+
+/* ---- plainer page: no kickers, tiles or monospace capitals ---- */
+.pk-hero__meta { display: flex; flex-wrap: wrap; gap: 20px 48px; padding-top: 24px; border-top: 1px solid var(--c-line); }
+.pk-hero__meta > div { padding: 0; border-radius: 0; background: none; max-width: 24ch; }
+html .pk-hero__meta dt, html .pk-side dt, html .pk-side__h, html .pk-table thead th, html .pk-time p.pk-time__tag { font-family: var(--font-sans); font-size: 0.875rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
+html .pk-hero__meta dt { margin-bottom: 4px; }
+.pk-sec h2 { margin-top: 0; }
+.pk-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin: 32px 0; }
+.pk-cols h3 { margin: 0 0 12px; font-size: 1.125rem; }
+.pk-cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--c-ink2); line-height: 1.55; }
+.pk-stats dd { font-size: 2rem; }
+
+/* the product, straight after the opening */
+.pk-lead { max-width: 1100px; margin: 0 auto; padding: 0 var(--px); }
+.pk-lead .pk-panel { margin-top: 0; }

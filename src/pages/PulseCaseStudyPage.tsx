@@ -52,9 +52,8 @@ export default function PulseCaseStudyPage() {
       <Header />
       <main className="pk">
         <CaseHero
-          kicker="Case study · Design system"
           minutes={minutes}
-          title="PULSE: one design system for many product screens, readable by people and by AI"
+          title="PULSE: a design system that people and AI can read"
           summary="PULSE is the design system for the screens of enterprise life-science software, with shared components, tokens and rules. It existed only in Figma. With a developer, I built it into React components and Storybook and added files an AI assistant can read, so that it assembles screens from the system’s own parts."
           evidence={<><b>One measured result:</b> in an automated axe-core scan of every component demo, colour-contrast failures fell from {audit.before.contrastNodes} to {audit.after.contrastNodes} elements ({audit.before.contrastDemos} demos to {audit.after.contrastDemos}). <a className="pk-link" href="#rules">See the scan</a>.</>}
           meta={[
@@ -71,6 +70,8 @@ export default function PulseCaseStudyPage() {
             </>
           }
         />
+
+        <div className="pk-lead"><Panel slot={im.screen!} /></div>
 
         <CaseShell
           sections={sections}
@@ -267,7 +268,6 @@ export default function PulseCaseStudyPage() {
               { name: 'Projects, cards', slot: im.screenCards! },
               { name: 'Projects, list', slot: im.screenList! },
             ]} />
-            <Panel slot={im.screen} />
           </Sec>
 
           {/* 11 */}

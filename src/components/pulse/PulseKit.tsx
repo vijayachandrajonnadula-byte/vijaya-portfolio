@@ -1,6 +1,5 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
-import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import Character from '../studio/Character';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { motion,useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import type { Slot } from '../../data/pulseImages';
 import SectionSheet from '../case-study/SectionSheet';
 import Img from '../case-study/Img';
@@ -10,123 +9,25 @@ import '../../styles/case-v2.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* ---------- icons (small, stroked, 20px) ---------- */
-const paths: Record<string, string> = {
-  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4',
-  layers: 'm12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5',
-  unlock: 'M7 11V8a5 5 0 0 1 9.5-2M5 11h14v9H5z',
-  check: 'm5 12 4.5 4.5L19 7',
-  cross: 'M6 6l12 12M18 6 6 18',
-  arrow: 'M5 12h14m-5-5 5 5-5 5',
-  code: 'm8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14',
-  eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
-  book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h11',
-  spark: 'M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M18 6l-2.5 2.5m-7 7L6 18',
-  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
-  flag: 'M5 21V4m0 0h12l-2 4 2 4H5',
-};
-export function Icon({ name }: { name: keyof typeof paths | string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={paths[name] ?? paths.spark} />
-    </svg>
-  );
-}
-
-/* ---------- motion primitives ---------- */
-
-/** Fade and rise into place when scrolled into view. Static for reduced motion. */
-export function Rise({ children, delay = 0, y = 28, className }: { children: ReactNode; delay?: number; y?: number; className?: string }) {
-  const reduced = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduced ? false : 'hidden'}
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={{
-        hidden: { opacity: 0, y },
-        show: () => ({ opacity: 1, y: 0, transition: isJumping() ? { duration: 0 } : { duration: 0.9, ease: EASE, delay } }),
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/**
- * A heading whose words rise out of a mask, one after another. The wrapper is what gets observed:
- * a word sitting below its own mask has no visible area, so it could never report that it is in view.
- */
-function Words({ text, immediate = false, delay = 0 }: { text: string; immediate?: boolean; delay?: number }) {
-  const reduced = useReducedMotion();
-  const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.15 });
-  const go = immediate || seen || reduced;
-  const instant = !immediate && isJumping();
-  const words = text.split(' ');
-  return (
-    <span ref={ref} className="pk-words">
-      {words.map((w, i) => (
-        <Fragment key={i}>
-          <span className="pk-w">
-            <motion.span
-              className="pk-w__in"
-              initial={reduced ? false : { y: '112%' }}
-              animate={go ? { y: 0 } : { y: '112%' }}
-              transition={instant ? { duration: 0 } : { duration: 0.85, ease: EASE, delay: delay + i * 0.045 }}
-            >
-              {w}
-            </motion.span>
-          </span>
-          {i < words.length - 1 ? ' ' : ''}
-        </Fragment>
-      ))}
-    </span>
-  );
-}
-
-/** A number that counts up once when it appears. Strings with no leading number pass through. */
-function Num({ value }: { value: string | number }) {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
-  const reduced = useReducedMotion();
-  const str = String(value).replace(/,/g, '');
-  const m = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(str);
-  const target = m ? parseFloat(m[1]!) : NaN;
-  const suffix = m ? m[2] ?? '' : '';
-  const [shown, setShown] = useState(reduced || Number.isNaN(target) ? String(value) : '0');
-
-  useEffect(() => {
-    if (!inView || reduced || Number.isNaN(target)) return;
-    const c = animate(0, target, { duration: 1.4, ease: EASE, onUpdate: v => setShown(Math.round(v).toLocaleString('en-US') + suffix) });
-    return () => c.stop();
-  }, [inView, reduced, target, suffix]);
-
-  return <b ref={ref} style={{ fontWeight: 'inherit' }}>{inView || reduced || Number.isNaN(target) ? (Number.isNaN(target) ? value : shown) : `0${suffix}`}</b>;
+/* ---------- reveal wrapper: content is simply there ---------- */
+export function Rise({ children, className }: { children: ReactNode; delay?: number; y?: number; className?: string }) {
+  return <div className={className}>{children}</div>;
 }
 
 /* ---------- hero ---------- */
-export function CaseHero({ kicker, minutes, title, summary, evidence, meta, actions }: {
-  kicker: string; minutes: number | null; title: string; summary: string; evidence?: ReactNode; meta: { k: string; v: string }[]; actions?: ReactNode;
+export function CaseHero({ minutes, title, summary, evidence, meta, actions }: {
+  minutes: number | null; title: string; summary: string; evidence?: ReactNode; meta: { k: string; v: string }[]; actions?: ReactNode;
 }) {
-  const reduced = useReducedMotion();
-  const fade = (d: number) => ({ initial: reduced ? false : { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: EASE, delay: d } });
   return (
     <header className="pk-hero">
       <div className="pk-hero__in">
-        <motion.div className="pk-hero__char" initial={reduced ? false : { y: -60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 140, damping: 12, delay: 0.5 }}>
-          <Character size={130} pose="hold" prop="blocks" track />
-        </motion.div>
-        <motion.p className="pk-hero__top" {...fade(0.05)}><span>{kicker}</span>{minutes && <span>{minutes} min read</span>}</motion.p>
-        <h1><Words text={title} immediate delay={0.15} /></h1>
-        <motion.p className="pk-hero__sum" {...fade(0.55)}>{summary}</motion.p>
-        {evidence && <motion.p className="pk-hero__evidence" {...fade(0.6)}>{evidence}</motion.p>}
-        {actions && <motion.div className="pk-hero__actions" {...fade(0.7)}>{actions}</motion.div>}
+        <h1>{title}</h1>
+        <p className="pk-hero__sum">{summary}</p>
+        {evidence && <p className="pk-hero__evidence">{evidence}</p>}
+        {actions && <div className="pk-hero__actions">{actions}</div>}
         <dl className="pk-hero__meta">
-          {meta.map((m, i) => (
-            <motion.div key={m.k} {...fade(0.85 + i * 0.08)}><dt>{m.k}</dt><dd>{m.v}</dd></motion.div>
-          ))}
+          {meta.map(m => <div key={m.k}><dt>{m.k}</dt><dd>{m.v}</dd></div>)}
+          {minutes && <div><dt>Reading time</dt><dd>{minutes} min</dd></div>}
         </dl>
       </div>
     </header>
@@ -190,7 +91,7 @@ export function CaseShell({ side, sections, children }: { side: { k: string; v: 
             {sections.map((s, i) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} onClick={go(s.id)} onFocus={e => e.currentTarget.scrollIntoView({ block: 'nearest' })} className={active === s.id ? 'is-active' : undefined} aria-current={active === s.id ? 'true' : undefined}>
-                  <span>{String(i + 1).padStart(2, '0')}</span>{s.label}
+                  {s.label}
                 </a>
               </li>
             ))}
@@ -203,24 +104,12 @@ export function CaseShell({ side, sections, children }: { side: { k: string; v: 
   );
 }
 
-/* ---------- section wrapper: number, drawing rule, label, word-by-word heading ---------- */
-export function Sec({ id, n, label, title, intro, children }: { id: string; n: number; label: string; title: string; intro?: ReactNode; children?: ReactNode }) {
-  const reduced = useReducedMotion();
+/* ---------- section wrapper: one heading ---------- */
+export function Sec({ id, title, intro, children }: { id: string; n: number; label: string; title: string; intro?: ReactNode; children?: ReactNode }) {
   return (
     <section className="pk-sec" id={id} aria-labelledby={`${id}-h`}>
-      <p className="pk-sec__eyebrow">
-        <b>{String(n).padStart(2, '0')}</b>
-        <motion.i
-          aria-hidden="true"
-          initial={reduced ? false : { scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 1 }}
-          transition={{ duration: 0.9, ease: EASE }}
-        />
-        {label}
-      </p>
-      <h2 id={`${id}-h`}><Words text={title} /></h2>
-      {intro && <Rise className="pk-sec__intro" delay={0.1}>{intro}</Rise>}
+      <h2 id={`${id}-h`}>{title}</h2>
+      {intro && <div className="pk-sec__intro">{intro}</div>}
       {children}
     </section>
   );
@@ -229,16 +118,12 @@ export function Sec({ id, n, label, title, intro, children }: { id: string; n: n
 /* ---------- blocks ---------- */
 export function Cards3({ cards }: { cards: { icon: string; title: string; items: string[] }[] }) {
   return (
-    <div className="pk-cards">
-      {cards.map((c, i) => (
-        <Rise key={c.title} delay={i * 0.12} className="pk-cards__cell">
-          <article className="pk-card">
-            <span className="pk-card__ic"><Icon name={c.icon} /></span>
-            <span className="pk-card__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{c.title}</h3>
-            <ul>{c.items.map((t, j) => <li key={t}><b>{String(j + 1).padStart(2, '0')}</b>{t}</li>)}</ul>
-          </article>
-        </Rise>
+    <div className="pk-cols">
+      {cards.map(c => (
+        <div key={c.title}>
+          <h3>{c.title}</h3>
+          <ul>{c.items.map(t => <li key={t}>{t}</li>)}</ul>
+        </div>
       ))}
     </div>
   );
@@ -247,14 +132,11 @@ export function Cards3({ cards }: { cards: { icon: string; title: string; items:
 export function Grid4({ items }: { items: { title: string; body: string }[] }) {
   return (
     <div className="pk-grid4">
-      {items.map((it, i) => (
-        <Rise key={it.title} delay={(i % 4) * 0.08}>
-          <div className="pk-grid4__item">
-            <span className="pk-grid4__n">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{it.title}</h3>
-            <p>{it.body}</p>
-          </div>
-        </Rise>
+      {items.map(it => (
+        <div key={it.title} className="pk-grid4__item">
+          <h3>{it.title}</h3>
+          <p>{it.body}</p>
+        </div>
       ))}
     </div>
   );
@@ -319,7 +201,6 @@ export function Layered({ rows }: { rows: { step: string; kicker: string; title:
         <TrackItem key={r.title} className="pk-layers__item">
           <span className="pk-layers__n">{r.step}</span>
           <div>
-            <p className="pk-layers__k">{r.kicker}</p>
             <h3>{r.title}</h3>
             <p>{r.body}</p>
             {r.hands && <p className="pk-layers__hands">{r.hands}</p>}
@@ -332,21 +213,7 @@ export function Layered({ rows }: { rows: { step: string; kicker: string; title:
 }
 
 export function Bullets({ items }: { items: ReactNode[] }) {
-  return (
-    <ul className="pk-dots">
-      {items.map((t, i) => (
-        <motion.li
-          key={i}
-          initial={{ opacity: 0, x: -10 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.6, ease: EASE, delay: i * 0.06 }}
-        >
-          {t}
-        </motion.li>
-      ))}
-    </ul>
-  );
+  return <ul className="pk-dots">{items.map((t, i) => <li key={i}>{t}</li>)}</ul>;
 }
 
 /** A framed image. It settles into place and drifts slightly against the scroll. */
@@ -377,16 +244,8 @@ export function Panel({ slot, tone = 'soft' }: { slot: Slot; tone?: 'soft' | 'pl
 export function Stats({ items }: { items: { v: string | number; l: string }[] }) {
   return (
     <dl className="pk-stats">
-      {items.map((s, i) => (
-        <motion.div
-          key={s.l}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: EASE, delay: i * 0.08 }}
-        >
-          <dd><Num value={s.v} /></dd><dt>{s.l}</dt>
-        </motion.div>
+      {items.map(s => (
+        <div key={s.l}><dd>{typeof s.v === 'number' ? s.v.toLocaleString('en-US') : s.v}</dd><dt>{s.l}</dt></div>
       ))}
     </dl>
   );
