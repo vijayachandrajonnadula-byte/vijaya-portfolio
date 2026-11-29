@@ -112,7 +112,7 @@ export function TokenExplorer() {
                   <button type="button" className="tx-tab">Tab</button>
                   <button type="button" className="tx-btn" disabled>Disabled</button>
                 </div>
-                <p className="tx-pick">Focus uses :focus-visible, never plain :focus. Disabled controls are not focusable and sit at 38% opacity.</p>
+                <p className="tx-pick">Focus uses :focus-visible in place of plain :focus. Disabled controls are not focusable and sit at 38% opacity.</p>
               </div>
             )}
           </motion.div>
@@ -165,8 +165,8 @@ export function AtomicBuilder({ counts }: { counts: { atoms: number; molecules: 
     { name: 'Atoms', body: 'The smallest parts: icons, symbols, buttons, icon buttons.', n: counts.atoms },
     { name: 'Molecules', body: 'Parts that only make sense together: a field with its label, a tab, a chip.', n: counts.molecules },
     { name: 'Organisms', body: 'Whole working regions: the data grid with its header and rows.', n: counts.organisms },
-    { name: 'Templates', body: 'The page regions that repeat: shell, context bar, list header, tabs, body.', n: counts.templates },
-    { name: 'Screens', body: 'A real page, filled with real content.', n: 0 },
+    { name: 'Templates', body: 'Page regions that repeat, such as the shell, context bar, list header, tabs and body.', n: counts.templates },
+    { name: 'Screens', body: 'A list page filled with sample content.', n: 0 },
   ];
   const [lv, setLv] = useState(1);
   const [playing, setPlaying] = useState(false);
@@ -235,9 +235,9 @@ export function StorybookTry({ storybookUrl, galleryUrl }: { storybookUrl: strin
     <div className="pk-try">
       <h3>Start here: the Button playground</h3>
       <ol>
-        <li>Open the Button playground in the real Storybook (link below).</li>
-        <li>In the Controls panel, change variant, colour and size, and turn on disabled. The preview is the real component.</li>
-        <li>Compare each state with the Figma variant. Then open the DataGrid story to see the largest component.</li>
+        <li>Open the Button playground in Storybook using the link below.</li>
+        <li>In the Controls panel, change variant, colour and size, then turn on disabled. The preview is the component itself.</li>
+        <li>Each state was built from its Figma variant. Next, open the DataGrid story to see the largest component.</li>
       </ol>
       <div className="pk-try__links">
         <a className="btn-c" href={play} target="_blank" rel="noopener noreferrer">Button playground (Storybook)</a>
@@ -254,10 +254,10 @@ export function StorybookTry({ storybookUrl, galleryUrl }: { storybookUrl: strin
 const intents = [
   { cue: 'A coloured pill that says Approved', use: 'Status', not: 'A hand-coloured chip', note: 'The status of one record. A pill with text, or a dot with text.', demo: <span className="in-pill in-pill--green">Approved</span> },
   { cue: 'Count pills that filter a list', use: 'StatusFilterBar', not: 'A row of chips', note: 'Filtering a list by status, with a count on each.', demo: <span className="in-bar"><b>Total 19</b><i>5 Approved</i><i>3 Draft</i><i>3 Rejected</i></span> },
-  { cue: 'A tag or label on a record', use: 'Chip', not: 'Status', note: 'A tag is a label, not a state. It carries no workflow meaning.', demo: <span className="in-pill in-pill--line">Life sciences</span> },
+  { cue: 'A tag or label on a record', use: 'Chip', not: 'Status', note: 'A tag describes the record. It has no workflow meaning.', demo: <span className="in-pill in-pill--line">Life sciences</span> },
   { cue: 'A number or dot on an icon', use: 'Badge', not: 'A circle drawn on the page', note: 'Counts and dots that sit on an icon.', demo: <span className="in-badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17ZM10 21h4" /></svg><em>4</em></span> },
   { cue: 'A button with a chevron attached', use: 'ButtonGroup', not: 'A button plus an icon', note: 'A split button. Its menu is a DropdownMenu.', demo: <span className="in-split"><b>Create</b><i aria-hidden="true">▾</i></span> },
-  { cue: 'The AI action', use: 'Button color="ai"', not: 'A custom gradient', note: 'The AI action is the button’s own colour, so it is the same everywhere.', demo: <span className="in-ai">Ask AI</span> },
+  { cue: 'The AI action', use: 'Button color="ai"', not: 'A custom gradient', note: 'AI is one of the button’s own colours, so every AI action looks alike.', demo: <span className="in-ai">Ask AI</span> },
 ];
 
 export function IntentChooser() {
@@ -409,7 +409,7 @@ export function AssistantCompare({ intents, templates }: { intents: number; temp
           </div>
         </motion.div>
       </AnimatePresence>
-      <p className="ac__note">Illustrative: it shows what each setup makes possible, not a recorded run.</p>
+      <p className="ac__note">This is an illustration of what each setup allows. It is not a recorded run.</p>
     </div>
   );
 }
@@ -481,7 +481,7 @@ export function LayersDiagram({ layers }: { layers: { name: string; body: string
             <p className="ld__body">{layers[i]?.body}</p>
           </motion.div>
         </AnimatePresence>
-        <p className="ld__note">Control layers say what must and must not happen. Knowledge layers say what exists.</p>
+        <p className="ld__note">Control layers set what is allowed and what is blocked. Knowledge layers describe what the library holds.</p>
       </div>
     </div>
   );

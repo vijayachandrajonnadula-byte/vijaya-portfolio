@@ -42,8 +42,8 @@ export function AuditBlock() {
       </dl>
       <p className="pk-audit__note">{audit.afterBreakdown}</p>
       <p className="pk-audit__meta">
-        Run with {audit.tool}, on {fmtDate(audit.scanned)}, over every component demo. This is an automated scan. It is not a screen reader
-        test or a keyboard test, and it cannot say whether the system is usable.
+        Run with {audit.tool}, on {fmtDate(audit.scanned)}, over every component demo. This is an automated scan only. It includes no screen reader
+        test or keyboard test, and it cannot say whether the system is usable.
       </p>
     </section>
   );

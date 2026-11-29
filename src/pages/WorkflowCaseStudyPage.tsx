@@ -9,10 +9,10 @@ import { workflowCaseStudy as cs, type WfPhase } from '../data/workflowCaseStudy
 import '../styles/audit-workflow.css';
 
 const groups = [
-  { id: 'group-frame', title: 'Frame and design', blurb: 'Problem framing and layout exploration before any code.', range: [0, 2] },
-  { id: 'group-setup', title: 'Set up the repo and agents', blurb: 'Scaffold, AI agent sessions, and file structure.', range: [2, 5] },
-  { id: 'group-review', title: 'Branch, review, and merge', blurb: 'Feature branches, PRs, build checks, and conflicts.', range: [5, 9] },
-  { id: 'group-ship', title: 'Preview, QA, and ship', blurb: 'Local preview, responsive checks, Vercel, and handoff.', range: [9, 13] },
+  { id: 'group-frame', title: 'Frame and design', blurb: 'Writing down the problem and trying layouts before any code.', range: [0, 2] },
+  { id: 'group-setup', title: 'Set up the repo and agents', blurb: 'The scaffold, the AI agent sessions and where files live.', range: [2, 5] },
+  { id: 'group-review', title: 'Branch, review, and merge', blurb: 'Feature branches, pull requests, build checks and merge conflicts.', range: [5, 9] },
+  { id: 'group-ship', title: 'Preview, QA, and ship', blurb: 'Local preview, responsive checks, deploying to Vercel and handing over.', range: [9, 13] },
 ];
 
 const wfNavItems = [
@@ -140,8 +140,8 @@ export default function WorkflowCaseStudyPage() {
           githubUrl="https://github.com/vijayachandrajonnadula-byte"
           heroImageAlt="AI-assisted product build workflow process showcase"
           statusLabel="Process write-up"
-          myPart="I set up and ran this workflow on both portfolio builds: scoping every AI session, reviewing every output, running the build checks, and handling the Vercel deploy."
-          outcome="Three concrete problems the process caught are below. This documents how I worked, not a benchmark of the tools."
+          myPart="I set up and ran this workflow on the Riverside General and Renewly builds. I scoped each AI session, reviewed its output, ran the build checks and did the Vercel deploys."
+          outcome="Below are three problems the process caught. This is a record of how I worked and makes no comparison between the tools."
         />
 
         <div className="cs-layout">
@@ -168,7 +168,7 @@ export default function WorkflowCaseStudyPage() {
 
             <section className="cs-section" id="catches">
               <h2 className="cs-section__title">Three concrete catches</h2>
-              <p className="cs-section__body">What the workflow caught before it reached a visitor. Each one is documented in the phases below.</p>
+              <p className="cs-section__body">All three were found before a visitor saw them. Each is tied to one of the phases further down.</p>
               <div className="cs-cards-grid">
                 {cs.catches.map((c, i) => (
                   <div key={c.title} className="cs-card">
@@ -191,13 +191,13 @@ export default function WorkflowCaseStudyPage() {
               <p className="cs-section__body">{cs.whyDocument}</p>
               <div className="wf-why-callout">
                 <div className="wf-why-callout__icon" aria-hidden="true">&rarr;</div>
-                <p className="wf-why-callout__text">This is not a how-to guide for AI tools. It is a record of how I used them on real projects and what I had to think about.</p>
+                <p className="wf-why-callout__text">You will not find a guide to using AI tools here. I record how I used them on two portfolio projects and what I had to decide myself.</p>
               </div>
             </section>
 
             <section className="cs-section af-phases" id="workflow">
               <h2 className="cs-section__title">The workflow in 13 phases</h2>
-              <p className="cs-section__body">Grouped into four stages. Open a stage to read its phases; the tools involved are shown once per stage.</p>
+              <p className="cs-section__body">The phases are grouped into four stages. Open a stage to read them. Each stage lists its tools once.</p>
               {groups.map(g => {
                 const phases = cs.phases.slice(g.range[0], g.range[1]);
                 const tools = Array.from(new Set(phases.flatMap(p => p.tools)));
@@ -243,7 +243,7 @@ export default function WorkflowCaseStudyPage() {
 
             <section className="cs-section" id="details">
               <h2 className="cs-section__title">Details</h2>
-              <p className="cs-section__body">Reference material, folded so the story above reads quickly.</p>
+              <p className="cs-section__body">Reference lists, folded away to keep the page short.</p>
 
               <Fold title="What this demonstrates" count={`${cs.demonstrates.length} points`}>
                 <ul className="af-list">
@@ -254,7 +254,7 @@ export default function WorkflowCaseStudyPage() {
               </Fold>
 
               <Fold title="Tool stack" count={`${cs.toolStack.length} categories`}>
-                <p className="cs-section__body">Each tool category had a defined role. Tools were selected for what they accelerate, not for breadth.</p>
+                <p className="cs-section__body">Each group of tools had one job. I picked a tool when it made that job faster.</p>
                 <div className="wf-tool-stack-grid">
                   {cs.toolStack.map(cat => (
                     <div key={cat.category} className="wf-tool-category">
@@ -286,7 +286,7 @@ export default function WorkflowCaseStudyPage() {
 
               <div className="cs-cta-section">
                 <h3 className="cs-cta-section__title">See the prototypes this workflow produced</h3>
-                <p className="cs-cta-section__body">Both case studies document the design decisions behind each project. The live prototypes are deployed and ready to try.</p>
+                <p className="cs-cta-section__body">The two case studies explain the design decisions behind each product, and both prototypes are live.</p>
                 <div className="cs-cta-section__actions">
                   <Button href="/projects/riverside-general">Riverside General case study</Button>
                   <Button href="/projects/renewly" variant="ghost">Renewly case study</Button>

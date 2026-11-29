@@ -47,8 +47,8 @@ export default function CaseStudyPage() {
           heroImageAlt="Riverside General homepage: a booking headline, a search bar, and a card of today's appointments"
           prototypeUrlLabel={URL}
           statusLabel="Working prototype"
-          myPart="UX/UI design, product framing and the React prototype build. AI tools helped with exploration and implementation; the decisions and reviews were mine."
-          outcome="A live prototype you can click through end to end, on mock data. I checked it myself at five widths; it has not been tested with patients."
+          myPart="UX/UI design, product framing and the React prototype build. AI tools helped with exploration and implementation. I made the decisions and did the reviews."
+          outcome="A live prototype you can click through from start to finish, on mock data. I checked it myself at five widths. It has not been tested with patients."
         />
 
         <div className="cs-layout">
@@ -150,7 +150,7 @@ export default function CaseStudyPage() {
 
             <section className="cs-section" id="decisions">
               <h2 className="cs-section__title">Key UX decisions</h2>
-              <p className="cs-section__body">Five decisions shaped the structure and clarity of the booking experience.</p>
+              <p className="cs-section__body">Five decisions settled what goes on which screen and what the patient is told.</p>
               <div className="cs-cards-grid cs-cards-grid--decisions">
                 {cs.uxDecisions.map((d, i) => (
                   <div key={d.title} className="cs-card">
@@ -182,7 +182,7 @@ export default function CaseStudyPage() {
             <section className="cs-section" id="screenshots">
               <h2 className="cs-section__title">Desktop prototype screens</h2>
               <p className="cs-section__body">
-                Six screens from the React prototype, one for each step of the booking journey. It is deployed to Vercel and works end to end on mock data. Each screen went through several critique and iteration rounds. Click any screen to see it in full.
+                Six screens from the React prototype, one for each step of the booking journey. The prototype is deployed on Vercel and runs from start to finish on mock data. I critiqued and reworked each screen over several rounds. Click any screen to see it in full.
               </p>
               {cs.desktopScreenshots.map((s, i) => (
                 <div key={s.title} className="renewly-screen-entry">
@@ -202,7 +202,7 @@ export default function CaseStudyPage() {
             <section className="cs-section" id="mobile-screens">
               <h2 className="cs-section__title">Mobile prototype screens</h2>
               <p className="cs-section__body">
-                The same journey at 430px and 390px widths: single-column layout, stacked forms, a tappable slot picker, a compact progress indicator, and bottom tab navigation.
+                The same journey at 430px and 390px widths. Pages drop to one column, the slot picker is sized for tapping, booking has a compact progress indicator and a tab bar sits at the bottom.
               </p>
               <MobileGallery
                 label="Riverside General mobile screens"
@@ -217,7 +217,7 @@ export default function CaseStudyPage() {
             <section className="cs-section" id="ai-workflow">
               <h2 className="cs-section__title">AI-assisted workflow</h2>
               <p className="cs-section__body">
-                I used AI tools for research prompts, critique, implementation planning, and code review. Every product decision, UX call, and QA check was mine. The tools accelerated the work; they did not make the calls.
+                I used AI tools for research prompts, critique, implementation planning and code review. They made the work faster. I made every product decision and UX call and did the QA checks myself.
               </p>
               <Fold title="The five stages and what stayed human" count={`${cs.aiWorkflow.length} stages`}>
                 <div className="cs-ai-workflow-grid">
@@ -251,7 +251,7 @@ export default function CaseStudyPage() {
 
             <section className="cs-section" id="details">
               <h2 className="cs-section__title">Details</h2>
-              <p className="cs-section__body">Reference material, folded so the story above reads quickly.</p>
+              <p className="cs-section__body">Reference material, folded away to keep the page short.</p>
 
               <Fold title="What this case study demonstrates" count={`${cs.demonstrates.length} points`}>
                 <ul className="af-list">
@@ -321,7 +321,7 @@ export default function CaseStudyPage() {
         <section className="cs-cta">
           <div className="container">
             <h2 className="cs-cta__title">Explore the working prototype.</h2>
-            <p className="cs-cta__sub">React and TypeScript, built through a documented product workflow from problem framing to a shareable prototype.</p>
+            <p className="cs-cta__sub">Built in React and TypeScript, with the work documented from problem framing through to the live link.</p>
             <div className="cs-cta__actions">
               <Button href={cs.prototypeUrl} variant="dark" external size="lg">
                 View live prototype &#x2197;

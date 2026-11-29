@@ -4,35 +4,37 @@
  * and src/data/pulse-audit.json (the axe-core before/after scan), never typed by hand.
  */
 
+import metrics from './pulse-metrics.json';
+
 // Link to index.html so the page opens in dev, in preview and on the host, not only where a directory index is served.
 export const galleryUrl = '/pulse-gallery/index.html';
 export const storybookUrl = '/pulse-storybook/index.html';
 
 /** The story in four parts, shown at the top of the page. */
 export const storyParts = [
-  { id: 'figma', name: 'Figma', body: 'A design system drawn as component sets, variants and variables.' },
-  { id: 'code', name: 'React', body: 'Every variant read from the file and built as a typed React component.' },
-  { id: 'storybook', name: 'Storybook', body: 'Every component documented with all of its states, hosted and browsable.' },
-  { id: 'screens', name: 'Product screens', body: 'Real pages composed only from the library, with the review loop that keeps them honest.' },
+  { id: 'figma', name: 'Figma', body: 'The design system as drawn, with component sets, variants and variables.' },
+  { id: 'code', name: 'React', body: 'Each variant read from the file and built into a typed React component.' },
+  { id: 'storybook', name: 'Storybook', body: 'A hosted catalogue where each component shows all of its states.' },
+  { id: 'screens', name: 'Product screens', body: 'Pages composed only from the library, then reviewed against the design and corrected.' },
 ];
 
 /** The page templates that sit between the components and a finished screen (src/templates/panels.tsx). */
 export const shellPanels = [
-  { name: 'AppShell', job: 'The frame: header, left navigation and the page area.' },
-  { name: 'ContextBarPanel', job: 'Breadcrumbs, status chips and actions for where you are.' },
+  { name: 'AppShell', job: 'The outer frame with the header, left navigation and page area.' },
+  { name: 'ContextBarPanel', job: 'Breadcrumbs, status chips and actions for the current page.' },
   { name: 'ListHeaderPanel', job: 'Title, record count and the actions above a list.' },
   { name: 'TabStatusFilterPanel', job: 'Tabs and the status filter counts under the header.' },
   { name: 'FilterToolbarPanel', job: 'Status filter, search and view toggle for a list.' },
-  { name: 'SearchToolbarPanel', job: 'A collapsible search side panel with a body beside it.' },
+  { name: 'SearchToolbarPanel', job: 'A search side panel that collapses, with the page body beside it.' },
   { name: 'StepperHeaderPanel', job: 'Progress through a multi-step flow.' },
   { name: 'PageBodyContentPanel', job: 'The surface and padding around the main content.' },
-  { name: 'FooterActionsPanel', job: 'The action bar at the foot of a page.' },
+  { name: 'FooterActionsPanel', job: 'The row of actions at the bottom of a page.' },
 ];
 
 export const hypotheses = [
-  'A spec extracted from the source file beats specs read from screenshots.',
+  'Specs extracted from the source file are more accurate than specs read from screenshots.',
   'An AI chooses better with a decision layer (intent to component) than with a component list alone.',
-  'Written rules are not enough. They need automated checks.',
+  'Written rules need automated checks behind them.',
 ];
 
 /** Order of authority when two sources disagree. */
@@ -40,36 +42,36 @@ export const evidence = [
   'The local Figma file.',
   'Extracted per-variant specs: sizes, spacing, radius, colour and text style, for every state.',
   'Published design-kit tokens, which may be stale.',
-  'Screenshots of the live product, to arbitrate when a value looks wrong.',
+  'Screenshots of the live product, used to settle a value that looks wrong.',
   'The product owner’s review comments.',
 ];
 
 export interface Finding { title: string; source: string; reality: string; response: string }
 /** Values quoted here are the original Figma values, kept as the record. */
 export const findings: Finding[] = [
-  { title: 'A swapped state pair', source: 'Tab Default reads #090909 and Hover #8f969d.', reality: 'In the live product the unselected tab is muted and gets darker on hover.', response: 'Corrected. Rule: when a value looks backwards, compare it with the live product.' },
-  { title: 'Stale tokens', source: 'The published design-kit tokens differ from the Figma file.', reality: 'The kit is older than the file.', response: 'Prefer the file’s values over the kit’s.' },
-  { title: 'Master versus instance', source: 'Master frames say Figtree at 14px.', reality: 'Instances resolve to Inter at 12px.', response: 'Inter everywhere.' },
-  { title: 'An extraction blind spot', source: 'The extract keeps fills and text, not font overrides.', reality: 'Font weights were missing from the specs.', response: 'Wrote an override inspector that reads them from the raw file.' },
-  { title: 'My own reading', source: 'The grid link, the chip weight and the toolbar title.', reality: 'I read all three wrong.', response: 'Fixed to the spec. Each correction became a written rule.' },
+  { title: 'A swapped state pair', source: 'Tab Default reads #090909 and Hover #8f969d.', reality: 'The live product draws the unselected tab muted and darkens it on hover.', response: 'Swapped them back and wrote a rule to check any value that looks backwards against the live product.' },
+  { title: 'Stale tokens', source: 'The published design-kit tokens differ from the Figma file.', reality: 'The kit was published before the file’s latest values.', response: 'Where they differ, I take the value from the file.' },
+  { title: 'Master versus instance', source: 'Master frames say Figtree at 14px.', reality: 'Instances resolve to Inter at 12px.', response: 'Used Inter everywhere.' },
+  { title: 'An extraction blind spot', source: 'The extract keeps fills and text and drops font overrides.', reality: 'So the specs had no font weights.', response: 'Wrote a script that reads the overrides from the raw file.' },
+  { title: 'My own reading', source: 'The link in the grid, the chip weight and the toolbar title.', reality: 'I had read all three wrongly.', response: 'Changed them to match the spec and wrote each correction down as a rule.' },
 ];
 
 export interface Decision { decision: string; instead: string; why: string; cost: string }
 export const decisions: Decision[] = [
-  { decision: 'Intents written by hand, registry generated', instead: 'Generate or hand-write everything', why: 'Judgement cannot be generated, and facts should not be typed.', cost: 'The build fails if an intent names a component that no longer exists.' },
-  { decision: 'Read the local Figma file, never the API', instead: 'A live sync', why: 'The API was rate-limited, and an offline build is repeatable.', cost: 'Specs are only as fresh as the last extract.' },
-  { decision: 'Ban MUI imports in pages and templates', instead: 'A style guide', why: 'A lint rule beats a reminder.', cost: 'A missing component has to be built before a page can use it.' },
-  { decision: 'One typography file with named roles', instead: 'Numeric font weights wherever needed', why: 'Weight drift was the most repeated review comment.', cost: 'Every change goes through the role and the log.' },
-  { decision: 'Fix the component, never the page', instead: 'Page-level overrides', why: 'A wrong page means a wrong component.', cost: 'Slower per screen, faster overall.' },
-  { decision: 'Log every deviation from Figma', instead: 'Fix quietly', why: 'An undocumented difference looks like a bug.', cost: 'A table that has to be maintained.' },
+  { decision: 'Intents written by hand, registry generated', instead: 'Generate or hand-write everything', why: 'Which component suits a job is a judgement call. Props and defaults can be read from the code.', cost: 'The build fails if an intent names a component that no longer exists.' },
+  { decision: 'Read the local Figma file, never the API', instead: 'A live sync', why: 'The API was rate-limited, and a build from a local file can be repeated offline.', cost: 'Specs are only as fresh as the last extract.' },
+  { decision: 'Ban MUI imports in pages and templates', instead: 'A style guide', why: 'A lint rule applies every time, whether or not anyone remembers the guide.', cost: 'A missing component has to be built before a page can use it.' },
+  { decision: 'One typography file with named roles', instead: 'Numeric font weights wherever needed', why: 'Wrong font weights were the review comment that came up most.', cost: 'Every change goes through the role and the log.' },
+  { decision: 'Fix the component, never the page', instead: 'Page-level overrides', why: 'If a page looks wrong, the component behind it is wrong.', cost: 'Each screen takes longer, and later screens get the fix for free.' },
+  { decision: 'Log every deviation from Figma', instead: 'Fix quietly', why: 'Without a note, a deliberate difference looks like a bug.', cost: 'Someone has to keep the table up to date.' },
 ];
 
 export const aiLayers = [
-  { name: 'Rules', body: 'CLAUDE.md and a build-from-design procedure: Figma is the source of truth, never invent values, fix components not pages, log deviations.' },
-  { name: 'Decisions', body: 'Intents and page recipes, written by hand: what a region looks like, and which components to use for it.' },
-  { name: 'Contracts', body: 'A generated registry of every export, prop, default and demo, plus a map from each Figma set to the component that implements it.' },
-  { name: 'Specs', body: 'Every variant, size, colour and text style, read from the Figma file.' },
-  { name: 'Guards', body: 'Lint, a font-weight check, and a build step that validates the intents against the code.' },
+  { name: 'Rules', body: 'CLAUDE.md and a build-from-design procedure. They say to take values from Figma and never invent them, to fix a wrong component in the library and to log each deviation.' },
+  { name: 'Decisions', body: 'Intents and page recipes that I wrote by hand. Each describes how a region looks and names the components for it.' },
+  { name: 'Contracts', body: 'A generated registry listing each export with its props, defaults and demo, and a map from each Figma set to its component.' },
+  { name: 'Specs', body: 'Sizes, colours and text styles for each variant, read from the Figma file.' },
+  { name: 'Guards', body: 'A lint rule, a font-weight check and a build step that compares the intents with the code.' },
 ];
 
 export const intentExample = `{
@@ -86,10 +88,10 @@ export const intentExample = `{
 }`;
 
 export const guards = [
-  { title: 'Lint blocks MUI in pages', body: 'Pages and templates cannot import the underlying UI library. If a part is missing, it has to be built as a component first.' },
-  { title: 'One file owns font weight', body: 'A script fails the build on any numeric font weight outside the typography file.' },
-  { title: 'Intents are validated', body: 'The build fails if an intent names a component that does not exist, so the decision layer cannot quietly rot.' },
-  { title: 'Deviations are logged', body: 'Every place the code departs from the design file is recorded with the design value beside it.' },
+  { title: 'Lint blocks MUI in pages', body: 'A page or template that imports the underlying UI library fails. A missing part has to be built as a component first.' },
+  { title: 'One file owns font weight', body: 'A script stops the build if a numeric font weight appears anywhere outside the typography file.' },
+  { title: 'Intents are validated', body: 'If an intent names a component that does not exist, the build fails. Renaming a component cannot leave an old name behind in the intents.' },
+  { title: 'Deviations are logged', body: 'Where the code departs from the design file, the log records it next to the design value.' },
 ];
 
 export const corrections = [
@@ -104,16 +106,16 @@ export const corrections = [
 export const limits = [
   'I have not run a controlled comparison of AI builds with and without the intent layer.',
   'I have not measured pixel fidelity across the library.',
-  'Three design questions are still open: the page-body surface variant, which component to use for status filters, and the data grid header weight. This page does not claim an answer to any of them.',
-  'There has been no testing with screen reader users or with the people who use the product.',
+  'Three design questions are still open: the page-body surface variant, which component to use for status filters, and the data grid header weight. I do not have an answer to any of them yet.',
+  'Nothing has been tested with screen reader users or with the people who use the product.',
   'Only one full product screen is built from the system in this public copy. How the library holds up across a whole product is not shown here.',
-  'The stories are generated from the components. They show each component’s variants, but I have not run visual regression against Figma.',
+  'The stories are generated from the components and show each one’s variants. I have not run visual regression against Figma.',
 ];
 
 export const nextSteps = [
-  'An eval set of 20 screens (an image, a sentence, a Figma frame) scored on component choice, props and lint pass rate, with and without the intents file.',
-  'Visual regression of every demo against Figma exports.',
-  'Resolve the open design questions with the product owner.',
-  'Wire the 271 vector flags into the phone number component.',
-  'Measure prompt-to-merge time against the old process.',
+  'Build an eval set of 20 screens, each given as an image, a sentence or a Figma frame, and score component choice, props and lint pass rate with and without the intents file.',
+  'Run visual regression on every demo against Figma exports.',
+  'Settle the open design questions with the product owner.',
+  `Connect the ${metrics.code.symbolSets.flags} vector flags to the phone number component.`,
+  'Measure the time from prompt to merge and compare it with the old process.',
 ];

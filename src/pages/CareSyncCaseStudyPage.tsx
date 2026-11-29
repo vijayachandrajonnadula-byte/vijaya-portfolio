@@ -54,8 +54,8 @@ export default function CareSyncCaseStudyPage() {
           heroImageAlt="CareSync Shift Briefing: priority patients grouped as Now, Next and Later, with a lab result that needs review"
           prototypeUrlLabel={`${URL}/shift-briefing`}
           statusLabel="Working prototype"
-          myPart="Product framing, UX/UI and visual design, and the React build. AI tools helped with implementation; the clinical framing, colour rules and review were mine."
-          outcome="A live prototype with eight connected screens on mock data. It has not been tested with practising clinicians, and four screens still clip content at 390px."
+          myPart="Product framing, UX/UI and visual design, and the React build. AI tools helped with implementation. The clinical framing, colour rules and review were mine."
+          outcome="A live prototype on mock data, with eight connected screens in the sidebar and a patient profile. It has not been tested with practising clinicians, and four screens still clip content at 390px."
         />
 
         <div className="cs-layout">
@@ -108,7 +108,7 @@ export default function CareSyncCaseStudyPage() {
             <section className="cs-section" id="research">
               <h2 className="cs-section__title">What shaped the design</h2>
               <p className="cs-section__body">
-                This was an assignment sprint without access to live hospital sessions. The direction came from a landscape audit of clinical SaaS tools, a heuristic review of dashboard anti-patterns, and one informal conversation with a practising physician (no notes or quotes are kept here). Six recurring patterns shaped the key decisions.
+                This was an assignment sprint and I had no access to live hospital sessions. I worked from a landscape audit of clinical SaaS tools, a heuristic review of common dashboard mistakes and one informal conversation with a practising physician (no notes or quotes are kept here). Six recurring patterns shaped the main decisions.
               </p>
               <div className="cs-cards-grid">
                 {cs.researchInsights.map((r, i) => (
@@ -170,7 +170,7 @@ export default function CareSyncCaseStudyPage() {
 
             <section className="cs-section" id="decisions">
               <h2 className="cs-section__title">Key UX decisions</h2>
-              <p className="cs-section__body">Six decisions shaped the structure and clinical safety of the product.</p>
+              <p className="cs-section__body">These six decisions set the structure of the product and how it handles clinical safety.</p>
               <div className="cs-cards-grid cs-cards-grid--decisions">
                 {cs.uxDecisions.map((d, i) => (
                   <div key={d.title} className="cs-card">
@@ -220,7 +220,7 @@ export default function CareSyncCaseStudyPage() {
 
               <h3 className="cs-section__subtitle" style={{ marginTop: 'var(--space-8)' }}>Components in use</h3>
               <p className="cs-section__body">
-                The prototype ships its own design system documentation page. These sheets are captured from it, so the components shown are the components in use rather than a separate spec that can drift. Click a sheet to enlarge it.
+                The prototype has its own design system documentation page, and these sheets are captured from it. They show the components the screens actually use, so there is no separate spec to fall out of date. Click a sheet to enlarge it.
               </p>
               <div className="af-ds-grid">
                 {ds.slice(0, DS_SHOWN).map(i => <DsCard key={i.label} src={i.src} label={i.label} alt={dsAlt(i.label)} />)}
@@ -234,7 +234,7 @@ export default function CareSyncCaseStudyPage() {
 
               <Fold title="Typography scale" count={`${cs.typeScale.length} steps`}>
                 <p className="cs-section__body">
-                  An eight-step scale with clear role separation, so a clinician can read patient identity, status, source, and action in under two seconds per row. The largest element on any screen is a section heading, not a hero statement: this is a working interface, not a landing page.
+                  The scale has eight steps, each with its own job. I wanted a clinician to be able to read the patient, status, source and action on a row in under two seconds. The scale tops out at the 28px page title, and no screen has a hero headline.
                 </p>
                 <div className="af-type">
                   <div className="renewly-ds-type-scale">
@@ -265,7 +265,7 @@ export default function CareSyncCaseStudyPage() {
             <section className="cs-section" id="screenshots">
               <h2 className="cs-section__title">Desktop prototype screens</h2>
               <p className="cs-section__body">
-                Nine screens from the built React prototype cover the full clinician workflow. They are routed, deep-linkable, and captured from the deployed build rather than mocked up. Each screen went through repeated audit and refinement rounds before I froze it. Click any screen to see it in full.
+                Nine screens cover the clinician workflow: the eight in the sidebar and the patient profile. Each has its own link, and all were captured from the deployed React build, so none is a mock-up. I audited and refined each one several times before freezing it. Click any screen to see it in full.
               </p>
               {cs.desktopScreenshots.map((s, i) => (
                 <div key={s.title} className="renewly-screen-entry">
@@ -287,7 +287,7 @@ export default function CareSyncCaseStudyPage() {
             <section className="cs-section" id="mobile-screens">
               <h2 className="cs-section__title">Mobile prototype screens</h2>
               <p className="cs-section__body">
-                At 390px there is no page-level horizontal scroll. Below the desktop breakpoint the 232px sidebar becomes a bottom tab bar, and summary state moves above the list so counts are legible before scrolling. Three table screens keep their remaining columns inside a horizontal scroll container rather than truncating. Four other screens (Shift Briefing, patient profile, Operational Insights, and Settings) still clip content inside their containers at this width. They are documented under Responsive QA and in the limitations, and are not shown here as finished.
+                At 390px the page itself does not scroll sideways. Below the desktop breakpoint the 232px sidebar becomes a bottom tab bar, and summary counts sit above the list so they can be read before scrolling. Three table screens keep their other columns in a container that scrolls sideways, so nothing is truncated. Four other screens (Shift Briefing, patient profile, Operational Insights and Settings) still clip content inside their containers at this width. They are written up under Responsive QA and in the limitations, and I have left them out of this set because they are not finished.
               </p>
               <MobileGallery
                 label="CareSync mobile screens"
@@ -302,7 +302,7 @@ export default function CareSyncCaseStudyPage() {
             <section className="cs-section" id="ai-workflow">
               <h2 className="cs-section__title">AI-assisted workflow</h2>
               <p className="cs-section__body">
-                A six-stage loop ran for every screen: prompt, generate, audit, refine, freeze, systematise. AI accelerated exploration and implementation. The clinical framing, the colour semantics, and the decision about what to suppress versus surface stayed mine.
+                Every screen went through the same six stages: prompt, generate, audit, refine, freeze and systematise. AI made exploration and implementation faster. I kept the clinical framing, the meaning of each colour and the choice of what to show or hold back.
               </p>
               <Fold title="The six stages and what stayed human" count={`${cs.aiWorkflow.length} stages`}>
                 <div className="cs-ai-workflow-grid">
@@ -321,11 +321,11 @@ export default function CareSyncCaseStudyPage() {
             <section className="cs-section" id="iterations">
               <h2 className="cs-section__title">Testing and iterations</h2>
               <p className="cs-section__body">
-                I walked the clinician workflow end to end myself before each share, at desktop width and then at mobile width. That is a self-review: there was no structured usability testing and no session with practising clinicians. Seven rounds then moved the product from a dashboard-first draft to a shift-first system, and each was a structural change, not a cosmetic one.
+                Before each share I walked the clinician workflow from start to finish myself, at desktop width and then at mobile width. That is a self-review: there was no structured usability testing and no session with practising clinicians. Over seven rounds the product went from a draft built around a dashboard to one built around the shift. Each round changed how something was organised or how it behaved.
               </p>
               <IterationLog iterations={cs.iterations} />
               <Fold title="Questions to test with clinicians" count={`${cs.testingChecklist.length} questions`}>
-                <p className="cs-section__body">The path I walked: {cs.testingFlow}. These are the questions the review asks. They are not a record of passed tests.</p>
+                <p className="cs-section__body">The path I walked: {cs.testingFlow}. Below are the questions to ask along it. They are not a record of passed tests.</p>
                 <Checklist items={cs.testingChecklist} mark="box" />
               </Fold>
               <Fold title="Responsive QA" count={`${cs.responsiveQA.length} widths`}>
@@ -336,7 +336,7 @@ export default function CareSyncCaseStudyPage() {
 
             <section className="cs-section" id="details">
               <h2 className="cs-section__title">Details</h2>
-              <p className="cs-section__body">Reference material, folded so the story above reads quickly.</p>
+              <p className="cs-section__body">Reference material. Open the parts you need.</p>
 
               <Fold title="What this case study demonstrates" count={`${cs.demonstrates.length} points`}>
                 <ul className="af-list">
@@ -368,7 +368,7 @@ export default function CareSyncCaseStudyPage() {
               </Fold>
 
               <Fold title="Limitations and next steps" count={`${cs.limitations.length} limits, ${cs.nextSteps.length} next steps`}>
-                <p className="cs-section__body">This is a portfolio prototype using mock clinical data. It does not include:</p>
+                <p className="cs-section__body">This is a portfolio prototype that runs on mock clinical data. Here is what it does not do yet, and what I would do next.</p>
                 <div className="limitations-next-grid">
                   <div className="limitations-box">
                     <div className="limitations-box__heading">Current limitations</div>
@@ -405,8 +405,8 @@ export default function CareSyncCaseStudyPage() {
 
         <section className="cs-cta">
           <div className="container">
-            <h2 className="cs-cta__title">Explore the working prototype and project repository.</h2>
-            <p className="cs-cta__sub">React, a hand-built clinical design system, and a documented product workflow from problem framing to a deployed prototype.</p>
+            <h2 className="cs-cta__title">Try the prototype or read the code.</h2>
+            <p className="cs-cta__sub">The prototype is deployed, and the repository holds the React code and the clinical design system I built for it.</p>
             <div className="cs-cta__actions">
               <Button href={cs.prototypeUrl} variant="dark" external size="lg">
                 View live prototype &#x2197;
