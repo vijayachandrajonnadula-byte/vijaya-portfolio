@@ -36,16 +36,16 @@ export default function HomeHero() {
           <motion.p className="hhero__who" {...fade(0.05)}>Vijaya Chandra Jonnadula</motion.p>
           <h1 className="hhero__h1">{BOARD_LINES[0].say}</h1>
           <SplitFlap />
-          <motion.p className="hhero__sub" {...fade(1.4)}>
-            Senior UX designer in Hyderabad. I trained as an electronics engineer, so I find the signal, remove the noise, and prove it with working prototypes.
-          </motion.p>
-          <motion.div className="hhero__act" {...fade(1.6)}>
+          <p className="hhero__sub">
+            Senior UX designer in Hyderabad. I trained as an electronics engineer, and I build working prototypes of what I design.
+          </p>
+          <div className="hhero__act">
             <a className="btn-c btn-c--lg" href="#work" onClick={goWork}>See the work</a>
             <Link className="link-q" to="/ask">
               Ask me anything
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
-          </motion.div>
+          </div>
         </div>
         <motion.div {...fade(0.5)} style={{ width: '100%', minWidth: 0 }}><Receiver /></motion.div>
       </div>

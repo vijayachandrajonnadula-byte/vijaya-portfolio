@@ -24,7 +24,7 @@ export default function MoreWork() {
 
   return (
     <section className="wk-more" id="more" aria-labelledby="more-h">
-      <h3 id="more-h" className="wk-more__h">And a few more</h3>
+      <h3 id="more-h" className="wk-more__h">More work</h3>
       <ul className="wk-mini-grid">
         {rows.map(p => {
           const g = glimpseOf(p.id);
@@ -38,9 +38,8 @@ export default function MoreWork() {
                 )}
               </div>
               <div className="wk-mini__text">
-                <p className="wk-meta"><span>{p.year} · {p.category.split(' / ')[0]}</span></p>
                 <h4 className="wk-mini__title"><Link to={p.href} className="wk-link">{p.title}<span className="sr-only"> case study</span></Link></h4>
-                <p className="wk-mini__line">{p.subtitle}</p>
+                <p className="wk-mini__line">{p.category.split(' / ')[0]}, {p.year}</p>
                 <span className="wk-cta" aria-hidden="true">Read the case study <ArrowIcon /></span>
               </div>
             </li>

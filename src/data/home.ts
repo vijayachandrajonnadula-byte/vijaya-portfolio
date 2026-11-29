@@ -12,7 +12,7 @@ export const spotlight = [
   { id: 'pulse-design-system', tint: '#a9c0f2', prop: 'blocks', line: 'A design system rebuilt so AI tools can read it: components, rules, governance.' },
   { id: 'electronic-execution', tint: '#f6cdb4', prop: 'calendar', line: 'A validation protocol run on screen. The AI assistant proposes and never signs.' },
   { id: 'afs-enterprise-workflow', tint: '#c9bdf0', prop: 'dial', line: 'Setting up how an AI model scores accounts, in an enterprise admin portal.' },
-  { id: 'ai-workflow', tint: '#b9e3cf', prop: 'spark', line: 'From brief to deployed prototype. AI speeds up the work; I make the calls.' },
+  { id: 'ai-workflow', tint: '#b9e3cf', prop: 'spark', line: 'How I take a brief to a deployed prototype, and where AI tools come in.' },
 ] as const;
 
 /**

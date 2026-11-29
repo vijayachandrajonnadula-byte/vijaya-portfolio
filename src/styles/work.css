@@ -107,3 +107,14 @@
   .wk-node, .wk-node::after, .wk-arrow { transition: none; }
 }
 html[data-calm='on'] .wk-node, html[data-calm='on'] .wk-node::after, html[data-calm='on'] .wk-arrow { transition: none; }
+
+/* The work sits on the page by itself: no tinted slabs, spine or glow behind it. */
+.wk-rows2 { --wk-gap: clamp(72px, 9vw, 128px); }
+.wk-frame { border-radius: 10px; border: 0; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.55); }
+.wk-meta { font-size: 0.9375rem; }
+@media (max-width: 900px) { .wk-row2 { padding-left: 0; } }
+
+/* contact: one button, one quiet copy action */
+.contact__main { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 12px 20px; }
+.contact__copy { min-height: 44px; padding: 0 4px; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.contact__note { flex-basis: 100%; margin: 0; color: var(--c-ink2); }
