@@ -37,19 +37,19 @@ export function Part({ id, title, intro, tone = 'paper', wide, act, children }: 
 }
 
 /* ---------- hero: the name, with one heartbeat drawn through it ---------- */
-export function PulseHero({ line, summary, meta, actions }: { line: string; summary: ReactNode; meta: { k: string; v: string }[]; actions: ReactNode }) {
+export function PulseHero({ line, summary, meta, actions, word = 'PULSE', trace = true }: { line: string; summary: ReactNode; meta: { k: string; v: string }[]; actions?: ReactNode; word?: string; trace?: boolean }) {
   return (
     <header className="p3-hero">
       <div className="p3-in p3-in--wide">
         <h1 className="p3-hero__h1">
-          <span className="p3-hero__word">PULSE</span>
+          <span className="p3-hero__word">{word}</span>
           <span className="p3-hero__line">{line}</span>
-          <svg className="p3-hero__trace" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {trace && <svg className="p3-hero__trace" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path pathLength={1} d="M0 96 H430 l26 -8 l18 8 h30 l22 -86 l30 148 l24 -84 l16 22 h36 l20 -10 l20 10 H1200" />
-          </svg>
+          </svg>}
         </h1>
         <p className="p3-hero__sum">{summary}</p>
-        <div className="p3-hero__actions">{actions}</div>
+        {actions && <div className="p3-hero__actions">{actions}</div>}
         <dl className="p3-hero__meta">
           {meta.map(m => <div key={m.k}><dt>{m.k}</dt><dd>{m.v}</dd></div>)}
         </dl>

@@ -54,14 +54,14 @@ export const afsCaseStudy = {
   myPart:
     'I was a UX/UI Design Contributor on the Account Fit Score team. This write-up covers the configuration workflow, the condition builder and data source management.',
   outcome:
-    'The screens were Ready for Dev in Q4 2023, and Account Fit Score launched in ZoomInfo MarketingOS on 12 December 2023. Through 2025 it reached HubSpot, Microsoft Dynamics and the Salesforce Prioritize dashboard, on the same setup pattern.',
-  statusLabel: 'Shipped, December 2023',
+    'Final screens Ready for Dev in 2025. Account Fit Score is live in ZoomInfo, and through 2025 it reached HubSpot, Microsoft Dynamics and the Salesforce Prioritize dashboard on the same setup pattern.',
+  statusLabel: 'Live in ZoomInfo, 2025',
 
   snapshot: [
     { label: 'Role', value: 'UX/UI Design Contributor, Account Fit Score team' },
     { label: 'Company', value: 'ZoomInfo, enterprise B2B intelligence platform' },
     { label: 'Platform', value: 'Enterprise web application, Admin Portal' },
-    { label: 'Source', value: 'Final Figma UI screens, Q4/2023, Ready for Dev status' },
+    { label: 'Source', value: 'Final Figma UI screens, 2025, Ready for Dev status' },
     { label: 'Focus', value: 'Configuration workflow, condition builder, data source management' },
     { label: 'This page', value: 'My audit of the final screens: flow, decisions, notes for build' },
   ],
@@ -71,7 +71,7 @@ export const afsCaseStudy = {
     items: [
       'This is company work. I have left out business logic, scoring internals and team details on purpose.',
       'I rebuilt it from the final Figma screens. I have no research or discovery artifact to go with them, so every reason I give is my reading of the screens. None of it is a recorded fact.',
-      'The launch date, the later releases and the customer results come from ZoomInfo’s public release notes and product pages, listed under Sources at the end.',
+      'The 2025 releases and the customer results come from ZoomInfo’s public release notes and product pages, listed under Sources at the end.',
       'A decision tagged "Observed from the final screens" describes what the screens show and does not say who designed it. The tag "Designed by Vijay" is kept for decisions I have confirmed as my own.',
       'The screens are shown as exported. The workspace name (Cyberlock), the placeholder user name (Bob) and the third-party company names in the account lists are sample data. They are not client records.',
     ],
@@ -521,11 +521,27 @@ export const afsCaseStudy = {
     { title: 'Retrain as the business changes', body: 'The model can be reconfigured and retrained when the conditions, the data or the market change.', mine: 'Screen 11 has Retrain Model, screen 04 the Auto-update toggle, and the row menu on screen 12 can change the data source.' },
   ],
 
-  /** Public release history. Dates and wording from ZoomInfo’s release notes. `link` ties a release to these screens. */
+  /** The AI process, in five stages. The page is organised by these: every screen and decision sits under one. */
+  stages: [
+    { id: 'teach', name: 'Teach', model: 'Learns from deals the team has already won.', person: 'Chooses where those deals come from: Salesforce or a file.', screens: ['01', '02', '03'], decisions: ['02', '04'] },
+    { id: 'define', name: 'Define', model: 'Uses only the records that match the team’s conditions.', person: 'Sets the conditions and sees which accounts match before committing.', screens: ['04', '05', '06', '07'], decisions: ['06', '05', '03', '08'] },
+    { id: 'train', name: 'Train', model: 'Matches the records to company data, learns the pattern and scores every account. It can take up to a day.', person: 'Needs to know it saved, that the data arrived, and when to come back.', screens: ['08', '09', '10'], decisions: ['01'] },
+    { id: 'explain', name: 'Explain', model: 'Scores accounts 0 to 100 as Low, Moderate or Great fit, with the attributes behind the scores.', person: 'Needs to trust the result: why these accounts, and how many of each.', screens: ['11'], decisions: [] },
+    { id: 'improve', name: 'Improve', model: 'Can be retrained when the conditions, the data or the market change.', person: 'Edits, renames, changes the source or retrains, and decides whether it updates itself.', screens: ['12'], decisions: ['07'] },
+  ],
+
+  /** What each stage’s screens are for, in one line (shown under the stage heading). */
+  stageLines: {
+    teach: 'The model is only as good as the deals it learns from, so the first job is getting the right data in, with the least effort.',
+    define: 'People who know their customers, but not machine learning, tell the model which deals count, and see the effect before training starts.',
+    train: 'Training is slow and invisible. The screens turn a long wait into three clear answers: it saved, your data arrived, we will email you.',
+    explain: 'A score nobody understands gets ignored. The results show the spread of fit and the factors that drove it.',
+    improve: 'Markets move and conditions change. Everything needed to keep the model current sits on the row and the results.',
+  } as Record<string, string>,
+
+  /** Public release history for 2025. Dates and wording from ZoomInfo’s release notes. `link` ties a release to these screens. */
   releases: [
-    { date: 'Q4 2023', title: 'Final screens marked Ready for Dev', body: 'The twelve screens on this page: setup through Salesforce or a file, conditions, processing, the ready email and the results.', link: '' , mine: true },
-    { date: '12 Dec 2023', title: 'Account Fit Score launches in MarketingOS', body: 'ZoomInfo’s release notes list a predictive scoring model, scores from 0 to 100 in Low, Moderate or Great fit, the key attributes behind each score, setup through a direct Salesforce integration or a file upload, and a new filter to narrow to high-potential accounts.', link: 'The two data sources and the three fit bands are the ones on these screens.' },
-    { date: '22 Jan 2025', title: 'An easier file upload', body: 'The upload now finds the domain column whatever it is called (url, domain, website) and ignores the rest. The minimum file size dropped from 100 accounts to 50.', link: 'Decision 02 flagged the 100-customer file as a real hurdle for teams without a CRM.' },
+    { date: '22 Jan 2025', title: 'An easier file upload', body: 'The upload now finds the domain column whatever it is called (url, domain, website) and ignores the rest. The minimum file size dropped from 100 accounts to 50.', link: 'Stage 1, Teach, flagged the 100-customer file as a real hurdle for teams without a CRM.' },
     { date: '19 Feb 2025', title: 'Scores from Microsoft Dynamics', body: 'Teams on Microsoft Dynamics can generate their score from it, and those scores refresh automatically every 90 days.', link: 'The same choice the Auto-update toggle on screen 04 gives a team: keep the model current without redoing the setup.' },
     { date: '18 Mar 2025', title: 'HubSpot, and scores inside Salesforce', body: 'HubSpot data can now drive the score, set up with a default condition (Lifecycle Stage = Customer) and up to 10 filters per object type. Salesforce users see the score, fit category and score name in the Prioritize dashboard.', link: 'The default condition and the 10-condition limit are the pattern from screen 04, carried to a second CRM.' },
     { date: '17 Jun 2025', title: 'Match statistics for uploads', body: 'Admins can see how many uploaded records matched ZoomInfo’s data, download the original file and find the domains that did not match, under Admin Portal, AFS, then the model.', link: 'The question screen 09 answers with its imported-accounts count: did my data arrive?' },
@@ -551,7 +567,6 @@ export const afsCaseStudy = {
   ],
 
   sources: [
-    { label: 'ZoomInfo MarketingOS release notes, 2023 (12 Dec 2023 release)', href: 'https://tech-docs-library.zoominfo.com/public-marketingos-2023-release-notes.pdf' },
     { label: 'ZoomInfo Marketing release notes, 2025', href: 'https://tech-docs-library.zoominfo.com/public-zoominfo-marketing-2025-release-notes.pdf' },
     { label: 'ZoomInfo, Predictive modelling and Account Fit Score', href: 'https://www.zoominfo.com/offers/predictive-modeling' },
   ],

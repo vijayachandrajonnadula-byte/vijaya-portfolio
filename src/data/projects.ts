@@ -118,7 +118,7 @@ export const projects: Project[] = [
     href: '/projects/afs-enterprise-workflow',
     image: '/images/projects/afs/screens/afs-screen-01.png',
     category: 'Enterprise / B2B',
-    year: '2023',
+    year: '2025',
     sprint: 'Company project',
   },
   {
