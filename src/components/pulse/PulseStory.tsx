@@ -23,10 +23,11 @@ export function useSeen<T extends HTMLElement>(margin = '0px 0px -15% 0px') {
 }
 
 /* ---------- section ---------- */
-export function Part({ id, title, intro, tone = 'paper', wide, children }: { id: string; title: string; intro?: ReactNode; tone?: 'paper' | 'ink' | 'tile'; wide?: boolean; children?: ReactNode }) {
+export function Part({ id, title, intro, tone = 'paper', wide, act, children }: { id: string; title: string; intro?: ReactNode; tone?: 'paper' | 'ink' | 'tile'; wide?: boolean; act?: number; children?: ReactNode }) {
   return (
-    <section className={`p3-part p3-part--${tone}`} id={id} aria-labelledby={`${id}-h`}>
+    <section className={`p3-part p3-part--${tone}${act ? ' p3-part--act' : ''}`} id={id} aria-labelledby={`${id}-h`}>
       <div className={`p3-in${wide ? ' p3-in--wide' : ''}`}>
+        {act && <span className="p3-act" aria-hidden="true">{act}</span>}
         <h2 id={`${id}-h`} className="p3-h2">{title}</h2>
         {intro && <div className="p3-intro">{intro}</div>}
         {children}

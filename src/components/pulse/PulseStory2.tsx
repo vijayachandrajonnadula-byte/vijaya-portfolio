@@ -111,6 +111,39 @@ export function FailureBoard({ modes }: { modes: string[] }) {
   );
 }
 
+/**
+ * The turning point: MUI underneath, the PULSE wrapper on top. One small screen drawn twice, MUI's default theme on the
+ * left and PULSE's tokens on the right; drag the handle (a real range input) to move the seam.
+ */
+function MiniScreen() {
+  return (
+    <div className="wp-ui" aria-hidden="true">
+      <div className="wp-tabs"><span className="on">Executions</span><span>Templates</span><span>Reports</span><span>Archive</span></div>
+      <div className="wp-field"><label>Protocol name</label><div className="wp-input">Cleaning validation, line 4</div></div>
+      <div className="wp-row"><span className="wp-chip">Approved</span><span className="wp-chip wp-chip--warn">In review</span><span className="wp-chip">Approved</span><span className="wp-chip wp-chip--warn">In review</span></div>
+      <div className="wp-row wp-row--end"><span className="wp-btn wp-btn--line">Cancel</span><span className="wp-btn">Create execution</span></div>
+    </div>
+  );
+}
+export function WrapperPeel() {
+  const [v, setV] = useState(50);
+  return (
+    <figure className="p3-wrap">
+      <div className="p3-wrap__stage" style={{ '--v': `${v}%` } as React.CSSProperties}>
+        <div className="p3-wrap__layer p3-wrap__layer--mui"><MiniScreen /></div>
+        <div className="p3-wrap__layer p3-wrap__layer--pulse"><MiniScreen /></div>
+        <span className="p3-wrap__seam" aria-hidden="true" />
+      </div>
+      <label className="p3-wrap__ctl">
+        <span className="p3-wrap__end">MUI, default theme</span>
+        <input type="range" min={0} max={100} value={v} onChange={e => setV(+e.target.value)} aria-label="Move the seam between MUI and the PULSE wrapper" aria-valuetext={`${v}% shows MUI underneath`} />
+        <span className="p3-wrap__end">With the PULSE wrapper</span>
+      </label>
+      <figcaption>Drawn for this page: the same screen with MUI’s default theme and with PULSE’s own tokens (brand navy, Inter, sentence-case buttons, PULSE radii). The wrapper changes how the parts look and are named; MUI still does the work underneath.</figcaption>
+    </figure>
+  );
+}
+
 /** Three audiences, one tab each. */
 export function Audiences({ items }: { items: { title: string; who: string; body: string; sessions?: string[] }[] }) {
   const [at, setAt] = useState(0);

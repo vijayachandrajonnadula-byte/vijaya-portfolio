@@ -12,7 +12,7 @@
   .chbar ol { display: grid; justify-items: end; }
   /* the column is only as wide as its ticks (44px); names float to its left, outside the layout, so nothing on the
      page sits under an invisible label */
-  .chbar a { position: relative; justify-content: flex-end; width: 44px; min-height: min(36px, calc((100vh - 160px) / 16)); padding: 0 4px; }
+  .chbar a { position: relative; justify-content: flex-end; width: 44px; min-height: min(36px, calc((100vh - 160px) / 18)); padding: 0 4px; }
   .chbar__label { position: absolute; right: calc(100% + 2px); top: 50%; margin-top: -0.95em; }
   .chbar__tick { flex: none; width: 14px; height: 2px; border-radius: 1px; background: #8a8f99; } /* mid-grey: visible on the paper and the asphalt chapters */
   .chbar a[aria-current] .chbar__tick { width: 28px; height: 3px; background: #ff3b30; }

@@ -126,9 +126,9 @@ export const pressures = [
 export const phases = [
   { title: 'Discovery and research', body: 'An audit of how components were really used across the products, and a session on how the system could fail.' },
   { title: 'Foundations and tokens', body: 'Colour, type, spacing and motion as variables, so design and engineering share one vocabulary.' },
-  { title: 'Components in Figma', body: 'Each component with its own documentation page: anatomy, variants and sizes, usage and the mistakes review kept catching.' },
+  { title: 'Components in Figma', body: 'Each component with its own documentation page: anatomy, variants and sizes, usage and the mistakes review kept catching.', mine: 'I rebuilt the Figma components as a PULSE wrapper on top of MUI’s own Figma components.' },
   { title: 'Documentation', body: 'Written alongside the components, as part of the system rather than after it.', mine: 'Storybook stories for every component, generated from the code so they cannot drift.' },
-  { title: 'Component library in code', body: 'React components on MUI, themed with the system’s own tokens.', mine: 'With a developer, I built the library from per-variant specs read out of the Figma file.' },
+  { title: 'Component library in code', body: 'A Storybook of coded components, kept in step with Figma by hand. This is where the two drifted apart.', mine: 'With a developer, I rebuilt the library on MUI from per-variant specs read out of the new Figma file.' },
   { title: 'Adoption and migration', body: 'Product teams moved their screens onto the library, with training and office hours alongside.', mine: 'A lint rule that stops product pages importing the UI library underneath.' },
   { title: 'Measurement and iteration', body: 'Checking the system against the live products and fixing what drifted.', mine: 'A log of every place the code departs from Figma, with the reason.', tag: 'Ongoing' },
   { title: 'AI readiness', body: 'Making the system readable by AI assistants as well as people.', mine: 'Written rules, micro templates, intents, a generated registry and checks that fail the build.', tag: 'Ongoing' },
