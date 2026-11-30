@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion,useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import type { Slot } from '../../data/pulseImages';
-import SectionSheet from '../case-study/SectionSheet';
+import ChapterBar from '../case-study/ChapterBar';
+import '../../styles/case-motor.css';
 import Img from '../case-study/Img';
-import { useIndicator } from '../case-study/useIndicator';
-import { isJumping } from '../case-study/jump';
 import '../../styles/case-v2.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -38,68 +37,17 @@ export function CaseHero({ minutes, title, summary, evidence, meta, actions }: {
 export interface Section { id: string; label: string }
 
 export function CaseShell({ side, sections, children }: { side: { k: string; v: string }[]; sections: Section[]; children: ReactNode }) {
-  const [active, setActive] = useState(sections[0]?.id);
-  const lock = useRef(false);
-  const list = useRef<HTMLOListElement>(null);
-  useIndicator(list, 'a.is-active', active);
-
-  // keep the active entry visible when the list is taller than the screen
-  useEffect(() => {
-    const a = list.current?.querySelector<HTMLElement>('a.is-active');
-    const box = a?.closest('aside');
-    if (a && box) { const r = a.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 8 || r.bottom > b.bottom - 8) a.scrollIntoView({ block: 'nearest' }); }
-  }, [active]);
-
-  useEffect(() => {
-    const els = sections.map(s => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(entries => {
-      if (lock.current) return;
-      const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (vis) setActive(vis.target.id);
-    }, { rootMargin: '-18% 0px -70% 0px' });
-    els.forEach(e => io.observe(e));
-    return () => io.disconnect();
-  }, [sections]);
-
-  const go = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (!el) return;
-    setActive(id); lock.current = true; window.setTimeout(() => { lock.current = false; }, 900);
-    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -110 }); else el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const skip = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const target = document.querySelector<HTMLElement>('.pk-main');
-    if (!target) return;
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ behavior: 'auto', block: 'start' });
-  };
-
+  // Same navigation as every case study: chapter ticks on the right (desktop), a slim strip on phones.
+  // The facts that used to sit in the side column open the content instead.
   return (
     <div className="pk-shell">
-      <aside className="pk-side" aria-label="Case study details">
-        <dl>
+      <ChapterBar chapters={sections} after=".pk-hero h1" />
+      <div className="pk-main">
+        <dl className="pk-facts">
           {side.map(m => <div key={m.k}><dt>{m.k}</dt><dd>{m.v}</dd></div>)}
         </dl>
-        <nav aria-label="On this page">
-          <a href="#main" className="cs-skip" onClick={skip}>Skip to case study</a>
-          <p className="pk-side__h">On this page</p>
-          <ol ref={list}>
-            {sections.map((s, i) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} onClick={go(s.id)} onFocus={e => e.currentTarget.scrollIntoView({ block: 'nearest' })} className={active === s.id ? 'is-active' : undefined} aria-current={active === s.id ? 'true' : undefined}>
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </aside>
-      <div className="pk-main">{children}</div>
-      <SectionSheet sections={sections} variant="pk" />
+        {children}
+      </div>
     </div>
   );
 }
