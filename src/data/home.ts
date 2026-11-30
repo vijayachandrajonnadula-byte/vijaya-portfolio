@@ -55,7 +55,7 @@ export const workPreviews: WorkPreview[] = [
     users: 'RevOps and sales operations teams',
     decision: 'Two data paths: CRM and CSV.',
     why: 'One path dead-ends teams whose CRM is not connected yet. CSV lets them start now and move later.',
-    proof: 'Dev-ready screens, Q4 2023',
+    proof: 'Dev-ready screens, 2025',
     stack: ['Figma', 'Admin Portal', 'IA'],
   },
   {

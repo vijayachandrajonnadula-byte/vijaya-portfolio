@@ -1,0 +1,49 @@
+/* AFS case study additions (2026-11-30): dark bands, release timeline, reported results, measures, sources. */
+
+/* dark chapters inside the case-study column: full width, asphalt */
+html .cs-content > .cs-section.afs-band { background: #0c0e12; box-shadow: 0 0 0 100vmax #0c0e12; clip-path: inset(0 -100vmax); color: #eef0f4; }
+html .cs-content > .cs-section.afs-band .cs-section__title { color: #fff; }
+html .cs-content > .cs-section.afs-band .cs-section__body { color: #c9ced8; }
+html .afs-band .p3-road { margin-top: 28px; }
+
+/* release timeline */
+.afs-rel { list-style: none; margin: 32px 0 0; padding: 0; position: relative; }
+.afs-rel::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: #2c313c; }
+.afs-rel li { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; padding: 0 0 34px 32px; }
+.afs-rel li::before { content: ''; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #0c0e12; border: 2px solid #b4ccff; }
+.afs-rel li.is-mine::before { background: #ff3b30; border-color: #ff3b30; box-shadow: 0 0 10px rgba(255, 59, 48, 0.6); }
+.afs-rel__date { font: italic 800 1.5rem/1.1 'Barlow Condensed', sans-serif; color: #fff; }
+.afs-rel h3 { margin: 0; font: 700 1.6rem/1.1 'Barlow Condensed', sans-serif; color: #fff; }
+.afs-rel p { margin: 8px 0 0; color: #c9ced8; line-height: 1.6; max-width: 40em; }
+.afs-rel .afs-rel__link { padding: 10px 14px; border-radius: 12px; background: #171a21; color: #dfe3ea; }
+.afs-rel__link b { color: #b4ccff; }
+@media (max-width: 700px) { .afs-rel li { grid-template-columns: 1fr; } }
+
+/* reported results */
+.afs-num { margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 3px solid var(--c-ink, #141416); padding-top: 22px; }
+.afs-num dd { margin: 0; font: italic 800 clamp(3.4rem, 7vw, 5.6rem)/0.9 'Barlow Condensed', sans-serif; color: var(--c-ink, #141416); }
+.afs-num dt { margin-top: 10px; display: grid; gap: 6px; line-height: 1.45; }
+.afs-num dt b { font-size: 1.0625rem; }
+.afs-num dt span { font-size: 0.9375rem; color: var(--c-ink2, #46464d); }
+.afs-num__note { margin: 18px 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--c-ink2, #46464d); max-width: 46em; }
+@media (max-width: 760px) { .afs-num { grid-template-columns: 1fr; } }
+
+.afs-measure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; border-top: 2px solid var(--c-ink, #141416); }
+.afs-measure > div { padding: 16px 0; border-bottom: 1px solid var(--c-line, #e4e4e7); }
+.afs-measure h4 { margin: 0 0 6px; font: 700 1.3rem/1.1 'Barlow Condensed', sans-serif; }
+.afs-measure p { margin: 0; color: var(--c-ink2, #46464d); line-height: 1.5; }
+@media (max-width: 860px) { .afs-measure { grid-template-columns: 1fr; } }
+
+.afs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@media (max-width: 860px) { .afs-two { grid-template-columns: 1fr; } }
+
+/* type floor (ui-ux-pro-max: readable font size, consistent scale 14 / 15 / 18): no secondary text under 14px */
+html .aud-afs :is(.snapshot-card__label, .afs-comp-usage__label, .afs-comp-usage__text, .aud-notes__sc, .aud-sketch__tag,
+  .afs-ds-tile__label, .aud-decision__basis, .aud-decision__screens, .aud-sketch__purpose, .aud-details__count,
+  .afs-user-card__type, .afs-user-card__tasks-label, .cs-hero__browser-url) { font-size: 0.875rem; }
+html .aud-afs dt, html .aud-afs .cs-hero__meta dt { font-size: 0.875rem; }
+html .aud-afs .aud-decision__list dt { font-size: 0.875rem; text-transform: none; letter-spacing: 0; font-weight: 600; }
+html .aud-afs :is(.aud-mini li, .afs-user-card__task, .afs-feature-tree__item, .aud-notes li, summary) { font-size: 0.9375rem; }
+
+.afs-sources ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 10px; }
+.afs-sources a { color: var(--c-accent, #1e3a6e); text-underline-offset: 3px; }

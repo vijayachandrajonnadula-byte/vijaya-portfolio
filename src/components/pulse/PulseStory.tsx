@@ -37,19 +37,19 @@ export function Part({ id, title, intro, tone = 'paper', wide, act, children }: 
 }
 
 /* ---------- hero: the name, with one heartbeat drawn through it ---------- */
-export function PulseHero({ line, summary, meta, actions }: { line: string; summary: ReactNode; meta: { k: string; v: string }[]; actions: ReactNode }) {
+export function PulseHero({ line, summary, meta, actions, word = 'PULSE', trace = true }: { line: string; summary: ReactNode; meta: { k: string; v: string }[]; actions?: ReactNode; word?: string; trace?: boolean }) {
   return (
     <header className="p3-hero">
       <div className="p3-in p3-in--wide">
         <h1 className="p3-hero__h1">
-          <span className="p3-hero__word">PULSE</span>
+          <span className="p3-hero__word">{word}</span>
           <span className="p3-hero__line">{line}</span>
-          <svg className="p3-hero__trace" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {trace && <svg className="p3-hero__trace" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path pathLength={1} d="M0 96 H430 l26 -8 l18 8 h30 l22 -86 l30 148 l24 -84 l16 22 h36 l20 -10 l20 10 H1200" />
-          </svg>
+          </svg>}
         </h1>
         <p className="p3-hero__sum">{summary}</p>
-        <div className="p3-hero__actions">{actions}</div>
+        {actions && <div className="p3-hero__actions">{actions}</div>}
         <dl className="p3-hero__meta">
           {meta.map(m => <div key={m.k}><dt>{m.k}</dt><dd>{m.v}</dd></div>)}
         </dl>
@@ -91,7 +91,7 @@ export function Converge({ from, to, cats, before, after }: { from: number; to: 
 }
 
 /* ---------- the route: six stops on a road; the car drives to the one you pick ---------- */
-export function Road({ stops, label = 'The steps' }: { stops: { title: string; body: string; tag?: string; mine?: string }[]; label?: string }) {
+export function Road({ stops, label = 'The steps', mineLabel = 'My part:' }: { stops: { title: string; body: string; tag?: string; mine?: string }[]; label?: string; mineLabel?: string }) {
   const [at, setAt] = useState(0);
   const [ref, seen] = useSeen<HTMLDivElement>();
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
@@ -114,7 +114,7 @@ export function Road({ stops, label = 'The steps' }: { stops: { title: string; b
             <span className="p3-road__name">{s.title}</span>
             {(s.tag || s.mine) && (
               <span className="p3-road__flags">
-                {s.mine && <em className="p3-road__flag p3-road__flag--mine">My part</em>}
+                {s.mine && mineLabel === 'My part:' && <em className="p3-road__flag p3-road__flag--mine">My part</em>}
                 {s.tag && <em className="p3-road__flag">{s.tag}</em>}
               </span>
             )}
@@ -124,7 +124,7 @@ export function Road({ stops, label = 'The steps' }: { stops: { title: string; b
       <div className="p3-road__panel" id="road-panel" role="tabpanel" aria-labelledby={`road-t${at}`}>
         <h3 key={at}>{cur.title}{cur.tag && <em>{cur.tag}</em>}</h3>
         <p key={`b${at}`}>{cur.body}</p>
-        {cur.mine && <p key={`m${at}`} className="p3-road__mine"><b>My part:</b> {cur.mine}</p>}
+        {cur.mine && <p key={`m${at}`} className="p3-road__mine"><b>{mineLabel}</b> {cur.mine}</p>}
         <div className="p3-road__nav">
           <button type="button" disabled={at === 0} onClick={() => setAt(at - 1)}>Previous step</button>
           <button type="button" disabled={at === stops.length - 1} onClick={() => setAt(at + 1)}>Next step</button>

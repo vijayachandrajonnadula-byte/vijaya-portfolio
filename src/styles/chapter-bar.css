@@ -12,13 +12,13 @@
   .chbar ol { display: grid; justify-items: end; }
   /* the column is only as wide as its ticks (44px); names float to its left, outside the layout, so nothing on the
      page sits under an invisible label */
-  .chbar a { position: relative; justify-content: flex-end; width: 44px; min-height: min(36px, calc((100vh - 160px) / 18)); padding: 0 4px; }
+  .chbar a { position: relative; justify-content: flex-end; width: 44px; min-height: min(44px, calc((100vh - 120px) / var(--n, 18))); padding: 0 4px; }
   .chbar__label { position: absolute; right: calc(100% + 2px); top: 50%; margin-top: -0.95em; }
   .chbar__tick { flex: none; width: 14px; height: 2px; border-radius: 1px; background: #8a8f99; } /* mid-grey: visible on the paper and the asphalt chapters */
   .chbar a[aria-current] .chbar__tick { width: 28px; height: 3px; background: #ff3b30; }
   .chbar a:hover .chbar__tick { background: var(--c-ink, #141416); width: 22px; }
   /* names: only the current one, until the column is hovered or focused */
-  .chbar__label { font-size: 0.8125rem; font-weight: 500; white-space: nowrap; padding: 3px 8px; border-radius: 6px; background: var(--c-bg, #fff); color: var(--c-ink, #141416); box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35); opacity: 0; translate: 6px 0; pointer-events: none; }
+  .chbar__label { font-size: 0.875rem; font-weight: 500; white-space: nowrap; padding: 3px 8px; border-radius: 6px; background: var(--c-bg, #fff); color: var(--c-ink, #141416); box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35); opacity: 0; translate: 6px 0; pointer-events: none; }
   .chbar a[aria-current] .chbar__label { opacity: 1; translate: 0 0; font-weight: 600; }
   .chbar:hover .chbar__label, .chbar:focus-within .chbar__label { opacity: 1; translate: 0 0; pointer-events: auto; }
   .chbar__track { display: none; }

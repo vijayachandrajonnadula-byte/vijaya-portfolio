@@ -54,14 +54,14 @@ export const afsCaseStudy = {
   myPart:
     'I was a UX/UI Design Contributor on the Account Fit Score team. This write-up covers the configuration workflow, the condition builder and data source management.',
   outcome:
-    'Final dev-ready screens (Q4 2023). I claim no shipped result or metrics. I have rebuilt the structure and the reasoning on this page from those screens.',
-  statusLabel: 'Dev-ready, reconstructed from final screens',
+    'Final screens Ready for Dev in 2025. Account Fit Score is live in ZoomInfo, and through 2025 it reached HubSpot, Microsoft Dynamics and the Salesforce Prioritize dashboard on the same setup pattern.',
+  statusLabel: 'Live in ZoomInfo, 2025',
 
   snapshot: [
     { label: 'Role', value: 'UX/UI Design Contributor, Account Fit Score team' },
     { label: 'Company', value: 'ZoomInfo, enterprise B2B intelligence platform' },
     { label: 'Platform', value: 'Enterprise web application, Admin Portal' },
-    { label: 'Source', value: 'Final Figma UI screens, Q4/2023, Ready for Dev status' },
+    { label: 'Source', value: 'Final Figma UI screens, 2025, Ready for Dev status' },
     { label: 'Focus', value: 'Configuration workflow, condition builder, data source management' },
     { label: 'This page', value: 'My audit of the final screens: flow, decisions, notes for build' },
   ],
@@ -71,6 +71,7 @@ export const afsCaseStudy = {
     items: [
       'This is company work. I have left out business logic, scoring internals and team details on purpose.',
       'I rebuilt it from the final Figma screens. I have no research or discovery artifact to go with them, so every reason I give is my reading of the screens. None of it is a recorded fact.',
+      'The 2025 releases and the customer results come from ZoomInfo’s public release notes and product pages, listed under Sources at the end.',
       'A decision tagged "Observed from the final screens" describes what the screens show and does not say who designed it. The tag "Designed by Vijay" is kept for decisions I have confirmed as my own.',
       'The screens are shown as exported. The workspace name (Cyberlock), the placeholder user name (Bob) and the third-party company names in the account lists are sample data. They are not client records.',
     ],
@@ -506,6 +507,68 @@ export const afsCaseStudy = {
     'The file-upload path, Retrain and other states appear only as sketches in the appendix, labelled as reconstructions, because their screens are not in my reference set.',
     'Colours and type are approximate, estimated from screenshots. I did not extract design tokens from Figma.',
     'I have not marked which individual decisions I designed. "Observed from the final screens" is the only attribution a decision carries until I confirm it.',
+  ],
+
+  /* ---------- added 2026-11-30 from ZoomInfo's public release notes and predictive modelling page ---------- */
+
+  /** How the model works (public sources), and where the twelve screens expose each step. */
+  aiSteps: [
+    { title: 'Start from deals already won', body: 'The model learns from closed-won opportunities in the team’s CRM, or from a file listing its best-fit customers.', mine: 'Screen 03 recommends Salesforce and keeps a file upload one click away. The file asks for the websites of at least 100 best-fit customers.' },
+    { title: 'Narrow it with conditions', body: 'The team decides which records count, with conditions on the Account or the Opportunity object.', mine: 'Screens 04 to 06: a default condition, {Account Type} is {Customer}, up to 10 conditions, each edited in place, with matching accounts previewed beside them.' },
+    { title: 'Match to company data', body: 'Each record is matched to ZoomInfo’s company data: industry, revenue, location, technographics and more. ZoomInfo does not publish the full list of attributes.', mine: 'Screen 09 says how many accounts were imported (296 in the sample data) while scoring is still running.' },
+    { title: 'Learn the pattern, score every account', body: 'The model learns which attributes the best customers share, then scores every available account from 0 to 100 as a Low, Moderate or Great fit.', mine: 'Screen 08 marks the configuration Processing and says scoring might take up to 24 hours. Screen 10 is the email that arrives when it is done.' },
+    { title: 'Explain the score', body: 'Each score comes with the attributes that contributed most, so a team can see why an account ranks high.', mine: 'Screens 10 and 11: the top contributing factors, the distribution across three fit bands and examples of great-fit accounts.' },
+    { title: 'Retrain as the business changes', body: 'The model can be reconfigured and retrained when the conditions, the data or the market change.', mine: 'Screen 11 has Retrain Model, screen 04 the Auto-update toggle, and the row menu on screen 12 can change the data source.' },
+  ],
+
+  /** The AI process, in five stages. The page is organised by these: every screen and decision sits under one. */
+  stages: [
+    { id: 'teach', name: 'Teach', model: 'Learns from deals the team has already won.', person: 'Chooses where those deals come from: Salesforce or a file.', screens: ['01', '02', '03'], decisions: ['02', '04'] },
+    { id: 'define', name: 'Define', model: 'Uses only the records that match the team’s conditions.', person: 'Sets the conditions and sees which accounts match before committing.', screens: ['04', '05', '06', '07'], decisions: ['06', '05', '03', '08'] },
+    { id: 'train', name: 'Train', model: 'Matches the records to company data, learns the pattern and scores every account. It can take up to a day.', person: 'Needs to know it saved, that the data arrived, and when to come back.', screens: ['08', '09', '10'], decisions: ['01'] },
+    { id: 'explain', name: 'Explain', model: 'Scores accounts 0 to 100 as Low, Moderate or Great fit, with the attributes behind the scores.', person: 'Needs to trust the result: why these accounts, and how many of each.', screens: ['11'], decisions: [] },
+    { id: 'improve', name: 'Improve', model: 'Can be retrained when the conditions, the data or the market change.', person: 'Edits, renames, changes the source or retrains, and decides whether it updates itself.', screens: ['12'], decisions: ['07'] },
+  ],
+
+  /** What each stage’s screens are for, in one line (shown under the stage heading). */
+  stageLines: {
+    teach: 'The model is only as good as the deals it learns from, so the first job is getting the right data in, with the least effort.',
+    define: 'People who know their customers, but not machine learning, tell the model which deals count, and see the effect before training starts.',
+    train: 'Training is slow and invisible. The screens turn a long wait into three clear answers: it saved, your data arrived, we will email you.',
+    explain: 'A score nobody understands gets ignored. The results show the spread of fit and the factors that drove it.',
+    improve: 'Markets move and conditions change. Everything needed to keep the model current sits on the row and the results.',
+  } as Record<string, string>,
+
+  /** Public release history for 2025. Dates and wording from ZoomInfo’s release notes. `link` ties a release to these screens. */
+  releases: [
+    { date: '22 Jan 2025', title: 'An easier file upload', body: 'The upload now finds the domain column whatever it is called (url, domain, website) and ignores the rest. The minimum file size dropped from 100 accounts to 50.', link: 'Stage 1, Teach, flagged the 100-customer file as a real hurdle for teams without a CRM.' },
+    { date: '19 Feb 2025', title: 'Scores from Microsoft Dynamics', body: 'Teams on Microsoft Dynamics can generate their score from it, and those scores refresh automatically every 90 days.', link: 'The same choice the Auto-update toggle on screen 04 gives a team: keep the model current without redoing the setup.' },
+    { date: '18 Mar 2025', title: 'HubSpot, and scores inside Salesforce', body: 'HubSpot data can now drive the score, set up with a default condition (Lifecycle Stage = Customer) and up to 10 filters per object type. Salesforce users see the score, fit category and score name in the Prioritize dashboard.', link: 'The default condition and the 10-condition limit are the pattern from screen 04, carried to a second CRM.' },
+    { date: '17 Jun 2025', title: 'Match statistics for uploads', body: 'Admins can see how many uploaded records matched ZoomInfo’s data, download the original file and find the domains that did not match, under Admin Portal, AFS, then the model.', link: 'The question screen 09 answers with its imported-accounts count: did my data arrive?' },
+  ],
+
+  /** Results ZoomInfo publishes on its predictive modelling page, where Account Fit Score is the featured model. */
+  reported: [
+    { value: '43%', label: 'more likely to turn into qualified pipeline', detail: 'Opportunities at higher-scoring accounts, reported by Spekit’s RevOps Manager.' },
+    { value: '58%', label: 'faster through qualification, on average', detail: 'The same Spekit opportunities at higher-scoring accounts.' },
+    { value: '86%', label: 'of wins from accounts scored A or B', detail: 'Reported by Xactly’s CMO, alongside 77% of marketing-qualified leads and 78% of opportunities.' },
+  ],
+  reportedNote:
+    'These are customer results ZoomInfo publishes about its predictive scoring. The page does not say which scoring model each customer used, and none of them is a measurement of the screens on this page.',
+
+  /** What I would watch on the setup flow itself. */
+  measures: [
+    { title: 'Setup completion', body: 'How many teams that open Configure AFS reach Save Configuration, split by Salesforce and file.' },
+    { title: 'Return from the email', body: 'How many people come back through the “AFS is ready” email, and how many keep checking the list instead.' },
+    { title: 'Calibration before save', body: 'How often conditions change before the first save, and whether the account preview is read.' },
+    { title: 'Retraining', body: 'How often a model is retrained, and how many teams switch Auto-update on.' },
+    { title: 'Use of the score', body: 'How often the fit filter is used to build lists and audiences once scores are active.' },
+    { title: 'Support load', body: 'Questions about “did it save?” and “did my data arrive?”, before and after the processing and match-rate details.' },
+  ],
+
+  sources: [
+    { label: 'ZoomInfo Marketing release notes, 2025', href: 'https://tech-docs-library.zoominfo.com/public-zoominfo-marketing-2025-release-notes.pdf' },
+    { label: 'ZoomInfo, Predictive modelling and Account Fit Score', href: 'https://www.zoominfo.com/offers/predictive-modeling' },
   ],
 
   reflection:

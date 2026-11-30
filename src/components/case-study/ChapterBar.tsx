@@ -87,7 +87,7 @@ export default function ChapterBar({ chapters, after = '.p3-hero' }: { chapters:
   };
 
   return (
-    <nav ref={nav} className="chbar" aria-label="Chapters of this case study" data-shown={shown ? 'true' : 'false'} data-down={down ? 'true' : 'false'}>
+    <nav ref={nav} className="chbar" aria-label="Chapters of this case study" data-shown={shown ? 'true' : 'false'} data-down={down ? 'true' : 'false'} style={{ '--n': chapters.length } as React.CSSProperties}>
       <ol ref={row}>
         {chapters.map((c, i) => (
           <li key={c.id}>
