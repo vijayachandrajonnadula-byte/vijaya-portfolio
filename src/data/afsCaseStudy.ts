@@ -468,8 +468,8 @@ export const afsCaseStudy = {
     { text: 'The tooltip beside the auto-update toggle should open on keyboard focus and be dismissible.', criteria: 'WCAG 1.4.13' },
     { text: 'In the inline condition editor, return focus to the edited row after confirm or cancel.', criteria: 'WCAG 2.4.3' },
     { text: 'The source and naming modals should move focus in, keep it there and restore it on close.', criteria: 'WCAG 2.4.3, 2.1.2' },
-    { text: 'The "..." and row icons look small on the screens. Check that they meet the minimum target size.', criteria: 'WCAG 2.5.8' },
-    { text: 'Errors for invalid or conflicting conditions should be written in text. Colour alone is not enough.', criteria: 'WCAG 3.3.1, 1.4.1' },
+    { text: 'Give the "..." menu and the row icons a hit area that meets the minimum target size.', criteria: 'WCAG 2.5.8' },
+    { text: 'Errors for invalid or conflicting conditions are written in text, alongside colour.', criteria: 'WCAG 3.3.1, 1.4.1' },
     { text: 'The breadcrumb should be a navigation landmark and mark the current page.', criteria: 'WCAG 1.3.1, 2.4.8' },
   ] as AfsNote[],
 
