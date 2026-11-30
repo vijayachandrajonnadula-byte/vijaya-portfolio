@@ -110,14 +110,20 @@ export function Road({ stops, label = 'The steps' }: { stops: { title: string; b
         {stops.map((s, i) => (
           <button key={s.title} ref={el => { btns.current[i] = el; }} type="button" role="tab" id={`road-t${i}`} aria-controls="road-panel" aria-selected={i === at} tabIndex={i === at ? 0 : -1} className="p3-road__stop" onClick={() => setAt(i)}>
             <i aria-hidden="true">{i + 1}</i>
-            <span>{s.title}</span>
+            <span className="p3-road__name">{s.title}</span>
+            {(s.tag || s.mine) && (
+              <span className="p3-road__flags">
+                {s.mine && <em className="p3-road__flag p3-road__flag--mine">My part</em>}
+                {s.tag && <em className="p3-road__flag">{s.tag}</em>}
+              </span>
+            )}
           </button>
         ))}
       </div>
       <div className="p3-road__panel" id="road-panel" role="tabpanel" aria-labelledby={`road-t${at}`}>
         <h3 key={at}>{cur.title}{cur.tag && <em>{cur.tag}</em>}</h3>
-        <p>{cur.body}</p>
-        {cur.mine && <p className="p3-road__mine"><b>My part:</b> {cur.mine}</p>}
+        <p key={`b${at}`}>{cur.body}</p>
+        {cur.mine && <p key={`m${at}`} className="p3-road__mine"><b>My part:</b> {cur.mine}</p>}
         <div className="p3-road__nav">
           <button type="button" disabled={at === 0} onClick={() => setAt(at - 1)}>Previous step</button>
           <button type="button" disabled={at === stops.length - 1} onClick={() => setAt(at + 1)}>Next step</button>

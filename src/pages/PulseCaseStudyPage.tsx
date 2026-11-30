@@ -111,7 +111,7 @@ export default function PulseCaseStudyPage() {
           </div>
         </Part>
 
-        <Part id="phases" tone="ink" title="Eight phases, from an audit to AI assistants" intro={<p>Some ran one after another and some ran side by side. The last two never stop. Pick a phase to drive to it; where I worked on it, it says what I did.</p>}>
+        <Part id="phases" tone="ink" wide title="Eight phases, from an audit to AI assistants" intro={<p>Some ran one after another and some ran side by side. The last two never stop. Pick a phase to drive to it; where I worked on it, it says what I did.</p>}>
           <Road stops={phases} label="Phases of the programme" />
         </Part>
 

@@ -1,6 +1,36 @@
 /* PULSE case study: blocks added 2026-11-30 (PulseStory2.tsx). */
 
-.p3-road__mine { margin: 12px 0 0 !important; padding: 12px 14px; border-radius: 12px; background: #20242d; color: #e7ebf3 !important; max-width: 40em; }
+/* phases: each stop is a card that reads as a button (2026-11-30) */
+.p3 .p3-road__stops { gap: 10px; margin-top: 18px; }
+.p3 .p3-road__stop {
+  position: relative; min-height: 112px; display: grid; grid-template-rows: auto 1fr auto; justify-items: start; align-content: stretch; gap: 8px;
+  padding: 14px 14px 12px; border: 1px solid #3a404d; border-radius: 16px; background: #171a21; color: #e3e7ee; text-align: left;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 6px 14px -10px rgba(0, 0, 0, 0.8); cursor: pointer;
+}
+.p3 .p3-road__stop i { width: 30px; height: 30px; font-size: 1.05rem; border-color: #6b7383; }
+.p3-road__name { font: 600 0.9375rem/1.25 var(--font-sans, sans-serif); }
+.p3-road__flags { display: flex; flex-wrap: wrap; gap: 4px; }
+.p3-road__flag { font: 600 0.75rem/1 var(--font-sans, sans-serif); font-style: normal; padding: 4px 7px; border-radius: 99px; background: #2a2f3a; color: #d7dce5; }
+.p3-road__flag--mine { background: #1e3a6e; color: #e3ecff; }
+.p3 .p3-road__stop:hover { border-color: #b4ccff; background: #1d222c; color: #fff; }
+.p3 .p3-road__stop:active { scale: 0.98; }
+.p3 .p3-road__stop[aria-selected='true'] { background: #eef0f4; border-color: #eef0f4; color: #0c0e12; }
+.p3 .p3-road__stop[aria-selected='true'] i { background: #0c0e12; color: #fff; border-color: #0c0e12; }
+.p3 .p3-road__stop[aria-selected='true'] .p3-road__flag { background: #d7dbe3; color: #20242d; }
+.p3 .p3-road__stop[aria-selected='true'] .p3-road__flag--mine { background: #1e3a6e; color: #fff; }
+/* a pointer from the chosen card down to its details */
+.p3 .p3-road__stop[aria-selected='true']::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px; translate: -50% 0; rotate: 45deg; background: #eef0f4; border-radius: 3px; }
+.p3 .p3-road__stop:focus-visible { outline: 3px solid #b4ccff; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .p3 .p3-road__stop { transition: translate 0.25s var(--m-ease), border-color 0.2s, background-color 0.2s, color 0.2s, scale 0.12s; }
+  .p3 .p3-road__stop:hover { translate: 0 -3px; }
+  .p3 .p3-road__panel h3, .p3 .p3-road__panel p { animation: p3-swap 0.35s var(--m-ease); }
+}
+@keyframes p3-swap { from { opacity: 0; translate: 0 6px; } }
+@media (max-width: 1100px) and (min-width: 761px) { .p3 .p3-road__stops { grid-template-columns: repeat(4, minmax(0, 1fr)); } .p3-road__track { display: none; } }
+@media (max-width: 760px) { .p3 .p3-road__stops { grid-template-columns: repeat(2, minmax(0, 1fr)); } .p3 .p3-road__stop { min-height: 96px; } .p3 .p3-road__stop[aria-selected='true']::after { display: none; } }
+
+.p3-road__mine {margin: 12px 0 0 !important; padding: 12px 14px; border-radius: 12px; background: #20242d; color: #e7ebf3 !important; max-width: 40em; }
 .p3-road__mine b { color: #fff; }
 
 /* my part, stated once and early */
