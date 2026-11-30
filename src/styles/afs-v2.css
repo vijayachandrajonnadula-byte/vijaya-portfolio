@@ -37,5 +37,13 @@ html .afs-band .p3-road { margin-top: 28px; }
 .afs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 @media (max-width: 860px) { .afs-two { grid-template-columns: 1fr; } }
 
+/* type floor (ui-ux-pro-max: readable font size, consistent scale 14 / 15 / 18): no secondary text under 14px */
+html .aud-afs :is(.snapshot-card__label, .afs-comp-usage__label, .afs-comp-usage__text, .aud-notes__sc, .aud-sketch__tag,
+  .afs-ds-tile__label, .aud-decision__basis, .aud-decision__screens, .aud-sketch__purpose, .aud-details__count,
+  .afs-user-card__type, .afs-user-card__tasks-label, .cs-hero__browser-url) { font-size: 0.875rem; }
+html .aud-afs dt, html .aud-afs .cs-hero__meta dt { font-size: 0.875rem; }
+html .aud-afs .aud-decision__list dt { font-size: 0.875rem; text-transform: none; letter-spacing: 0; font-weight: 600; }
+html .aud-afs :is(.aud-mini li, .afs-user-card__task, .afs-feature-tree__item, .aud-notes li, summary) { font-size: 0.9375rem; }
+
 .afs-sources ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 10px; }
 .afs-sources a { color: var(--c-accent, #1e3a6e); text-underline-offset: 3px; }

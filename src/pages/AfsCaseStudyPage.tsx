@@ -4,7 +4,6 @@ import Footer from '../components/layout/Footer';
 import NextProject from '../components/case-study/NextProject';
 import CaseStudyHero from '../components/case-study/CaseStudyHero';
 import CaseStudyNav from '../components/case-study/CaseStudyNav';
-import Button from '../components/ui/Button';
 import Img from '../components/case-study/Img';
 import { imgSize } from '../data/imageSizes';
 import { afsCaseStudy as cs } from '../data/afsCaseStudy';
@@ -615,15 +614,6 @@ export default function AfsCaseStudyPage() {
               </ul>
             </section>
 
-            <div className="cs-cta-section">
-              <h3 className="cs-cta-section__title">More case studies</h3>
-              <p className="cs-cta-section__body">The others go through design decisions, prototypes and how I take a design into code.</p>
-              <div className="cs-cta-section__actions">
-                <Button href="/projects/riverside-general">Riverside General case study</Button>
-                <Button href="/projects/renewly" variant="ghost">Renewly case study</Button>
-                <Button href="/projects/ai-assisted-product-workflow" variant="ghost">AI workflow process</Button>
-              </div>
-            </div>
 
           </div>
         </div>
