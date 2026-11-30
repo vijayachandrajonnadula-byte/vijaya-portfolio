@@ -2,7 +2,7 @@ import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import NextProject from '../components/case-study/NextProject';
 import ChapterBar from '../components/case-study/ChapterBar';
-import { Bullets, Grid4, Layered, Panel } from '../components/pulse/PulseKit';
+import { Grid4, Layered, Panel } from '../components/pulse/PulseKit';
 import {
   AssistantCompare, AtomicBuilder, CodePanel, FlowDiagram, IntentChooser, ScreenHotspots, ScreenShowcase,
   StorybookTry, TabCompare, TokenExplorer,
@@ -18,7 +18,7 @@ import audit from '../data/pulse-audit.json';
 import { pulseImages as im } from '../data/pulseImages';
 import {
   aiLayers, audiences, auditMethod, buildOptions, decisions, docAnatomy, failureModes, findings, galleryUrl, guards, intentExample,
-  limits, nameBeats, nextSteps, ownership, phases, pressures, shellPanels, stack, storybookAnatomy, storybookUrl, templateFamilies,
+  nameBeats, ownership, phases, pressures, shellPanels, stack, storybookAnatomy, storybookUrl, templateFamilies,
 } from '../data/pulseCaseStudy';
 
 /** Chapter list for the rail, grouped by the five acts of the story. */
@@ -40,7 +40,7 @@ const chapters = [
   { id: 'rules', label: 'Rules and checks' },
   { id: 'product', label: 'In the product' },
   { id: 'adoption', label: 'Training and ownership' },
-  { id: 'results', label: 'Lessons and limits' },
+  { id: 'results', label: 'Lessons and next' },
 ];
 
 const n = (v: number) => v.toLocaleString('en-US');
@@ -285,7 +285,7 @@ export default function PulseCaseStudyPage() {
           <div className="p3-pairs">{ownership.map(o => <div key={o.title}><h3>{o.title}</h3><p>{o.body}</p></div>)}</div>
         </Part>
 
-        <Part id="results" title="What held, what hurt, what I would change" intro={<p>An enterprise design system is an organisational change project that looks like a component library, and most of the lessons are about people. The counts are of things you can open; time saved and adoption were not measured, so there is no number for either.</p>}>
+        <Part id="results" title="What held, what hurt, what comes next" intro={<p>An enterprise design system is an organisational change project that looks like a component library, and most of the lessons are about people. Every count below is something you can open and try.</p>}>
           <Counts items={[
             { v: code.components, l: 'components' },
             { v: code.stories, l: 'Storybook stories' },
@@ -295,10 +295,13 @@ export default function PulseCaseStudyPage() {
           <Reflection cols={[
             { title: 'What held', items: ['Starting Figma and code from the same MUI parts', 'Tokens first, components after', 'Reading values from the file instead of redrawing it', 'Fixing the component and leaving the page alone', 'Letting a failed build do the reminding'] },
             { title: 'What hurt', items: ['Two libraries built apart, kept in step by hand', 'Writing down decisions that had grown informally for years', 'Holding consistency without removing each product’s flexibility', 'The Figma export missed anything beyond fills and text styles'] },
-            { title: 'What I would change', items: ['Start from one shared base on day one, not after the drift', 'Define adoption measures from the start', ...nextSteps.slice(0, 3)] },
+            { title: 'What comes next', items: [
+              'Bring more product screens onto the library, one region at a time',
+              'Check every component against Figma automatically with visual regression',
+              'Measure how much faster screens get built with the AI layer in place',
+              'Grow the intents and page recipes as new patterns settle',
+            ] },
           ]} />
-          <h3 className="p3-h3">The limits, plainly</h3>
-          <Bullets items={limits} />
         </Part>
       </main>
       <NextProject />
