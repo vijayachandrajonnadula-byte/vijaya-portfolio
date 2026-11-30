@@ -1,0 +1,54 @@
+/* The PULSE look for the other case studies (2026-11-30): one reading column, condensed display type, an asphalt
+   opening, chapters on alternating paper and light grey, and the chapter ticks (ChapterBar) for navigation.
+   Loaded by CaseStudyNav (older case studies) and CaseShell (Electronic execution). */
+
+:root { --m-cond: 'Barlow Condensed', 'Instrument Sans', sans-serif; --m-red: #ff3b30; --m-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ---------- one column, clear of the chapter ticks ---------- */
+html .cs-layout { display: block; width: min(1080px, 100% - 40px); max-width: none; margin: 0 auto; padding: 0; }
+html .cs-content { padding: 0; }
+@media (min-width: 1101px) { html .cs-layout { width: min(1080px, 100% - 144px); } }
+
+/* ---------- the opening ---------- */
+html .cs-hero { background: radial-gradient(110% 90% at 80% 0%, #1b1f29 0%, #0c0e12 62%); color: #eef0f4; padding-top: clamp(110px, 14vh, 160px); }
+html[data-page] .cs-hero .cs-hero__title { font-family: var(--m-cond); font-style: italic; font-weight: 800; font-size: clamp(2.8rem, 6.6vw, 6.2rem); line-height: 0.92; letter-spacing: -0.005em; text-wrap: balance; max-width: 16ch; color: #fff; }
+html[data-page] .cs-hero .cs-hero__title::after { content: ''; display: block; width: 120px; height: 4px; margin-top: 22px; border-radius: 2px; background: var(--m-red); box-shadow: 0 0 10px rgba(255, 59, 48, 0.55); transform-origin: 0 50%; }
+html[data-page] .cs-hero .cs-hero__subtitle { font-size: 1.1875rem; line-height: 1.6; max-width: 40em; color: #c9ced8; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-page] .cs-hero .cs-hero__title { animation: cm-in 0.9s var(--m-ease) both; }
+  html[data-page] .cs-hero .cs-hero__title::after { animation: cm-line 0.9s var(--m-ease) 0.35s both; }
+}
+@keyframes cm-in { from { opacity: 0; translate: -3% 0; filter: blur(6px); } }
+@keyframes cm-line { from { transform: scaleX(0); } }
+
+/* ---------- chapters ---------- */
+html .cs-content > .cs-section { position: relative; margin: 0; padding-block: clamp(64px, 8vw, 120px); border: 0; }
+/* every other chapter sits on light grey, full width, without changing the markup */
+html .cs-content > .cs-section:nth-of-type(even) { background: var(--c-tile, #f4f4f5); box-shadow: 0 0 0 100vmax var(--c-tile, #f4f4f5); clip-path: inset(0 -100vmax); }
+html[data-page] .cs-section__title, html[data-page] .cs-content > .cs-section > h2 { font-family: var(--m-cond); font-weight: 700; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 0.98; letter-spacing: -0.005em; text-wrap: balance; max-width: 20ch; margin-bottom: 24px; }
+html[data-page] .cs-section__subtitle, html .cs-content > .cs-section h3 { font-family: var(--m-cond); font-weight: 700; letter-spacing: 0; }
+html[data-page] .cs-section__subtitle { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.05; margin-top: clamp(40px, 6vw, 64px); }
+/* the old fade-up on chapters is retired; content is simply there */
+html.cs-reveal-on .cs-section { opacity: 1; transform: none; }
+
+/* ---------- Electronic execution (PulseKit shell) ---------- */
+html .pk-facts { margin: 0; padding: 28px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; border-bottom: 1px solid var(--c-line); }
+html .pk-facts dt { font-size: 0.9375rem; color: var(--c-ink2); }
+html .pk-facts dd { margin: 4px 0 0; font-weight: 600; line-height: 1.45; }
+@media (max-width: 760px) { html .pk-facts { grid-template-columns: 1fr; } }
+html .pk-shell { display: block; width: min(1080px, 100% - 40px); max-width: none; margin: 0 auto; }
+@media (min-width: 1101px) { html .pk-shell { width: min(1080px, 100% - 144px); } }
+html .pk-main > .pk-sec { position: relative; margin: 0; padding-block: clamp(64px, 8vw, 120px); }
+html .pk-main > .pk-sec:nth-of-type(even) { background: var(--c-tile); box-shadow: 0 0 0 100vmax var(--c-tile); clip-path: inset(0 -100vmax); }
+html .pk-sec > h2 { font-family: var(--m-cond); font-weight: 700; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 0.98; text-wrap: balance; max-width: 20ch; }
+html .pk-main :is(h3) { font-family: var(--m-cond); font-weight: 700; }
+html .pk-hero { background: radial-gradient(110% 90% at 80% 0%, #1b1f29 0%, #0c0e12 62%); color: #eef0f4;
+  --c-ink: #eef0f4; --c-ink2: #c9ced8; --c-mute: #aab1be; --c-line: #2c313c; --c-accent: #b4ccff; }
+html .pk-hero .btn-c { background: #fff; color: #0c0e12; border-color: #fff; }
+html .pk-hero .btn-c--ghost { background: transparent; color: #fff; border: 1px solid #4a5160; }
+html .pk-hero h1 { font-family: var(--m-cond); font-style: italic; font-weight: 800; font-size: clamp(2.8rem, 6.6vw, 6.2rem); line-height: 0.92; max-width: 16ch; color: #fff; text-wrap: balance; }
+html .pk-hero h1::after { content: ''; display: block; width: 120px; height: 4px; margin-top: 22px; border-radius: 2px; background: var(--m-red); box-shadow: 0 0 10px rgba(255, 59, 48, 0.55); transform-origin: 0 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  html .pk-hero h1 { animation: cm-in 0.9s var(--m-ease) both; }
+  html .pk-hero h1::after { animation: cm-line 0.9s var(--m-ease) 0.35s both; }
+}
