@@ -5,17 +5,20 @@ import '../../styles/chapter-bar.css';
 export interface Chapter { id: string; label: string }
 
 /**
- * In-page navigation that is always there: one row of chapter links pinned to the top of the screen once the opening
- * has scrolled away. Any chapter is one click away, the current one is marked and kept in view inside the row, and a
+ * In-page navigation that is always there once the opening has scrolled away, and small. Desktop: a column of tick
+ * marks on the right edge; the current chapter's name shows beside its tick, and every name shows while the column is
+ * hovered or focused. Phones: a slim strip of names at the top that steps aside while you scroll down. Any chapter is one click away, the current one is marked and kept in view inside the row, and a
  * thin line under the row shows how far through the page you are. A plain nav of links: no menu, no modal.
  */
 export default function ChapterBar({ chapters, after = '.p3-hero' }: { chapters: Chapter[]; after?: string }) {
   const [active, setActive] = useState(0);
   const [shown, setShown] = useState(false);
+  const [down, setDown] = useState(false);
   const calm = useCalm();
   const row = useRef<HTMLOListElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
   const nav = useRef<HTMLElement>(null);
+  const jumping = useRef(0); // time a jump from the bar ends; its own scrolling does not hide the strip
   // while hidden, its links are out of the tab order and the accessibility tree
   useEffect(() => { if (nav.current) nav.current.inert = !shown; }, [shown]);
 
@@ -31,7 +34,13 @@ export default function ChapterBar({ chapters, after = '.p3-hero' }: { chapters:
       const max = document.documentElement.scrollHeight - innerHeight;
       if (fill.current) fill.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
     };
-    const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
+    let lastY = scrollY;
+    const ask = () => {
+      // on phones the strip steps aside while you read down the page and comes back when you scroll up
+      const y = scrollY;
+      if (Math.abs(y - lastY) > 6) { setDown(Date.now() < jumping.current ? false : y > lastY); lastY = y; }
+      if (!raf) raf = requestAnimationFrame(read);
+    };
     read();
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
@@ -60,6 +69,8 @@ export default function ChapterBar({ chapters, after = '.p3-hero' }: { chapters:
     const el = document.getElementById(id);
     if (!el) return;
     history.replaceState(null, '', `#${id}`);
+    jumping.current = Date.now() + 2500;
+    setDown(false);
     el.scrollIntoView({ behavior: calm ? ('instant' as ScrollBehavior) : 'smooth', block: 'start' });
     // images above can finish loading during the scroll and push the target down; when the scroll ends, land on it
     let tries = 3;
@@ -76,11 +87,11 @@ export default function ChapterBar({ chapters, after = '.p3-hero' }: { chapters:
   };
 
   return (
-    <nav ref={nav} className="chbar" aria-label="Chapters of this case study" data-shown={shown ? 'true' : 'false'}>
+    <nav ref={nav} className="chbar" aria-label="Chapters of this case study" data-shown={shown ? 'true' : 'false'} data-down={down ? 'true' : 'false'}>
       <ol ref={row}>
         {chapters.map((c, i) => (
           <li key={c.id}>
-            <a href={`#${c.id}`} onClick={go(c.id)} aria-current={i === active ? 'location' : undefined}>{c.label}</a>
+            <a href={`#${c.id}`} onClick={go(c.id)} aria-current={i === active ? 'location' : undefined}><span className="chbar__label">{c.label}</span><i className="chbar__tick" aria-hidden="true" /></a>
           </li>
         ))}
       </ol>
