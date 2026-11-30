@@ -6,138 +6,130 @@ import { Panel } from '../components/pulse/PulseKit';
 import { Part, PulseHero } from '../components/pulse/PulseStory';
 import { Decisions, ModelPerson, Screens, StageMap, StageTrack } from '../components/afs/AfsStory';
 import { afsCaseStudy as cs } from '../data/afsCaseStudy';
+import { afsStory as st } from '../data/afsStory';
 import '../styles/audit-afs.css';
 import '../styles/pulse-v3.css';
 import '../styles/pulse-v3b.css';
 import '../styles/afs-v2.css';
 import '../styles/afs-v3.css';
 
-const stages = cs.stages;
+/** The five AI stages, with the person's side in the case-study voice. */
+const stages = cs.stages.map(s => ({ ...s, person: st.stagePeople[s.id] ?? s.person }));
 
 const chapters = [
+  { id: 'glance', label: 'At a glance' },
   { id: 'problem', label: 'The problem' },
+  { id: 'approach', label: 'How I worked' },
   { id: 'process', label: 'The AI process' },
   ...stages.map((s, i) => ({ id: s.id, label: `${i + 1}. ${s.name}` })),
   { id: 'today', label: 'AFS in 2025' },
   { id: 'results', label: 'Results' },
   { id: 'structure', label: 'Structure and parts' },
-  { id: 'build', label: 'Notes for build' },
-  { id: 'reflection', label: 'Reflection and sources' },
+  { id: 'build', label: 'Built to ship' },
+  { id: 'takeaways', label: 'What I took from it' },
 ];
 
-const STAGE_TITLES: Record<string, string> = {
-  teach: 'Teach: get the right deals in',
-  define: 'Define: say which deals count',
-  train: 'Train: make a long wait feel safe',
-  explain: 'Explain: show why an account fits',
-  improve: 'Improve: keep the model current',
-};
-
 /**
- * Account Fit Score (2026-11-30). The whole case study follows the AI process: a map of the five stages
- * (Teach, Define, Train, Explain, Improve), then one chapter per stage with what the model does, what the person needs,
- * the screens for that stage and the design decisions behind them. 2025 releases and published customer results follow,
- * with sources. Every reason given for a decision is my reading of the final screens.
+ * Account Fit Score (2026-11-30), written for recruiters: at a glance, the problem, how I worked, then the AI process
+ * in five stages (each with what the model does, what the person needs, its screens and decisions), where it went in
+ * 2025, results, structure, handoff and takeaways. Copy lives in src/data/afsStory.ts.
  */
 export default function AfsCaseStudyPage() {
-  const screenOf = (n: string) => cs.screens.find(s => s.num === n)!;
-  const decisionOf = (n: string) => cs.decisions.find(d => d.num === n)!;
+  const screen = (n: string) => {
+    const s = cs.screens.find(x => x.num === n)!;
+    const t = st.screens[n];
+    return { ...s, title: t?.title ?? s.title, body: t?.body ?? s.body };
+  };
+  const decision = (n: string) => {
+    const d = st.decisions[n]!;
+    return { num: n, title: d.title, saw: d.what, reading: d.why, alternative: d.instead, instrument: d.measure };
+  };
 
   return (
     <>
       <Header />
       <ChapterBar chapters={chapters} />
       <main className="pk p3 aud-afs" id="main">
-        <PulseHero
-          word="AFS"
-          trace={false}
-          line="Teaching an AI model what a great customer looks like"
-          summary={<>Account Fit Score learns from the deals a sales team has already won, then scores every other account by how closely it fits. I was a UX/UI design contributor on the Account Fit Score team in ZoomInfo’s Admin Portal. This page follows the setup flow stage by stage: getting the data in, shaping the model, the long wait while it trains, and the results that explain it.</>}
-          meta={[
-            { k: 'My role', v: 'UX/UI Designer, ZoomInfo' },
-            { k: 'Year', v: '2025' },
-            { k: 'Product', v: 'ZoomInfo Admin Portal' },
-            { k: 'Scope', v: 'Setup, conditions, training, results' },
-          ]}
-        />
+        <PulseHero word="AFS" trace={false} line={st.hero.line} summary={st.hero.summary} meta={st.hero.meta} />
 
         <div className="p3-lead">
-          <Panel slot={{ src: '/images/projects/afs/screens/afs-05-preview.png', alt: cs.screens.find(s => s.num === '05')!.alt, caption: 'Defining the conditions, with the accounts that match them previewed on the right.', hint: '' }} />
+          <Panel slot={{ src: '/images/projects/afs/screens/afs-05-preview.png', alt: cs.screens.find(s => s.num === '05')!.alt, caption: 'Defining the conditions, with matching accounts previewed live on the right.', hint: '' }} />
         </div>
 
-        <Part id="problem" act={1} title="Thousands of accounts, and no shared way to rank them" intro={
-          <>
-            <p>{cs.problem.main}</p>
-            <p>{cs.overview}</p>
-          </>
-        }>
+        <Part id="glance" title="At a glance">
+          <dl className="afs-glance">
+            {st.glance.map(g => <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
+          </dl>
+        </Part>
+
+        <Part id="problem" tone="tile" title={st.problem.title} intro={<>{st.problem.body.map(p => <p key={p}>{p}</p>)}</>}>
+          <h3 className="p3-h3">Who it is for</h3>
           <div className="afs-users">
-            {cs.users.map(u => (
-              <div key={u.type}>
+            {st.users.map(u => (
+              <div key={u.label}>
                 <h3>{u.label}</h3>
-                <p>{u.description}</p>
+                <p><b>{u.role}</b> {u.body}</p>
                 <ul>{u.tasks.map(t => <li key={t}>{t}</li>)}</ul>
               </div>
             ))}
           </div>
-          <aside className="afs-note" aria-labelledby="afs-read-h">
-            <h3 id="afs-read-h">How to read this page</h3>
-            <ul>{cs.readingNote.items.map(i => <li key={i}>{i}</li>)}</ul>
-          </aside>
         </Part>
 
-        <Part id="process" tone="ink" wide title="The AI process, in five stages" intro={
-          <p>The model learns what a team’s best customers have in common. The hard part for the interface is that the people setting it up know their customers, not machine learning. So every stage has two sides: what the model needs, and what the person needs to feel in control. The rest of this page takes one stage at a time. Pick one to jump to it.</p>
-        }>
+        <Part id="approach" title="How I worked" intro={<p>{st.processIntro}</p>}>
+          <ol className="afs-steps">
+            {st.process.map((p, i) => (
+              <li key={p.title}><span aria-hidden="true">{i + 1}</span><div><h3>{p.title}</h3><p>{p.body}</p></div></li>
+            ))}
+          </ol>
+        </Part>
+
+        <Part id="process" tone="ink" wide title="The AI process, in five stages" intro={<p>{st.aiIntro}</p>}>
           <StageMap stages={stages} />
         </Part>
 
-        {stages.map((st, i) => (
-          <Part key={st.id} id={st.id} tone={i % 2 ? 'tile' : 'paper'} title={`${i + 1}. ${STAGE_TITLES[st.id]}`} intro={<p>{cs.stageLines[st.id]}</p>}>
+        {stages.map((sg, i) => (
+          <Part key={sg.id} id={sg.id} tone={i % 2 ? 'tile' : 'paper'} title={`${i + 1}. ${st.stageTitles[sg.id]}`} intro={<p>{st.stageLines[sg.id]}</p>}>
             <StageTrack stages={stages} at={i} />
-            <ModelPerson stage={st} />
-            <h3 className="p3-h3">{st.screens.length === 1 ? 'The screen' : `The screens (${st.screens.length})`}</h3>
-            <Screens screens={st.screens.map(screenOf)} />
-            {st.decisions.length > 0 && (
+            <ModelPerson stage={sg} />
+            <h3 className="p3-h3">{sg.screens.length === 1 ? 'The screen' : `The screens (${sg.screens.length})`}</h3>
+            <Screens screens={sg.screens.map(screen)} />
+            {sg.decisions.length > 0 && (
               <>
-                <h3 className="p3-h3">{st.decisions.length === 1 ? 'The decision behind it' : 'The decisions behind them'}</h3>
-                <Decisions items={st.decisions.map(decisionOf)} />
+                <h3 className="p3-h3">{sg.decisions.length === 1 ? 'The decision behind it' : 'The decisions behind them'}</h3>
+                <Decisions items={sg.decisions.map(decision)} />
               </>
             )}
           </Part>
         ))}
 
-        <Part id="today" tone="ink" title="Where Account Fit Score went in 2025" intro={
-          <p>ZoomInfo’s public release notes show the same setup pattern reaching two more CRMs and Salesforce, and two releases answering problems these screens had already raised.</p>
-        }>
+        <Part id="today" tone="ink" title={st.today.title} intro={<p>{st.today.intro}</p>}>
           <ol className="afs-rel">
-            {cs.releases.map(r => (
+            {st.today.releases.map(r => (
               <li key={r.date}>
                 <span className="afs-rel__date">{r.date}</span>
                 <div>
                   <h3>{r.title}</h3>
                   <p>{r.body}</p>
-                  {r.link && <p className="afs-rel__link"><b>Back to these screens:</b> {r.link}</p>}
+                  <p className="afs-rel__link"><b>From the design:</b> {r.link}</p>
                 </div>
               </li>
             ))}
           </ol>
         </Part>
 
-        <Part id="results" title="What customers report from scoring" intro={<p>ZoomInfo publishes these customer results on the page where it presents Account Fit Score.</p>}>
+        <Part id="results" title={st.results.title} intro={<p>{st.results.intro}</p>}>
           <dl className="afs-num">
-            {cs.reported.map(r => (
+            {st.results.reported.map(r => (
               <div key={r.value + r.label}><dd>{r.value}</dd><dt><b>{r.label}</b><span>{r.detail}</span></dt></div>
             ))}
           </dl>
-          <p className="afs-num__note">{cs.reportedNote}</p>
-          <h3 className="p3-h3">What I would measure on the setup flow itself</h3>
+          <h3 className="p3-h3">{st.results.metricsTitle}</h3>
           <div className="afs-cards">
-            {cs.measures.map(m => <div key={m.title}><h3>{m.title}</h3><p>{m.body}</p></div>)}
+            {st.results.metrics.map(m => <div key={m.title}><h3>{m.title}</h3><p>{m.body}</p></div>)}
           </div>
         </Part>
 
-        <Part id="structure" tone="tile" title="Where it lives, and what it is made of" intro={<p>{cs.iaDescription}</p>}>
+        <Part id="structure" tone="tile" title="Where it lives, and what it is made of" intro={<p>{st.structureIntro}</p>}>
           <div className="afs-two">
             <div>
               <h3 className="p3-h3">Admin Portal navigation</h3>
@@ -168,20 +160,24 @@ export default function AfsCaseStudyPage() {
           </div>
         </Part>
 
-        <Part id="build" title="Notes for build" intro={<p>What a developer would need that the screens do not show, and the accessibility checks to make when it is built.</p>}>
+        <Part id="build" title="Built to ship" intro={<p>What the handoff covers, and the accessibility checklist that goes with it.</p>}>
           <div className="afs-cards">
-            {cs.handoff.map(h => <div key={h.title}><h3>{h.title}</h3><p>{h.body}</p></div>)}
+            {st.handoff.map(h => <div key={h.title}><h3>{h.title}</h3><p>{h.body}</p></div>)}
           </div>
-          <h3 className="p3-h3">Accessibility checks</h3>
+          <h3 className="p3-h3">Accessibility checklist</h3>
           <ul className="afs-list">
             {cs.notesForBuild.map(n => <li key={n.text}>{n.text} <b>({n.criteria})</b></li>)}
           </ul>
         </Part>
 
-        <Part id="reflection" tone="ink" title="Reflection" intro={<p>{cs.reflection}</p>}>
+        <Part id="takeaways" tone="ink" title="What I took from it">
+          <div className="afs-take">
+            {st.takeaways.map(t => <div key={t.title}><h3>{t.title}</h3><p>{t.body}</p></div>)}
+          </div>
+          <p className="afs-small">{st.privacy}</p>
           <h3 className="p3-h3">Sources</h3>
           <ul className="afs-list afs-sources-list">
-            {cs.sources.map(s => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+            {st.sources.map(s => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
           </ul>
         </Part>
       </main>
