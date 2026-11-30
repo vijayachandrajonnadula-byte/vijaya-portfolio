@@ -91,7 +91,7 @@ export function Converge({ from, to, cats, before, after }: { from: number; to: 
 }
 
 /* ---------- the route: six stops on a road; the car drives to the one you pick ---------- */
-export function Road({ stops, label = 'The steps' }: { stops: { title: string; body: string; tag?: string; mine?: string }[]; label?: string }) {
+export function Road({ stops, label = 'The steps', mineLabel = 'My part:' }: { stops: { title: string; body: string; tag?: string; mine?: string }[]; label?: string; mineLabel?: string }) {
   const [at, setAt] = useState(0);
   const [ref, seen] = useSeen<HTMLDivElement>();
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
@@ -114,7 +114,7 @@ export function Road({ stops, label = 'The steps' }: { stops: { title: string; b
             <span className="p3-road__name">{s.title}</span>
             {(s.tag || s.mine) && (
               <span className="p3-road__flags">
-                {s.mine && <em className="p3-road__flag p3-road__flag--mine">My part</em>}
+                {s.mine && mineLabel === 'My part:' && <em className="p3-road__flag p3-road__flag--mine">My part</em>}
                 {s.tag && <em className="p3-road__flag">{s.tag}</em>}
               </span>
             )}
@@ -124,7 +124,7 @@ export function Road({ stops, label = 'The steps' }: { stops: { title: string; b
       <div className="p3-road__panel" id="road-panel" role="tabpanel" aria-labelledby={`road-t${at}`}>
         <h3 key={at}>{cur.title}{cur.tag && <em>{cur.tag}</em>}</h3>
         <p key={`b${at}`}>{cur.body}</p>
-        {cur.mine && <p key={`m${at}`} className="p3-road__mine"><b>My part:</b> {cur.mine}</p>}
+        {cur.mine && <p key={`m${at}`} className="p3-road__mine"><b>{mineLabel}</b> {cur.mine}</p>}
         <div className="p3-road__nav">
           <button type="button" disabled={at === 0} onClick={() => setAt(at - 1)}>Previous step</button>
           <button type="button" disabled={at === stops.length - 1} onClick={() => setAt(at + 1)}>Next step</button>

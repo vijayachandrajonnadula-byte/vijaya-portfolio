@@ -8,18 +8,27 @@ import Button from '../components/ui/Button';
 import Img from '../components/case-study/Img';
 import { imgSize } from '../data/imageSizes';
 import { afsCaseStudy as cs } from '../data/afsCaseStudy';
+import { Road } from '../components/pulse/PulseStory';
 import '../styles/audit-afs.css';
+import '../styles/pulse-v3.css';
+import '../styles/pulse-v3b.css';
+import '../styles/afs-v2.css';
 
 const afsNavItems = [
-  { id: 'snapshot', label: 'Snapshot and how to read' },
+  { id: 'snapshot', label: 'Snapshot' },
   { id: 'problem', label: 'Problem' },
+  { id: 'ai', label: 'How the AI works' },
+  { id: 'users', label: 'Users and tasks' },
   { id: 'user-flow', label: 'User flow' },
   { id: 'decisions', label: 'Key UX decisions' },
   { id: 'screens', label: 'Screen walkthrough' },
+  { id: 'launch', label: 'Launch and after' },
+  { id: 'results', label: 'Results and measures' },
+  { id: 'ia', label: 'Information architecture' },
+  { id: 'design-system', label: 'Design system' },
   { id: 'handoff', label: 'Open questions for build' },
-  { id: 'limitations', label: 'Limitations' },
   { id: 'reflection', label: 'Reflection' },
-  { id: 'appendix', label: 'Appendix' },
+  { id: 'appendix', label: 'Appendix and sources' },
 ];
 
 // Decorative content: hidden from assistive tech and removed from the tab order.
@@ -201,8 +210,6 @@ const sketches = [
 
 // ─── Page component ────────────────────────────────────────────────────────
 export default function AfsCaseStudyPage() {
-  const keyDecisions = cs.decisions.slice(0, 3);
-  const otherDecisions = cs.decisions.slice(3);
 
   return (
     <>
@@ -256,6 +263,37 @@ export default function AfsCaseStudyPage() {
               </div>
             </section>
 
+            {/* HOW THE AI WORKS */}
+            <section className="cs-section p3 p3-part--ink afs-band" id="ai">
+              <h2 className="cs-section__title">How the AI works, and where the screens show it</h2>
+              <p className="cs-section__body">Account Fit Score is a predictive model. It learns what a team’s best customers have in common and ranks every other account against that pattern. The hard part for the interface is that the people setting it up know their customers, not machine learning. Pick a step: the top line is what the model does, the bottom line is how the screens make it understandable.</p>
+              <Road stops={cs.aiSteps} label="How the model works" mineLabel="In the screens:" />
+            </section>
+
+            {/* USERS */}
+            <section className="cs-section" id="users">
+              <h2 className="cs-section__title">Who sets it up, and what they need to do</h2>
+              <p className="cs-section__body">I inferred both groups from the product area, the copy and the frame names. There was no research artifact in my reference set.</p>
+              <div className="afs-users-grid">
+                {cs.users.map(user => (
+                  <div key={user.type} className="afs-user-card">
+                    <div className="afs-user-card__type">{user.type} users</div>
+                    <div className="afs-user-card__label">{user.label}</div>
+                    <p className="afs-user-card__desc">{user.description}</p>
+                    <div className="afs-user-card__tasks-label">Core tasks</div>
+                    <ul className="afs-user-card__tasks">
+                      {user.tasks.map(task => (
+                        <li key={task} className="afs-user-card__task">
+                          <span className="afs-user-card__task-dot" aria-hidden="true" />
+                          <span>{task}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
             {/* 3. USER FLOW */}
             <section className="cs-section" id="user-flow">
               <h2 className="cs-section__title">User flow</h2>
@@ -276,10 +314,10 @@ export default function AfsCaseStudyPage() {
             <section className="cs-section" id="decisions">
               <h2 className="cs-section__title">Key UX decisions</h2>
               <p className="cs-section__body">
-                I think three decisions matter most in this flow. Each one starts with what is on the screen, then gives my reading of why, an alternative where the screens allow one, and what I would instrument. {otherDecisions.length} smaller decisions are in the appendix.
+                Eight decisions shape this flow. Each starts with what is on the screen, then gives my reading of why, the alternative where the screens allow one, and what I would measure.
               </p>
               <div className="aud-decisions">
-                {keyDecisions.map(d => <DecisionCard key={d.num} d={d} />)}
+                {cs.decisions.map(d => <DecisionCard key={d.num} d={d} />)}
               </div>
             </section>
 
@@ -318,6 +356,88 @@ export default function AfsCaseStudyPage() {
               </div>
             </section>
 
+            {/* LAUNCH AND AFTER */}
+            <section className="cs-section p3 p3-part--ink afs-band" id="launch">
+              <h2 className="cs-section__title">It shipped in December 2023, and the setup kept growing</h2>
+              <p className="cs-section__body">ZoomInfo’s public release notes trace what happened next. The same setup pattern carried Account Fit Score to two more CRMs and into Salesforce, and two later releases answered problems these screens had already raised.</p>
+              <ol className="afs-rel">
+                {cs.releases.map(r => (
+                  <li key={r.date} className={r.mine ? 'is-mine' : undefined}>
+                    <span className="afs-rel__date">{r.date}</span>
+                    <div>
+                      <h3>{r.title}</h3>
+                      <p>{r.body}</p>
+                      {r.link && <p className="afs-rel__link"><b>Back to these screens:</b> {r.link}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* RESULTS AND MEASURES */}
+            <section className="cs-section" id="results">
+              <h2 className="cs-section__title">What customers report from scoring</h2>
+              <p className="cs-section__body">ZoomInfo publishes these customer results on the page where it presents Account Fit Score.</p>
+              <dl className="afs-num">
+                {cs.reported.map(r => (
+                  <div key={r.value + r.label}><dd>{r.value}</dd><dt><b>{r.label}</b><span>{r.detail}</span></dt></div>
+                ))}
+              </dl>
+              <p className="afs-num__note">{cs.reportedNote}</p>
+              <h3 className="cs-section__subtitle">What I would measure on the setup flow itself</h3>
+              <div className="afs-measure">
+                {cs.measures.map(m => <div key={m.title}><h4>{m.title}</h4><p>{m.body}</p></div>)}
+              </div>
+            </section>
+
+            {/* IA */}
+            <section className="cs-section" id="ia">
+              <h2 className="cs-section__title">Information architecture</h2>
+              <p className="cs-section__body">{cs.iaDescription}</p>
+              <div className="afs-two">
+                <div>
+                  <h3 className="cs-section__subtitle">Admin Portal navigation</h3>
+                  <div className="afs-feature-tree">
+                    {cs.iaTree.map(item => (
+                      <div key={item.label} className={`afs-feature-tree__item afs-feature-tree__item--indent-${item.indent}`}>
+                        <span className="afs-feature-tree__dot" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="cs-section__subtitle">Inside Account Fit Score</h3>
+                  <div className="afs-feature-tree">
+                    {cs.afsIaTree.map(item => (
+                      <div key={item.label} className={`afs-feature-tree__item afs-feature-tree__item--indent-${item.indent}${item.active ? ' afs-feature-tree__item--active' : ''}`}>
+                        <span className="afs-feature-tree__dot" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* DESIGN SYSTEM */}
+            <section className="cs-section" id="design-system">
+              <h2 className="cs-section__title">The parts the flow is made of</h2>
+              <p className="cs-section__body">Six component patterns repeat across the twelve screens. The tiles that draw them, and the approximate colours, are in the appendix.</p>
+              <div className="cs-cards-grid">
+                {cs.componentPatterns.map(comp => (
+                  <div key={comp.name} className="cs-card">
+                    <div className="cs-card__title">{comp.name}</div>
+                    <p className="cs-card__body">{comp.description}</p>
+                    <div className="afs-comp-usage" style={{ marginTop: 'auto', paddingTop: 'var(--space-3)' }}>
+                      <span className="afs-comp-usage__label">Used for</span>
+                      <span className="afs-comp-usage__text">{comp.usage}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
             {/* 6. HANDOFF */}
             <section className="cs-section" id="handoff">
               <h2 className="cs-section__title">Open questions for build</h2>
@@ -332,21 +452,6 @@ export default function AfsCaseStudyPage() {
               </div>
             </section>
 
-            {/* 7. LIMITATIONS */}
-            <section className="cs-section" id="limitations">
-              <h2 className="cs-section__title">Limitations</h2>
-              <div className="limitations-box">
-                <div className="limitations-list">
-                  {cs.limitations.map(item => (
-                    <div key={item} className="limitations-item">
-                      <span className="limitations-item__dot" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
             {/* 8. REFLECTION */}
             <section className="cs-section" id="reflection">
               <h2 className="cs-section__title">Reflection</h2>
@@ -355,60 +460,8 @@ export default function AfsCaseStudyPage() {
 
             {/* 9. APPENDIX */}
             <section className="cs-section" id="appendix">
-              <h2 className="cs-section__title">Appendix</h2>
+              <h2 className="cs-section__title">Appendix and sources</h2>
               <p className="cs-section__body">Supporting detail is kept closed here. Open any part with a click or from the keyboard.</p>
-
-              <Appendix title="Smaller decisions" count={`${otherDecisions.length} decisions`}>
-                <div className="aud-decisions">
-                  {otherDecisions.map(d => <DecisionCard key={d.num} d={d} />)}
-                </div>
-              </Appendix>
-
-              <Appendix title="Users and tasks, inferred" count={`${cs.users.length} groups`}>
-                <div className="afs-users-grid">
-                  {cs.users.map(user => (
-                    <div key={user.type} className="afs-user-card">
-                      <div className="afs-user-card__type">{user.type} users</div>
-                      <div className="afs-user-card__label">{user.label}</div>
-                      <p className="afs-user-card__desc">{user.description}</p>
-                      <div className="afs-user-card__tasks-label">Core tasks</div>
-                      <ul className="afs-user-card__tasks">
-                        {user.tasks.map(task => (
-                          <li key={task} className="afs-user-card__task">
-                            <span className="afs-user-card__task-dot" aria-hidden="true" />
-                            <span>{task}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </Appendix>
-
-              <Appendix title="Information architecture" count="2 outlines">
-                <p className="cs-section__body">{cs.iaDescription}</p>
-                <h3 className="cs-section__subtitle">Admin Portal navigation</h3>
-                <div className="afs-feature-tree">
-                  {cs.iaTree.map(item => (
-                    <div key={item.label} className={`afs-feature-tree__item afs-feature-tree__item--indent-${item.indent}`}>
-                      <span className="afs-feature-tree__dot" aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </div>
-                  ))}
-                </div>
-                <h3 className="cs-section__subtitle">AFS feature structure, from frame names</h3>
-                <div className="afs-feature-tree">
-                  {cs.afsIaTree.map(item => (
-                    <div
-                      key={item.label}
-                      className={`afs-feature-tree__item afs-feature-tree__item--indent-${item.indent}${item.active ? ' afs-feature-tree__item--active' : ''}`}
-                    >
-                      <span className="afs-feature-tree__dot" aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </Appendix>
 
               <Appendix title="Design system tiles" count="9 tiles">
                 <p className="cs-section__body">{cs.designSystemDescription} The drawings are decorative and hidden from assistive technology, so each caption says what its tile shows.</p>
@@ -524,21 +577,6 @@ export default function AfsCaseStudyPage() {
                 </div>
               </Appendix>
 
-              <Appendix title="Component patterns" count={`${cs.componentPatterns.length} patterns`}>
-                <div className="cs-cards-grid">
-                  {cs.componentPatterns.map(comp => (
-                    <div key={comp.name} className="cs-card">
-                      <div className="cs-card__title">{comp.name}</div>
-                      <p className="cs-card__body">{comp.description}</p>
-                      <div className="afs-comp-usage" style={{ marginTop: 'auto', paddingTop: 'var(--space-3)' }}>
-                        <span className="afs-comp-usage__label">Used for</span>
-                        <span className="afs-comp-usage__text">{comp.usage}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Appendix>
-
               <Appendix title="Notes for build: accessibility" count={`${cs.notesForBuild.length} notes`}>
                 <p className="cs-section__body">Checks to make when this is built. I do not claim that any of them is implemented.</p>
                 <ul className="aud-notes">
@@ -568,6 +606,13 @@ export default function AfsCaseStudyPage() {
                   ))}
                 </div>
               </Appendix>
+            </section>
+
+            <section className="cs-section afs-sources" aria-labelledby="afs-sources-h">
+              <h2 className="cs-section__title" id="afs-sources-h">Sources</h2>
+              <ul>
+                {cs.sources.map(src => <li key={src.href}><a href={src.href} target="_blank" rel="noopener noreferrer">{src.label}</a></li>)}
+              </ul>
             </section>
 
             <div className="cs-cta-section">
