@@ -112,6 +112,97 @@ export const limits = [
   'The stories are generated from the components and show each one’s variants. I have not run visual regression against Figma.',
 ];
 
+/* ---------- the wider PULSE programme (design-team work that my part sits inside) ---------- */
+
+/** What the system had to hold at once. */
+export const pressures = [
+  { title: 'Consistency', body: 'The same pattern looked and behaved differently from one product to the next.' },
+  { title: 'Speed', body: 'A shared system could not turn into a queue. It had to make delivery faster, not add a step.' },
+  { title: 'Governance', body: 'Every decision needed an owner, and a way to contribute that is light enough for teams to actually use.' },
+  { title: 'Engineering alignment', body: 'What was designed in Figma had to match what shipped in code, in every product.' },
+];
+
+/** The programme's phases. Some ran in sequence, some in parallel; the last two do not stop. `mine` is my part. */
+export const phases = [
+  { title: 'Discovery and research', body: 'An audit of how components were really used across the products, and a session on how the system could fail.' },
+  { title: 'Foundations and tokens', body: 'Colour, type, spacing and motion as variables, so design and engineering share one vocabulary.' },
+  { title: 'Components in Figma', body: 'Each component with its own documentation page: anatomy, variants and sizes, usage and the mistakes review kept catching.' },
+  { title: 'Documentation', body: 'Written alongside the components, as part of the system rather than after it.', mine: 'Storybook stories for every component, generated from the code so they cannot drift.' },
+  { title: 'Component library in code', body: 'React components on MUI, themed with the system’s own tokens.', mine: 'With a developer, I built the library from per-variant specs read out of the Figma file.' },
+  { title: 'Adoption and migration', body: 'Product teams moved their screens onto the library, with training and office hours alongside.', mine: 'A lint rule that stops product pages importing the UI library underneath.' },
+  { title: 'Measurement and iteration', body: 'Checking the system against the live products and fixing what drifted.', mine: 'A log of every place the code departs from Figma, with the reason.', tag: 'Ongoing' },
+  { title: 'AI readiness', body: 'Making the system readable by AI assistants as well as people.', mine: 'Written rules, micro templates, intents, a generated registry and checks that fail the build.', tag: 'Ongoing' },
+];
+
+export const auditMethod = [
+  { title: 'How it ran', items: ['Product screens reviewed with design and engineering', 'Component use mapped across the main workflows', 'Inconsistent and missing patterns listed', 'Edge cases and one-off variations captured'] },
+  { title: 'What it produced', items: ['A record of how components are really used', 'The sharpest inconsistencies, side by side', 'The same pattern compared across products', 'A list of gaps that needed a standard'] },
+  { title: 'What it unlocked', items: ['The highest-impact areas went first', 'Teams agreed on pain they already felt', 'A stronger case for adoption', 'A place for the first components to start'] },
+];
+
+/** The reverse brainstorm: how could the system break, or be quietly ignored? */
+export const failureModes = [
+  'Teams bypass the system',
+  'Unclear guidance leads to inconsistent use',
+  'Components are too rigid to use',
+  'Tokens get overridden',
+  'Documentation goes stale',
+  'Contributing is too slow to bother with',
+];
+
+export const nameBeats = ['Vitality', 'Lifeline', 'Rhythm', 'Responsiveness', 'Monitoring'];
+
+export const docAnatomy = [
+  { title: 'Anatomy', body: 'Every part of the component, named and labelled.' },
+  { title: 'Variants and sizes', body: 'Each treatment and scale, side by side.' },
+  { title: 'Usage', body: 'When to reach for it, and when something else fits better.' },
+  { title: 'Dos and don’ts', body: 'The mistakes design review kept flagging, turned into rules.' },
+];
+
+export const storybookAnatomy = [
+  { title: 'Overview', body: 'What it is and when to use it.' },
+  { title: 'Props and variants', body: 'The options, each with an example.' },
+  { title: 'States', body: 'Default, hover, focus, disabled, error and empty.' },
+  { title: 'Accessibility notes', body: 'Keyboard behaviour and what ARIA it expects.' },
+];
+
+export const templateFamilies = [
+  { title: 'Core pages', body: 'Dashboard, canvas and mega page: page-level structure that is the same underneath and flexible on top.' },
+  { title: 'Data and records', body: 'Create, read, update and delete; metadata; the data grid. One base for record-heavy work.' },
+  { title: 'Forms and workflow', body: 'Form builder and workflow, with the same guidance and validation in short and long processes.' },
+  { title: 'Overlays', body: 'Flyout and modal: focused tasks that keep the person’s context.' },
+  { title: 'Compliance', body: 'Audit trail, audit trail comparison, electronic signature and segregation of duties, for traceability in regulated work.' },
+];
+
+/** Three ways to build the code library. */
+export const buildOptions = [
+  { title: 'Change a library at its source', body: 'Every upstream release becomes a merge problem, and the cost only grows.', chosen: false },
+  { title: 'Build everything from scratch', body: 'Full control, at the cost of rebuilding component mechanics and accessibility that already work.', chosen: false },
+  { title: 'Theme an existing library as a dependency', body: 'MUI is installed as a dependency and PULSE is the themed, opinionated layer on top. MUI handles how components work; PULSE owns how they look and behave. A component is extended only when a product needs it, and the upgrade path stays open.', chosen: true },
+];
+
+/** Each layer is made from the one below, so a decision taken low down is inherited above it. */
+export const stack = [
+  { name: 'Primitives', role: 'The raw values', gives: 'A fixed set of values', body: 'Colour ramps, type sizes and weights, spacing steps, radius, elevation and motion durations, decided once as scales.' },
+  { name: 'Tokens', role: 'The shared names', gives: 'Styling with no hard-coded values', body: 'Names for those values, used by design and code alike.' },
+  { name: 'Components', role: 'The reusable parts', gives: 'Consistent building blocks', body: 'Built from tokens, with every state.' },
+  { name: 'Patterns', role: 'The solved problems', gives: 'Decisions already made', body: 'Documented answers to the interaction questions that kept coming back.' },
+  { name: 'Templates', role: 'The repeated workflows', gives: 'A starting point for a feature', body: 'Page shells and panels for the regions every page repeats.' },
+  { name: 'Products', role: 'Where it lands', gives: 'Features that feel like one platform', body: 'Screens built from everything below.' },
+];
+
+export const audiences = [
+  { title: 'Designers', who: 'UX designers', body: 'Fewer one-off decisions, and design intent mapped to components without flattening the work.', sessions: ['Foundations and core design principles', 'Designing with components: reuse or extend', 'Complex flows built from system patterns'] },
+  { title: 'Engineers', who: 'Front-end engineers and tech leads', body: 'Hands-on workshops on building with the library.' },
+  { title: 'Product', who: 'Product managers, stakeholders and leadership', body: 'What the system is for, and what it asks of the teams that use it.' },
+];
+
+export const ownership = [
+  { title: 'Governance and strategy', body: 'Set the standards and keep them pointed where the products are going.' },
+  { title: 'Maintenance', body: 'Keep the library and its documentation current, so the system stays trustworthy as it changes.' },
+  { title: 'Partnership', body: 'Work with engineering and product so the system reflects how they really build.' },
+];
+
 export const nextSteps = [
   'Build an eval set of 20 screens, each given as an image, a sentence or a Figma frame, and score component choice, props and lint pass rate with and without the intents file.',
   'Run visual regression on every demo against Figma exports.',

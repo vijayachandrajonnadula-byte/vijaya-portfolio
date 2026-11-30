@@ -90,7 +90,7 @@ export function Converge({ from, to, cats, before, after }: { from: number; to: 
 }
 
 /* ---------- the route: six stops on a road; the car drives to the one you pick ---------- */
-export function Road({ stops }: { stops: { title: string; body: string; tag?: string }[] }) {
+export function Road({ stops, label = 'The steps' }: { stops: { title: string; body: string; tag?: string; mine?: string }[]; label?: string }) {
   const [at, setAt] = useState(0);
   const [ref, seen] = useSeen<HTMLDivElement>();
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
@@ -106,7 +106,7 @@ export function Road({ stops }: { stops: { title: string; body: string; tag?: st
   return (
     <div ref={ref} className={`p3-road${seen ? ' is-in' : ''}`} style={{ '--x': `${x}%`, '--n': stops.length } as React.CSSProperties}>
       <div className="p3-road__track" aria-hidden="true"><span className="p3-road__car" /></div>
-      <div className="p3-road__stops" role="tablist" aria-label="The six steps" onKeyDown={keys}>
+      <div className="p3-road__stops" role="tablist" aria-label={label} onKeyDown={keys}>
         {stops.map((s, i) => (
           <button key={s.title} ref={el => { btns.current[i] = el; }} type="button" role="tab" id={`road-t${i}`} aria-controls="road-panel" aria-selected={i === at} tabIndex={i === at ? 0 : -1} className="p3-road__stop" onClick={() => setAt(i)}>
             <i aria-hidden="true">{i + 1}</i>
@@ -117,6 +117,7 @@ export function Road({ stops }: { stops: { title: string; body: string; tag?: st
       <div className="p3-road__panel" id="road-panel" role="tabpanel" aria-labelledby={`road-t${at}`}>
         <h3 key={at}>{cur.title}{cur.tag && <em>{cur.tag}</em>}</h3>
         <p>{cur.body}</p>
+        {cur.mine && <p className="p3-road__mine"><b>My part:</b> {cur.mine}</p>}
         <div className="p3-road__nav">
           <button type="button" disabled={at === 0} onClick={() => setAt(at - 1)}>Previous step</button>
           <button type="button" disabled={at === stops.length - 1} onClick={() => setAt(at + 1)}>Next step</button>
