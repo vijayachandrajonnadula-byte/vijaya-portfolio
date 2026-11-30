@@ -148,6 +148,11 @@
 .p3-wrap__ctl { display: flex; align-items: center; gap: 12px; margin-top: 14px; max-width: 680px; font-size: 0.875rem; font-weight: 600; color: var(--c-ink); }
 .p3-wrap__end { flex: none; max-width: 9em; line-height: 1.25; }
 .p3-wrap__end:last-child { text-align: right; }
+/* phones: the two ends on one row, the slider under them at full width */
+@media (max-width: 600px) {
+  .p3-wrap__ctl { display: grid; grid-template-columns: 1fr 1fr; }
+  .p3-wrap__ctl input { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+}
 .p3-wrap__ctl input { flex: 1; min-height: 44px; accent-color: #ff3b30; }
 .p3-wrap figcaption { margin-top: 10px; font-size: 0.9375rem; line-height: 1.55; color: var(--c-ink2); max-width: 48em; }
 
