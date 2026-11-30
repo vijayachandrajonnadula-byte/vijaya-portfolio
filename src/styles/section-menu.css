@@ -1,0 +1,34 @@
+/* Section menu: a button and a list that opens above it. Not a modal: no backdrop, no scroll lock, no focus trap. */
+.smenu { position: fixed; z-index: 45; left: 16px; bottom: 16px; display: grid; justify-items: start; gap: 8px; max-width: calc(100vw - 32px); }
+.smenu[data-shown='false'] { visibility: hidden; opacity: 0; translate: 0 12px; }
+.smenu__btn { min-height: 52px; display: inline-flex; align-items: center; gap: 12px; padding: 6px 16px 6px 14px; border: 1px solid var(--c-line, #e4e4e7); border-radius: 999px;
+  background: var(--c-pill, rgba(255, 255, 255, 0.96)); color: var(--c-ink, #141416); box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.35); cursor: pointer; font: inherit; text-align: left; }
+.smenu__bar { width: 36px; height: 4px; border-radius: 2px; background: var(--c-line, #e4e4e7); overflow: hidden; flex: none; }
+.smenu__bar i { display: block; height: 100%; background: #ff3b30; }
+.smenu__txt { display: grid; line-height: 1.2; min-width: 0; }
+.smenu__txt b { font-size: 0.9375rem; }
+.smenu__txt span { font-size: 0.875rem; color: var(--c-ink2, #46464d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52vw; }
+.smenu svg { flex: none; transition: rotate 0.2s ease; rotate: 180deg; }
+.smenu[data-open='true'] svg { rotate: 0deg; }
+.smenu__btn:focus-visible, .smenu__list a:focus-visible { outline: 3px solid var(--c-accent, #1e3a6e); outline-offset: 2px; }
+
+.smenu__list { width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow-y: auto; padding: 8px; border: 1px solid var(--c-line, #e4e4e7); border-radius: 18px;
+  background: var(--c-bg, #fff); box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.4); }
+.smenu__list[hidden] { display: none; }
+.smenu__list ol { list-style: none; margin: 0; padding: 0; }
+.smenu__list a { min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-radius: 12px; color: var(--c-ink, #141416); text-decoration: none; font-size: 0.9375rem; }
+.smenu__list a span { width: 22px; flex: none; font-variant-numeric: tabular-nums; color: var(--c-ink2, #46464d); text-align: right; }
+.smenu__list a:hover { background: var(--c-tile, #f4f4f5); }
+.smenu__list a[aria-current] { background: var(--c-ink, #141416); color: var(--c-bg, #fff); font-weight: 600; }
+.smenu__list a[aria-current] span { color: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .smenu { transition: opacity 0.25s ease, translate 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s; }
+  .smenu__list:not([hidden]) { animation: smenu-up 0.22s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: 0 100%; }
+}
+@keyframes smenu-up { from { opacity: 0; translate: 0 8px; scale: 0.97; } }
+
+/* phones: the site navigation sits at the bottom, so the menu sits above it */
+@media (max-width: 700px) { .smenu { bottom: 84px; left: 12px; } }
+/* hide the floating Ask button's overlap with the open list */
+html:has(.smenu[data-open='true']) .guide { opacity: 0; pointer-events: none; }

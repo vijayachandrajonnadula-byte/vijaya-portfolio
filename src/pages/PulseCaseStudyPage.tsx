@@ -1,7 +1,7 @@
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import NextProject from '../components/case-study/NextProject';
-import SectionSheet from '../components/case-study/SectionSheet';
+import SectionMenu from '../components/case-study/SectionMenu';
 import { Bullets, Grid4, Layered, Panel } from '../components/pulse/PulseKit';
 import {
   AssistantCompare, AtomicBuilder, CodePanel, FlowDiagram, IntentChooser, LayersDiagram, ScreenHotspots, ScreenShowcase,
@@ -246,7 +246,7 @@ export default function PulseCaseStudyPage() {
           <Bullets items={limits} />
         </Part>
       </main>
-      <SectionSheet sections={sections} variant="full" />
+      <SectionMenu sections={sections} />
       <NextProject />
       <Footer />
     </>
