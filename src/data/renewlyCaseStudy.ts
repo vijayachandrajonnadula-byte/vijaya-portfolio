@@ -25,7 +25,7 @@ export const renewlyCaseStudy = {
   id: 'renewly',
   title: 'Renewly SaaS Renewal Management',
   subtitle:
-    'A responsive SaaS renewal management case study. Finance teams review subscriptions, track renewal risk, approve decisions, and spot savings opportunities. Built as a working React prototype.',
+    'A case study about managing SaaS renewals. Finance teams check their subscriptions, see which renewals are risky, approve or reject them and look for savings. I built it as a working, responsive React prototype.',
   tags: [
     'UX/UI Design',
     'SaaS Dashboard',
@@ -43,47 +43,47 @@ export const renewlyCaseStudy = {
     timeline: 'Portfolio sprint',
     platform: 'Responsive web and mobile',
     tools: 'Figma, Claude Design, React, TypeScript, GitHub, Vercel',
-    focus: 'SaaS renewal tracking, approval workflows, savings review, and responsive product design',
+    focus: 'Tracking SaaS renewals, approving them and reviewing savings, on desktop and mobile',
   },
 
   demonstrates: [
     {
       title: 'Product thinking',
-      body: 'Structured Renewly around real SaaS renewal tasks: monitoring spend, reviewing risk, checking approval status, and deciding what action should happen next.',
+      body: 'I organised Renewly around the jobs involved in a renewal: watching spend, reviewing risk, checking where an approval has got to and deciding what to do next.',
     },
     {
       title: 'UX decision-making',
-      body: 'Reduced renewal complexity by grouping information into overview, detail, status, action, and reporting areas.',
+      body: 'I sorted a lot of renewal information into separate places for overview, detail, status, actions and reporting.',
     },
     {
       title: 'Responsive design',
-      body: 'Adapted the product from desktop dashboards and tables into mobile cards, bottom navigation, sticky topbar, and simplified decision flows.',
+      body: 'Desktop dashboards and tables become cards on mobile, with a bottom tab bar, a sticky top bar and shorter decision flows.',
     },
     {
       title: 'Design-system thinking',
-      body: 'Used reusable cards, buttons, status chips, metric cards, navigation states, forms, and mobile action patterns to keep the interface consistent.',
+      body: 'Cards, buttons, status chips, metric cards, navigation states, form controls and mobile action patterns are reused from screen to screen.',
     },
     {
       title: 'AI-assisted workflow',
-      body: 'Used AI tools for critique, implementation planning, and portfolio structure while keeping product decisions and final UX judgement human-led.',
+      body: 'AI tools helped with critique, implementation planning and the structure of this case study. I made the product decisions and had the last word on the UX.',
     },
     {
       title: 'Implementation readiness',
-      body: 'Converted the design direction into a working React/TypeScript portfolio prototype prepared for Vercel deployment.',
+      body: 'I turned the designs into a working React and TypeScript prototype and deployed it on Vercel.',
     },
   ] as DemonstratesItem[],
 
   overviewParagraphs: [
-    'Renewly is a responsive SaaS renewal management product concept for finance and admin teams. The product helps users review active subscriptions, track upcoming renewals, identify high-risk tools, manage approval queues, and review potential savings opportunities.',
-    'The desktop experience uses wider layouts for dashboard summaries, subscription tables, approval lists, reports, and settings. The mobile experience adapts the same product intent into a more focused flow with stacked cards, simplified metrics, bottom navigation, and action-first screens.',
-    'The main UX challenge was balancing information density with clarity. Renewal workflows quickly become overloaded with dates, spend, owners, risk labels, approval states, and savings signals. Renewly focuses on keeping priority, status, and next action visible together at the point of decision.',
+    'Renewly is a concept for a SaaS renewal tool used by finance and admin teams. In it they review active subscriptions, track renewals that are coming up, pick out high-risk tools, work through approval queues and look at possible savings.',
+    'On desktop there is room for dashboard summaries, subscription tables, approval lists, reports and settings. On mobile the same tasks are laid out as stacked cards with fewer metrics, a bottom tab bar and the actions near the top.',
+    'The hard part was fitting everything in and keeping it readable. A renewal comes with a date, a cost, an owner, a risk label, an approval state and sometimes a savings estimate. The ones I kept side by side are how urgent it is, where it stands and what to do about it.',
   ],
 
   problem:
-    'SaaS renewal workflows can become confusing when finance users need to monitor multiple tools, renewal dates, owners, seat usage, approval states, and savings opportunities at the same time. If renewal information is scattered or visually noisy, users may miss deadlines, delay decisions, or approve renewals without enough context.',
+    'A finance user may be watching many tools at once, each with its own renewal date, owner, seat usage, approval state and possible saving. When that information is spread around or crowded together, a deadline can be missed, a decision can stall or a renewal can be approved without anyone knowing enough about it.',
 
   problemHighlight:
-    'The user should not have to search for the next step. Renewly should make renewal priority, status, ownership, and action clear at the point of decision.',
+    'When a finance user sees a renewal that matters, its priority, status, owner and next action should already be in front of them.',
 
   problemQuestions: [
     'What needs attention right now?',
@@ -97,23 +97,23 @@ export const renewlyCaseStudy = {
   goals: [
     {
       title: 'Clarify the main renewal task',
-      body: 'Help users quickly understand which subscriptions, renewals, and approvals need attention without scanning every screen.',
+      body: 'Show which subscriptions, renewals and approvals need attention without the user having to go through every screen.',
     },
     {
       title: 'Improve decision visibility',
-      body: 'Keep risk, cost, renewal date, owner, and next action close together so users can act without hunting for context.',
+      body: 'Keep risk, cost, renewal date, owner and next action together, so deciding does not mean looking things up elsewhere.',
     },
     {
       title: 'Create consistent screen hierarchy',
-      body: 'Use reusable cards, tables, badges, filters, and action areas so users do not relearn the interface on every page.',
+      body: 'Use the same cards, tables, badges, filters and action areas on every page, so each new screen is already familiar.',
     },
     {
       title: 'Support responsive access',
-      body: 'Make the product understandable across desktop and mobile without simply squeezing desktop tables into mobile screens.',
+      body: 'Make the product work on desktop and mobile without squeezing desktop tables onto a phone.',
     },
     {
       title: 'Prepare for implementation',
-      body: 'Organise UI screens and components so the product can be converted into a maintainable React/TypeScript portfolio prototype.',
+      body: 'Organise screens and components so they can be turned into a React and TypeScript prototype that is easy to maintain.',
     },
   ],
 
@@ -121,37 +121,37 @@ export const renewlyCaseStudy = {
     {
       title: 'Finance users need status visibility before taking action',
       issue:
-        'Users should see whether a renewal is high risk, awaiting finance, approved, or needs owner review before choosing an action. Presenting action buttons without status context leads to low-confidence decisions.',
+        'Before choosing an action, a user should know whether a renewal is high risk, waiting for finance, approved or waiting on its owner. A button offered without that status asks them to decide half blind.',
       response:
-        'Status chips and approval labels are placed close to renewal details and action buttons on every screen that supports decision-making.',
+        'On every screen where a decision is made, status chips and approval labels sit next to the renewal details and the action buttons.',
     },
     {
       title: 'Users need renewal urgency to be visible',
       issue:
-        'Renewal date, days remaining, and cancellation window should not be buried inside dense detail screens. Finance users managing many renewals need urgency to be surfaced early.',
+        'The renewal date, days remaining and cancellation window decide how long someone has to act. With many renewals to watch, these cannot be left deep inside a detail screen.',
       response:
-        'The dashboard, renewal calendar, and subscription detail screens surface renewal timing through metric cards, grouped lists, and date badges.',
+        'The dashboard, renewal calendar and subscription detail screens show timing through metric cards, grouped lists and date badges.',
     },
     {
       title: 'Savings opportunities need explanation, not just numbers',
       issue:
-        'A savings estimate is only useful if the user understands why it exists and what action is recommended. Raw numbers without context are ignored or misread.',
+        'A savings figure on its own gives no way to judge it. The user needs the reason for it and the action being suggested, or the number is likely to be ignored or misread.',
       response:
-        'Savings cards show the tool, estimated monthly and annual savings, reason, confidence level, risk level, and recommended action.',
+        'Each savings card names the tool and gives the estimated monthly and annual saving, the reason, confidence level, risk level and recommended action.',
     },
     {
       title: 'Mobile users need action-first summaries',
       issue:
-        'Mobile screens cannot simply compress desktop tables. Users reviewing renewals on mobile need summary, status, and primary actions without horizontal scrolling or tiny text.',
+        'A desktop table shrunk to phone width means sideways scrolling or tiny text. Someone checking renewals on a phone wants a summary, the status and the main actions.',
       response:
-        'Mobile pages use stacked cards, simplified KPI labels, bottom navigation, and shorter action labels such as Approve, Changes, and Reject.',
+        'Mobile pages use stacked cards, shorter KPI labels, a bottom tab bar and short action labels such as Approve, Changes and Reject.',
     },
     {
       title: 'Reusable components reduce visual inconsistency',
       issue:
-        'A renewal product has repeated states, cards, owners, tags, dates, and actions across every screen. Inconsistent components make the product harder to scan and trust.',
+        'The same states, cards, owners, tags, dates and actions turn up on every screen. If they look different each time, users have to read them afresh and may start to doubt the data.',
       response:
-        'Renewly uses reusable metric cards, subscription cards, approval cards, status chips, buttons, navigation items, and form rows across all screens.',
+        'One set of metric cards, subscription cards, approval cards, status chips, buttons, navigation items and form rows is used on all screens.',
     },
   ] as ResearchInsight[],
 
@@ -165,10 +165,10 @@ export const renewlyCaseStudy = {
   ],
 
   userJourneyDescription:
-    'The flow moves users from a high-level renewal command centre into focused decision screens. The dashboard gives a quick view of spend, upcoming renewals, high-risk tools, and savings opportunities. Detail and approval screens provide enough context for action without overloading the dashboard. Reports and settings support ongoing management and configuration.',
+    'A user starts on the dashboard, which shows spend, upcoming renewals, high-risk tools and savings opportunities, and moves from there to a screen for making one decision. The detail and approval screens hold the information needed to act, which keeps it off the dashboard. Reports and settings cover the ongoing management and configuration.',
 
   iaDescription:
-    'The information architecture separates overview, monitoring, review, decision, reporting, and configuration. This helps users understand where they are, what each screen is responsible for, and what they can do next without relearning the layout.',
+    'I split the product into overview, monitoring, review, decision, reporting and configuration. Each screen has its own responsibility, so a user can tell where they are and what they can do from there, and the layout stays familiar as they move around.',
 
   iaColumns: [
     {
@@ -242,7 +242,7 @@ export const renewlyCaseStudy = {
   ] as IAColumn[],
 
   wireframesDescription:
-    'Early wireframes established page responsibility, content hierarchy, and layout structure before any visual decisions were made. The goal was to confirm what each screen should show and how users would move between product areas, not how anything would look. Wireframes covered all eight main screens so that structure could be reviewed before design system work began.',
+    'The wireframes settled what each screen is for, what comes first on it, how it is laid out and how a user gets from one area to another. Visual design was left for later. I drew all eight main screens, so the structure could be reviewed before any design system work began.',
 
   wireframeImages: [
     { src: '/images/projects/renewly/wireframes/wireframe-dashboard.jpg', label: 'Dashboard: command centre layout' },
@@ -258,36 +258,36 @@ export const renewlyCaseStudy = {
   uxDecisions: [
     {
       title: 'Dashboard first, details second',
-      body: 'The dashboard acts as the renewal command centre. Key metrics, urgent items, approval previews, upcoming renewals, and savings opportunities are all surfaced here so users can identify priority work quickly without opening every subscription individually.',
+      body: 'The dashboard is the renewal command centre. It puts key metrics, urgent items, a preview of approvals, upcoming renewals and savings opportunities on one page, so a user can choose what to work on without opening subscriptions one by one.',
     },
     {
       title: 'Status and action stay close together',
-      body: 'Risk badges, approval states, renewal timing, and action buttons are grouped near the relevant item on every screen. Users should not have to travel across the page after identifying a problem. The next step should already be visible.',
+      body: 'Risk badges, approval states, renewal timing and buttons are grouped with the item they belong to. Having spotted a problem, the user should not have to cross the page to find what to do about it.',
     },
     {
       title: 'Subscriptions use structured comparison',
-      body: 'The desktop subscription screen uses a table-style layout for tool, owner, cost, renewal date, usage, risk, approval state, and status. Finance and admin users need to compare many SaaS tools in one view, so the layout prioritises scannable columns over expanded detail cards.',
+      body: 'On desktop, subscriptions are a table with columns for tool, owner, cost, renewal date, usage, risk, approval and status. Finance and admin users compare many tools at once, so I chose columns they can run an eye down over larger detail cards.',
     },
     {
       title: 'Approval queue supports decision confidence',
-      body: 'Approval cards show tool name, risk level, request type, owner, renewal cost, reason, and approve/change/reject actions together. Approval decisions need enough context to feel confident, not just action buttons with no supporting information.',
+      body: 'Each approval card carries the tool, risk level, request type, owner, renewal cost and reason, with Approve, Changes and Reject on the same card. I did not want buttons with nothing to support the choice.',
     },
     {
       title: 'Savings opportunities are framed as review prompts',
-      body: 'Savings cards show estimated value, reason, confidence, risk, and recommended action rather than presenting amounts as guaranteed outcomes. This supports responsible decision-making and avoids overpromising on estimated figures.',
+      body: 'Savings cards give the estimated value, reason, confidence, risk and recommended action, and call the figure potential. The amounts are estimates and should not read as money already saved.',
     },
     {
       title: 'Mobile screens use mobile-only structure',
-      body: 'Mobile layouts use stacked cards, simplified KPI labels, bottom navigation, and focused actions instead of compressed desktop tables. The goal was for mobile to feel designed for its context, not just scaled down from a wider screen.',
+      body: 'On mobile I used stacked cards, shorter KPI labels, a bottom tab bar and a few focused actions. Shrinking the desktop tables was the option I rejected.',
     },
     {
       title: 'Design system supports consistent scale',
-      body: 'Shared components were used for metric cards, status chips, buttons, cards, navigation, forms, and mobile action areas. This means the product can grow to cover more renewal states and new screens without becoming visually inconsistent.',
+      body: 'Metric cards, status chips, buttons, cards, navigation, forms and mobile action areas are shared components. New renewal states and screens can be added from the same parts without the product starting to look mismatched.',
     },
   ],
 
   designSystemDescription:
-    'The design system helped Renewly feel consistent across all web and mobile screens. Rather than designing each screen as a one-off layout, the product uses repeated cards, status indicators, spacing rules, buttons, form controls, and navigation patterns drawn from shared foundations.',
+    'Web and mobile screens draw on the same foundations. Cards, status indicators, spacing rules, buttons, form controls and navigation patterns repeat across them, so no screen was laid out as a one-off.',
 
   designSystemImages: [
     { src: '/images/projects/renewly/design-system/00-foundations.jpg', label: 'Foundations and components' },
@@ -298,57 +298,57 @@ export const renewlyCaseStudy = {
       src: '/images/projects/renewly/clean/desktop-dashboard.jpg',
       caption: 'Dashboard: Renewal command centre with spend, risk, approvals, and savings',
       title: 'Dashboard',
-      purpose: 'Provides a high-level view of monthly spend, upcoming renewals, high-risk subscriptions, estimated annual savings, approval queue preview, and urgent renewal signals.',
-      uxNote: 'Uses metric cards and grouped lists so users can immediately understand what needs attention without opening individual subscriptions.',
+      purpose: 'Shows monthly spend, upcoming renewals, high-risk subscriptions, estimated annual savings, a preview of the approval queue and the renewals that are urgent.',
+      uxNote: 'Four metric cards sit above grouped lists. Needs attention names each risky tool with its reason and a Review button.',
     },
     {
       src: '/images/projects/renewly/clean/desktop-subscriptions.jpg',
       caption: 'Subscriptions: Structured SaaS tool comparison with renewal and usage data',
       title: 'Subscriptions',
-      purpose: 'Allows users to review all SaaS tools across the workspace, compare cost, renewal date, owner, seat utilisation, risk, approval state, and active status.',
-      uxNote: 'Desktop table layout supports multi-tool comparison while filters help users narrow to relevant subsets without losing context.',
+      purpose: 'Lists the SaaS tools in the workspace so users can compare cost, renewal date, owner, seat utilisation, risk, approval state and whether each is active.',
+      uxNote: 'A table puts many tools side by side. Filters for category, risk, status, approval and billing cycle narrow the rows without leaving the page.',
     },
     {
       src: '/images/projects/renewly/clean/desktop-detail.jpg',
       caption: 'Subscription Detail: Focused renewal decision view for a single subscription',
       title: 'Subscription Detail',
-      purpose: 'Provides a focused view of a single tool, including risk, usage, renewal details, approval workflow, savings estimate, and available actions.',
-      uxNote: 'Supports deeper decision-making after a user has identified a high-risk renewal from the dashboard or subscription list.',
+      purpose: 'Covers one tool: its risk, usage, renewal details, approval workflow, savings estimate and the actions available.',
+      uxNote: 'This is where a user goes after spotting a high-risk renewal on the dashboard or in the list. A recommendation at the top explains why to review before approving.',
     },
     {
       src: '/images/projects/renewly/clean/desktop-renewal-calendar.jpg',
       caption: 'Renewal Calendar: Time-based renewal planning view',
       title: 'Renewal Calendar',
-      purpose: 'Shows upcoming renewals grouped by time window and month so finance teams can plan around deadlines.',
-      uxNote: 'Groups renewals into 30/60/90 day windows and highlights high-risk items within each period so urgency is visible before opening individual records.',
+      purpose: 'Shows upcoming renewals by time window and month so finance teams can plan around deadlines.',
+      uxNote: 'Renewals are listed under each month, with 30, 60 and 90 day filters above. High-risk ones have a red date tile, so they can be picked out before opening anything.',
     },
     {
       src: '/images/projects/renewly/clean/desktop-approval-queue.jpg',
       caption: 'Approval Queue: Decision list for owner and finance review',
       title: 'Approval Queue',
-      purpose: 'Helps users review pending renewal decisions, owner review requests, finance approvals, high-risk approvals, and savings under review.',
-      uxNote: 'Approval information and action buttons are placed together on each card so users can act with full context rather than opening a separate detail view.',
+      purpose: 'Collects pending renewal decisions, owner review requests, finance approvals, high-risk approvals and savings under review.',
+      uxNote: 'Cards are grouped by whose turn it is. The information and the buttons are on the same card, so a decision can be made without opening a detail view.',
     },
     {
       src: '/images/projects/renewly/clean/desktop-savings.jpg',
       caption: 'Savings Opportunities: Potential savings cards with recommended actions',
       title: 'Savings Opportunities',
-      purpose: 'Highlights potential savings from seat reduction, cancellation, downgrade, or consolidation across the active SaaS tool set.',
-      uxNote: 'Each card shows the estimated value, confidence level, risk level, reason, and recommended action. Enough context to make a real decision, not just a number.',
+      purpose: 'Lists possible savings from reducing seats, cancelling, downgrading or consolidating tools.',
+      uxNote: 'Each card gives the estimated value, confidence, risk, reason and recommended action, and its main button is Review with owner. A line at the top says the figures are potential savings.',
     },
     {
       src: '/images/projects/renewly/clean/desktop-reports.jpg',
       caption: 'Reports: Finance summary of renewal activity and spend',
       title: 'Reports',
-      purpose: 'Summarises monthly spend, upcoming renewal spend, approved renewals, pending decisions, high-risk items, and estimated savings.',
-      uxNote: 'Turns renewal operations data into a finance-friendly review format for periodic review cycles.',
+      purpose: 'Sums up monthly spend, spend on upcoming renewals, approved renewals, pending decisions, high-risk items and estimated savings.',
+      uxNote: 'Puts the renewal data into a form finance can use at a regular review, with a written summary, spend by department and buttons to copy or download.',
     },
     {
       src: '/images/projects/renewly/clean/desktop-settings.jpg',
       caption: 'Settings: Workspace rules, alerts, roles, and preferences',
       title: 'Settings',
-      purpose: 'Lets users configure company profile, renewal alerts, approval rules, team roles, notifications, integrations, and billing preferences.',
-      uxNote: 'Settings are organised into labelled sections so configuration work does not compete visually with daily renewal operations.',
+      purpose: 'Holds company profile, renewal alerts, approval rules, team roles, notifications, integrations and billing preferences.',
+      uxNote: 'Each group has its own labelled section, which keeps configuration apart from the daily renewal work.',
     },
   ] as RenewlyScreen[],
 
@@ -357,29 +357,29 @@ export const renewlyCaseStudy = {
       src: '/images/projects/renewly/clean/mobile-dashboard.jpg',
       caption: 'Mobile Dashboard: Action-first renewal overview for smaller screens',
       title: 'Mobile Dashboard',
-      purpose: 'Shows the most important renewal information first: key metrics, high-risk review call to action, needs-attention list, and upcoming renewals.',
-      responsiveDecision: 'Desktop summary cards are converted into compact KPI rows and stacked decision lists. The most urgent item leads the screen.',
+      purpose: 'Puts the key metrics, a button to review high-risk renewals, the needs-attention list and upcoming renewals on a phone.',
+      responsiveDecision: 'The four summary cards become a compact two-by-two grid above stacked lists. The button for the most urgent job comes first on the screen.',
     },
     {
       src: '/images/projects/renewly/clean/mobile-subscriptions.jpg',
       caption: 'Mobile Subscriptions: Card-based SaaS tool scanning with cost and usage',
       title: 'Mobile Subscriptions',
-      purpose: 'Lets users scan SaaS tools, renewal timing, cost, risk level, and seat usage in a readable card format.',
-      responsiveDecision: 'The desktop comparison table becomes individual mobile subscription cards with readable cost, seat progress indicator, and status badge.',
+      purpose: 'Lets users look through tools with renewal timing, cost, risk level and seat usage on readable cards.',
+      responsiveDecision: 'Each row of the desktop table becomes its own card, with the cost in large type, a seat progress bar and a risk badge.',
     },
     {
       src: '/images/projects/renewly/clean/mobile-approvals.jpg',
       caption: 'Mobile Approvals: Compact decision cards with clear actions',
       title: 'Mobile Approvals',
-      purpose: 'Allows users to review high-risk approvals and take direct action from mobile: approve, request changes, or reject.',
-      responsiveDecision: 'Desktop approval columns become stacked mobile approval cards. Action buttons are large enough to tap confidently.',
+      purpose: 'Lets users review high-risk approvals on a phone and approve, request changes or reject.',
+      responsiveDecision: 'The columns of the desktop cards are stacked into one narrow card. The three buttons are drawn large so they are easy to tap.',
     },
     {
       src: '/images/projects/renewly/clean/mobile-detail.jpg',
       caption: 'Mobile Subscription Detail: Single subscription decision flow on mobile',
       title: 'Mobile Subscription Detail',
-      purpose: 'Supports focused review of a single subscription including decision summary, cost, seat usage, approval workflow status, and available actions.',
-      responsiveDecision: 'The desktop detail layout is stacked into clear sections with the primary approval action placed prominently at the bottom.',
+      purpose: 'Covers one subscription: decision summary, cost, seat usage, approval workflow status and the available actions.',
+      responsiveDecision: 'The desktop layout is stacked into separate sections, ending with a large Approve renewal button and the other actions under it.',
     },
   ] as RenewlyMobileScreen[],
 
@@ -387,37 +387,37 @@ export const renewlyCaseStudy = {
     {
       stage: 'Problem framing',
       title: 'Structured the product brief',
-      body: 'ChatGPT and Claude helped structure product questions, identify UX risks, and frame the case study around renewal workflows and finance decision-making.',
+      body: 'ChatGPT and Claude helped me organise the product questions, spot UX risks and frame the case study around renewals and the finance decisions in them.',
       note: 'Human task: Define scope, validate the problem statement, decide what to include or cut',
     },
     {
       stage: 'Visual critique',
       title: 'Reviewed hierarchy and readability',
-      body: 'AI tools helped review hierarchy, contrast, spacing, mobile readability, and whether the screens felt professional or overly compressed.',
+      body: 'I asked AI tools to check hierarchy, contrast, spacing and mobile readability, and whether any screen looked unprofessional or too crammed.',
       note: 'Human task: Review critique results, judge which feedback to act on, and accept or reject suggested changes',
     },
     {
       stage: 'Prototype planning',
       title: 'Supported implementation and deployment',
-      body: 'Claude Code, Codex, Roo Code, and Cline supported implementation planning, code refinement, responsive fixes, and Git/Vercel workflow preparation.',
+      body: 'Claude Code, Codex, Roo Code and Cline helped plan the build, refine code, fix responsive problems and prepare the Git and Vercel workflow.',
       note: 'Human task: Scope each implementation session, review all outputs, confirm deployment correctness',
     },
     {
       stage: 'Portfolio structure',
       title: 'Mapped screens into case-study format',
-      body: 'AI helped map Renewly screenshots into reusable portfolio case-study sections and structure recruiter-friendly storytelling around the product decisions.',
+      body: 'AI helped me place the Renewly screenshots into case-study sections that can be reused, and order the account of the product decisions for a recruiter reading it.',
       note: 'Human task: Review structure, confirm accuracy against actual screens, approve final content and order',
     },
     {
       stage: 'Human-led review',
       title: 'Final decisions were human-controlled',
-      body: 'All final decisions were reviewed manually against the actual screens, live prototype, mobile responsiveness, and portfolio quality expectations.',
+      body: 'I reviewed every final decision by hand against the screens, the live prototype, how it behaved on mobile and the standard I want for my portfolio.',
       note: 'Human task: All product decisions, UX judgement, quality acceptance, and final sign-off',
     },
   ],
 
   technicalDescription:
-    'Renewly is implemented as a frontend portfolio prototype using React and TypeScript, hosted through Vercel. The project is organised with reusable routes and screens covering the dashboard, subscriptions, renewal calendar, approval queue, savings opportunities, reports, settings, and subscription detail views. The implementation uses mock data to demonstrate product flows and UI behaviour. It does not include a real backend, authentication, or production SaaS data. The technical focus was not to build a production SaaS platform, but to translate the design into a believable interactive portfolio prototype that demonstrates responsive product thinking and implementation readiness.',
+    'Renewly is a front-end prototype in React and TypeScript, hosted on Vercel. It has reusable routes and screens for the dashboard, subscriptions, renewal calendar, approval queue, savings opportunities, reports, settings and subscription detail. Mock data drives the flows and interface behaviour. There is no real backend, authentication or production SaaS data. I was not trying to build a production SaaS platform. The aim was a believable interactive version of the design that behaves across screen sizes and shows it can be built.',
 
   technicalPoints: [
     'React and TypeScript portfolio prototype with Vite build toolchain',
@@ -438,9 +438,9 @@ export const renewlyCaseStudy = {
     'Are renewal statuses understandable without additional context?',
     'Is the next action clear at each screen?',
     'Can users compare subscription details in the subscription list?',
-    'Does the mobile version preserve the same product intent as desktop?',
+    'Can users do the same jobs on mobile as on desktop?',
     'Are approval actions easy to find on both desktop and mobile?',
-    'Are savings opportunities clearly explained, not just numbers?',
+    'Do users understand why each savings opportunity is suggested?',
     'Are card and button states consistent across all screens?',
     'Is there any horizontal overflow at mobile breakpoints?',
     'Are tap targets usable at 390px?',
@@ -448,7 +448,7 @@ export const renewlyCaseStudy = {
   ],
 
   responsiveQADescription:
-    'I checked these widths myself while building; no test log or device list is kept, so treat the table as a record of intent. Renewly should not feel like a compressed desktop dashboard on mobile. The mobile experience needs to prioritise core renewal information, next actions, and readable spacing. Finance users reviewing approvals on mobile need the same product clarity as desktop.',
+    'I checked these widths myself while building. No test log or device list is kept, so treat the table as a record of intent. The aim on mobile was to keep it from feeling like a squeezed desktop dashboard, with the main renewal information and next actions first and enough space to read them. Someone approving on a phone needs to know as much as someone at a desk.',
 
   responsiveQA: [
     { breakpoint: '1440px', label: 'Wide desktop', status: 'Self-checked' },
@@ -500,44 +500,44 @@ export const renewlyCaseStudy = {
     {
       num: 'Round 01',
       title: 'Dashboard density',
-      issue: 'Initial dashboard showed too many metrics at once. The page felt like a spreadsheet rather than a command centre.',
-      fix: 'Grouped metrics into four summary cards (spend, upcoming, high-risk, savings) with sub-detail accessible on hover or scroll.',
-      why: 'Finance users need orientation first. The dashboard should answer "what needs my attention today" before surfacing all data.',
+      issue: 'The first dashboard showed so many metrics at once that it read like a spreadsheet.',
+      fix: 'I grouped them into four summary cards (spend, upcoming, high-risk, savings), with the finer detail reached by hovering or scrolling.',
+      why: 'A finance user opening the product wants to know what needs attention today before seeing every figure.',
     },
     {
       num: 'Round 02',
       title: 'Mobile navigation',
-      issue: 'Desktop sidebar collapsed into a hidden drawer on mobile, making navigation effectively invisible.',
-      fix: 'Replaced desktop sidebar with a bottom tab bar on mobile. Top five navigation items mapped to persistent tabs.',
-      why: 'Finance users reviewing approvals on mobile need one-tap access to core screens. A hidden drawer creates friction at the wrong moment.',
+      issue: 'On mobile the desktop sidebar folded into a hidden drawer, and the navigation more or less disappeared.',
+      fix: 'I replaced it with a bottom tab bar that is always on screen, with five tabs: Home, Subs, Renewals, Approvals and More.',
+      why: 'Someone approving renewals on a phone should reach the main screens in one tap. Opening a drawer first gets in the way just when they are trying to act.',
     },
     {
       num: 'Round 03',
       title: 'Status chip readability',
-      issue: 'Early status chips used only colour to communicate risk state. This was inaccessible and unclear at small sizes.',
-      fix: 'Added text labels to all status chips. High risk, Medium risk, Low risk, and Waiting finance are labelled and coloured.',
-      why: 'Colour-only communication fails accessibility requirements and causes confusion when chips are viewed quickly across a table.',
+      issue: 'The early status chips showed risk by colour alone, which was inaccessible and unclear at small sizes.',
+      fix: 'Every status chip now has a text label as well as a colour, for example High risk, Medium risk, Low risk and Waiting finance.',
+      why: 'Colour on its own fails accessibility requirements, and chips glanced at down a table are easy to confuse.',
     },
     {
       num: 'Round 04',
       title: 'Approval queue context',
-      issue: 'Approval cards showed the renewal name and action buttons but not enough context for a confident decision.',
-      fix: 'Added cost, renewal date, seat usage, risk level, and owner to each approval card before the action buttons.',
-      why: 'Approval decisions made without context lead to rubber-stamping. The card needs to answer the question before the user has to search for it.',
+      issue: 'Approval cards had the renewal name and the buttons, but too little to decide on.',
+      fix: 'I put cost, renewal date, seat usage, risk level and owner on each card, ahead of the action buttons.',
+      why: 'Without that, approving turns into rubber-stamping. The approver should not have to go and look things up first.',
     },
     {
       num: 'Round 05',
       title: 'Mobile table to cards',
-      issue: 'Subscription list rendered as a desktop table on mobile. Columns overflowed and text became unreadable.',
-      fix: 'Replaced subscription table with stacked mobile cards showing name, status, renewal date, cost, and risk as a vertical list.',
-      why: 'Tables built for 1400px collapse unpredictably on 390px. Cards provide a more controlled, scannable format for mobile.',
+      issue: 'The subscription list was still a desktop table on mobile. Columns overflowed and the text could not be read.',
+      fix: 'I replaced the table with stacked cards that list name, status, renewal date, cost and risk down the card.',
+      why: 'A table built for 1400px breaks unpredictably at 390px. With cards I control what wraps and what comes first.',
     },
     {
       num: 'Round 06',
       title: 'Screen hierarchy clarity',
-      issue: 'Overview and detail content were mixed on the same screens, making it unclear when to use dashboard vs. subscription detail.',
-      fix: 'Reinforced each screen\'s single responsibility: dashboard for priority overview, subscriptions for comparison, detail for action.',
-      why: 'Clear screen hierarchy prevents users from hunting for information and reduces cognitive load across the product.',
+      issue: 'Overview and detail content were mixed on the same screens, so it was unclear when to use the dashboard and when the subscription detail.',
+      fix: 'I gave each screen one job again: the dashboard for what to deal with first, subscriptions for comparing and detail for acting.',
+      why: 'When two screens half do the same job, people check both to find one fact.',
     },
   ],
 
@@ -555,7 +555,7 @@ export const renewlyCaseStudy = {
     'High-risk subscriptions can be spotted on the dashboard without opening a detail page',
     'The subscription detail page puts cost, usage, owner, risk, and the decision actions on one screen',
     'Approval actions are labelled on both the desktop and the mobile screens',
-    'Savings cards give a reason and a confidence level, not just a number',
+    'Savings cards give a reason and a confidence level with each figure',
     'The mobile screens use cards instead of tables',
     'Status chips carry a text label alongside colour',
     'The mobile screens show a bottom navigation bar',
@@ -564,5 +564,5 @@ export const renewlyCaseStudy = {
     'Each item can be confirmed by looking at the screens above or the live prototype. Console errors, horizontal overflow, and tap-target sizes are not listed because no record of those checks is kept in this repository.',
 
   reflection:
-    'Renewly reinforced the importance of building product structure before visual polish. Renewal workflows carry a lot of competing signals: spend, dates, owners, utilisation, risk, approval status, and savings. The interface needed a clear hierarchy before any screen could feel clean. The strongest design direction came from separating overview, comparison, detail, decision, and reporting into distinct screen responsibilities. The dashboard helps users identify priority work, while deeper screens support more confident decisions. The mobile version required a separate layout strategy rather than simply compressing desktop tables. Responsive design means rethinking what information matters most at each screen size, not just resizing components. The next step is to validate the flow with real finance users and extend interaction states: empty states, loading states, errors, confirmations, and owner-review workflows.',
+    'Renewly taught me to settle the structure of a product before polishing it. A renewal brings spend, dates, owners, seat use, risk, approval status and savings, and until I had decided which of those mattered most on each screen, nothing I did visually made the screens look clean. What worked best was giving overview, comparison, detail, decision and reporting their own screens. The dashboard is for choosing what to work on, and the deeper screens are for deciding about it. Mobile needed its own layout plan, since resizing the desktop components did not answer what a person on a phone needs first. Next I would test the flow with real finance users and add the states that are still thin: empty, loading, error, confirmation and owner review.',
 };

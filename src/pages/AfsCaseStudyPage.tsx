@@ -193,7 +193,7 @@ function renderSketch(key: string) {
 }
 
 const sketches = [
-  { key: 'csv', label: 'File source: configure', purpose: 'The canvas has a separate "AFS Configuration (CSV)" group. Layout here is a guess at the same shell with an upload area.' },
+  { key: 'csv', label: 'File source: configure', purpose: 'The canvas has a separate "AFS Configuration (CSV)" group. I have guessed at the same page layout with an upload area.' },
   { key: 'datasource', label: 'Change data source', purpose: 'The canvas has a "Change Data Source" group, and the row menu on screen 12 offers this action.' },
   { key: 'error', label: 'Salesforce not integrated', purpose: 'The canvas has a "Salesforce not integrated" group. Copy here is placeholder.' },
   { key: 'retrain', label: 'Retrain model', purpose: 'Screen 11 has a Retrain Model button, and the canvas has a "Retrain Model" group.' },
@@ -276,7 +276,7 @@ export default function AfsCaseStudyPage() {
             <section className="cs-section" id="decisions">
               <h2 className="cs-section__title">Key UX decisions</h2>
               <p className="cs-section__body">
-                Three decisions carry this flow. For each: what is on the screen, my reading of why, an alternative where the screens allow one, and what I would instrument. {otherDecisions.length} smaller decisions are in the appendix.
+                I think three decisions matter most in this flow. Each one starts with what is on the screen, then gives my reading of why, an alternative where the screens allow one, and what I would instrument. {otherDecisions.length} smaller decisions are in the appendix.
               </p>
               <div className="aud-decisions">
                 {keyDecisions.map(d => <DecisionCard key={d.num} d={d} />)}
@@ -321,7 +321,7 @@ export default function AfsCaseStudyPage() {
             {/* 6. HANDOFF */}
             <section className="cs-section" id="handoff">
               <h2 className="cs-section__title">Open questions for build</h2>
-              <p className="cs-section__body">What a developer would need answered that the screens do not show.</p>
+              <p className="cs-section__body">Things a developer would need to know that the screens do not show.</p>
               <div className="cs-cards-grid cs-cards-grid--2">
                 {cs.handoff.map(card => (
                   <div key={card.title} className="cs-card">
@@ -356,7 +356,7 @@ export default function AfsCaseStudyPage() {
             {/* 9. APPENDIX */}
             <section className="cs-section" id="appendix">
               <h2 className="cs-section__title">Appendix</h2>
-              <p className="cs-section__body">Supporting detail, collapsed. Everything here stays in the page and opens with the keyboard.</p>
+              <p className="cs-section__body">Supporting detail is kept closed here. Open any part with a click or from the keyboard.</p>
 
               <Appendix title="Smaller decisions" count={`${otherDecisions.length} decisions`}>
                 <div className="aud-decisions">
@@ -411,7 +411,7 @@ export default function AfsCaseStudyPage() {
               </Appendix>
 
               <Appendix title="Design system tiles" count="9 tiles">
-                <p className="cs-section__body">{cs.designSystemDescription} Each tile is a decorative redrawing, hidden from assistive technology, with a caption saying what it shows.</p>
+                <p className="cs-section__body">{cs.designSystemDescription} The drawings are decorative and hidden from assistive technology, so each caption says what its tile shows.</p>
                 <div className="afs-ds-grid">
                   <figure className="afs-ds-tile">
                     <Decorative className="afs-ds-tile__body">
@@ -425,7 +425,7 @@ export default function AfsCaseStudyPage() {
                       </div>
                     </Decorative>
                     <figcaption className="afs-ds-tile__label">
-                      Approximate colors, estimated from screenshots, not extracted from Figma: {cs.designSystemColors.map(c => `${c.name} ${c.hex}`).join('; ')}.
+                      Approximate colours, estimated from screenshots, not extracted from Figma:{cs.designSystemColors.map(c => `${c.name} ${c.hex}`).join('; ')}.
                     </figcaption>
                   </figure>
 
@@ -540,7 +540,7 @@ export default function AfsCaseStudyPage() {
               </Appendix>
 
               <Appendix title="Notes for build: accessibility" count={`${cs.notesForBuild.length} notes`}>
-                <p className="cs-section__body">Checks to make when this is built. None of these is claimed as implemented.</p>
+                <p className="cs-section__body">Checks to make when this is built. I do not claim that any of them is implemented.</p>
                 <ul className="aud-notes">
                   {cs.notesForBuild.map(n => (
                     <li key={n.text}>
@@ -553,7 +553,7 @@ export default function AfsCaseStudyPage() {
 
               <Appendix title="Reconstructed sketches" count={`${sketches.length} sketches`}>
                 <p className="cs-section__body">
-                  Reconstruction: not a shipped screen. These states exist as frames in the Figma canvas but are not in my reference set, so the sketches below only show a plausible layout and use placeholder copy.
+                  Reconstruction: not a shipped screen. These states exist as frames in the Figma canvas, but I do not have them in my reference set. The sketches below only show a plausible layout, with placeholder copy.
                 </p>
                 <div className="afs-wireframes-grid">
                   {sketches.map(s => (
@@ -571,8 +571,8 @@ export default function AfsCaseStudyPage() {
             </section>
 
             <div className="cs-cta-section">
-              <h3 className="cs-cta-section__title">Explore more product and process work</h3>
-              <p className="cs-cta-section__body">Other case studies cover design decisions, prototypes and the build workflow.</p>
+              <h3 className="cs-cta-section__title">More case studies</h3>
+              <p className="cs-cta-section__body">The others go through design decisions, prototypes and how I take a design into code.</p>
               <div className="cs-cta-section__actions">
                 <Button href="/projects/riverside-general">Riverside General case study</Button>
                 <Button href="/projects/renewly" variant="ghost">Renewly case study</Button>

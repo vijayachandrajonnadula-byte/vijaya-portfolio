@@ -5,7 +5,6 @@ import { experience, skillGroups } from '../../data/home';
 import { quirks } from '../../data/quirks';
 import SpecTable from '../electro/SpecTable';
 import ToolFilter from '../electro/ToolFilter';
-import ChapterLabel from '../story/ChapterLabel';
 import { useCalm } from '../../lib/calm';
 
 const d = quirks.datasheet;
@@ -38,7 +37,6 @@ export default function AboutBento() {
   return (
     <section className="abt sec" id="about" aria-labelledby="about-h">
       <div className="abt__in">
-        <ChapterLabel n="04" name="datasheet" />
         <div className="ab-tile ab-about">
           <div className="ab-photo">
             <img src="/images/profile.jpg" alt={`Portrait of ${profile.name}`} loading="lazy" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
@@ -46,7 +44,6 @@ export default function AboutBento() {
           <div className="ab-about__text">
             <h2 id="about-h" className="sec-h">{d.heading}</h2>
             {d.story.map(p => <p key={p} className="ab-story">{p}</p>)}
-            <p className="ab-story">{d.cycle}</p>
             <p className="ab-status"><span className="ab-status__dot" aria-hidden="true" />{profile.status}</p>
             <SpecTable rows={GLANCE} />
             <LocalTime />
@@ -83,15 +80,6 @@ export default function AboutBento() {
                 transition={calm ? { duration: 0 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="ab-tile ab-group">
-                  <section aria-labelledby={`${panelId}-w`}>
-                    <h3 className="ab-k" id={`${panelId}-w`}>Works best with</h3>
-                    <SpecTable rows={d.conditions} />
-                  </section>
-                  <section aria-labelledby={`${panelId}-q`}>
-                    <h3 className="ab-k" id={`${panelId}-q`}>Quirks, honestly</h3>
-                    <p className="ab-note">Push past these and I get cranky.</p>
-                    <SpecTable rows={d.ratings} />
-                  </section>
                   <section aria-labelledby={`${panelId}-t`}>
                     <h3 className="ab-k" id={`${panelId}-t`}>Tools</h3>
                     <ToolFilter />

@@ -32,54 +32,13 @@ export default defineConfig({
       },
     },
     react(),
+    // The portfolio does not work offline. Earlier builds installed a service worker (left over from the hidden
+    // FieldFlow app) that precached about 8 MB. `selfDestroying` ships a worker that removes itself and its caches
+    // from returning visitors' browsers. Keep it: deleting the plugin would leave the old worker in place.
     VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/*.png'],
-      manifest: {
-        name: 'FieldFlow – Field Worker Task Management',
-        short_name: 'FieldFlow',
-        description: 'Offline-first field worker task management. Work clearly. Prove completion.',
-        theme_color: '#2457D6',
-        background_color: '#F7F8FC',
-        display: 'standalone',
-        orientation: 'portrait',
-        scope: '/field-flow/',
-        start_url: '/field-flow/',
-        icons: [
-          {
-            src: '/icons/fieldflow-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any maskable',
-          },
-          {
-            src: '/icons/fieldflow-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable',
-          },
-        ],
-      },
-      workbox: {
-        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024, // 8 MB — portfolio has large screenshots
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        // The PULSE gallery is a separate static app under /pulse-gallery/. It must not be precached
-        // (7.6 MB) and navigations to it must reach the gallery, not the portfolio's index.html.
-        globIgnores: ['pulse-gallery/**', 'pulse-storybook/**'],
-        navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api/, /^\/pulse-gallery(\/|$)/, /^\/pulse-storybook(\/|$)/],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
-      },
+      selfDestroying: true,
+      manifest: false,
+      injectRegister: false, // new visitors get no worker; browsers that already have one fetch this update themselves
     }),
   ],
 });

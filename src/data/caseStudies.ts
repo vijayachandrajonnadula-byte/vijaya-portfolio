@@ -20,7 +20,7 @@ export interface Iteration {
 export const riversideCaseStudy = {
   id: "riverside-general",
   title: "Riverside General Hospital Booking",
-  subtitle: "A healthcare UX/UI case study. Patients search for doctors, check availability, pick a slot, and confirm an appointment. Built and deployed as a working React prototype.",
+  subtitle: "A UX/UI case study about booking a hospital appointment. A patient searches for a doctor, checks when they are free, picks a time and confirms. I built it as a working React prototype and put it online.",
   tags: ["UX/UI Design", "Healthcare", "React Prototype", "Design System", "Testing & Iteration", "AI-assisted Workflow", "Responsive QA"],
   prototypeUrl: "https://hospital-booking-portfolio.vercel.app/",
 
@@ -29,57 +29,57 @@ export const riversideCaseStudy = {
     timeline: "14-day portfolio sprint",
     platform: "Responsive web app",
     tools: "Figma, Claude Design, React, TypeScript, MUI, GitHub, Vercel",
-    focus: "Healthcare booking flow, doctor discovery, slot selection, and confirmation clarity",
+    focus: "Booking a hospital appointment: finding a doctor, choosing a time and confirming it",
   },
 
   demonstrates: [
     {
       title: "Product thinking",
-      body: "Defined a focused healthcare booking problem and separated discovery, selection, booking, and confirmation into clear screen responsibilities. Avoided overloading any single page with multiple jobs.",
+      body: "I narrowed the brief to one task, booking an appointment, and split it across screens for finding a doctor, choosing a time, entering details and confirming. No page has to do all of that at once.",
     },
     {
       title: "UX decision-making",
-      body: "Removed non-actionable slot chips from the listing page, clarified each screen's core purpose, and placed appointment selection on the doctor profile where user intent is already established.",
+      body: "I took slot chips that did nothing off the doctor list, wrote down what each screen is for, and moved time selection to the doctor profile, where the patient has already chosen who to see.",
     },
     {
       title: "AI-assisted delivery",
-      body: "Used ChatGPT, Claude, Roo Code, Cline, and Codex to accelerate research framing, visual exploration, and prototype implementation while keeping product judgement and UX critique human-led throughout.",
+      body: "ChatGPT, Claude, Roo Code, Cline and Codex helped me frame the research, try layouts and write the prototype faster. I made the product decisions and did the UX critique.",
     },
     {
       title: "Build and shipping mindset",
-      body: "Created a working React prototype using feature branches and PR-style iteration, clicked through the complete flow myself at several screen sizes, and deployed a shareable live demo on Vercel.",
+      body: "I built a working React prototype on feature branches with PR-style iteration, clicked through the whole flow myself at several screen sizes and deployed a live demo on Vercel.",
     },
     {
       title: "Testing and iteration",
-      body: "Improved the interface through multiple critique rounds covering mobile navigation, stepper behaviour, date selector layout, confirmation completeness, and doctor listing clarity.",
+      body: "Several rounds of my own critique changed the mobile navigation, the stepper, the date selector layout, what the confirmation page contains and how doctors are listed.",
     },
     {
       title: "Responsive QA",
-      body: "Checked by me in browser DevTools at 1440, 1024, 768, 430, and 390px, looking for horizontal overflow and broken layouts. Not checked on physical devices.",
+      body: "I checked 1440, 1024, 768, 430 and 390px in browser DevTools, looking for horizontal overflow and broken layouts. Not checked on physical devices.",
     },
   ] as DemonstratesItem[],
 
   overview:
-    "Riverside General is a responsive hospital appointment booking prototype. It helps patients find doctors, check availability, pick a slot, enter their details, and get a clear confirmation. The project focuses on a common healthcare UX problem: people arrive at hospital websites wanting to book an appointment but are forced through competing navigation before they can get there. The prototype covers the full journey from the homepage through to appointment management, with each screen carrying a single clear job. It was built as a working React prototype and deployed to Vercel so recruiters can test the live flow directly.",
+    "Riverside General is a responsive prototype for booking hospital appointments. A patient finds a doctor, checks availability, picks a slot, enters their details and gets a confirmation. It starts from a problem I see on hospital websites: someone arrives wanting an appointment and has to get past a lot of other navigation first. The prototype runs from the homepage to managing an existing booking, and each screen has one job. It is built in React and deployed on Vercel, so the whole flow can be tried from a link.",
 
   problem:
-    "Hospital websites often contain competing content: departments, emergency information, visitor guidance, locations, health resources, patient portals, and appointment options. For a patient who simply wants to book an appointment, this creates unnecessary friction. The user must decide which pathway leads to booking before the task has even started. This problem is compounded when doctor availability is hidden behind multiple steps, or when the booking form appears before the user has confirmed that a suitable slot even exists.",
+    "A hospital website has to carry departments, emergency information, visitor guidance, locations, health resources, patient portals and appointment options. A patient who only wants an appointment has to work out which of these leads to booking before they can start. It gets worse when a doctor's free times are several steps deep, or when the site asks them to fill in a booking form before they know a suitable time exists.",
 
   problemHighlight:
-    "The user does not want to browse a hospital website. The user wants to find the right doctor and book with confidence.",
+    "The patient is there to book an appointment, so the way to do that should be the first thing they find.",
 
   goals: [
     {
       title: "Make doctor discovery easier",
-      body: "Help patients find relevant doctors by specialty, availability, and location without navigating hospital department listings. The Find Doctors page should answer the question: who can I see, and when is the soonest appointment?",
+      body: "Let patients find a doctor by specialty, availability and location without going through department pages. Find Doctors should tell them who they can see and how soon.",
     },
     {
       title: "Show availability before commitment",
-      body: "Surface date and slot availability on the doctor profile, before the user commits to a booking form. Seeing availability first reduces hesitation and increases confidence that the booking will succeed.",
+      body: "Put free dates and times on the doctor profile, ahead of the booking form. A patient who has already seen an open time has less reason to hesitate over the form.",
     },
     {
       title: "Confirm clearly and reduce uncertainty",
-      body: "Provide a booking reference, full appointment summary, before-visit checklist, and useful actions immediately after confirmation. The user should leave the confirmation page with no open questions.",
+      body: "Straight after booking, give a reference number, the full appointment details, a before-visit checklist and the next actions. Nobody should have to ring the hospital to ask whether it went through.",
     },
   ],
 
@@ -87,64 +87,64 @@ export const riversideCaseStudy = {
     {
       title: "Users need a clear booking entry point",
       issue:
-        "Hospital homepages compete with departments, emergency information, and visitor guidance. Users who just want to book an appointment have to scan through unrelated content before finding the path forward. Competing navigation items force a decision before the primary task has started.",
+        "A hospital homepage also has departments, emergency information and visitor guidance on it. I assumed someone who wants to book has to read past these to find the way in, and has to choose between menu items before they have started.",
       response:
-        "Surface a single prominent booking action at the homepage level. Reduce navigation competition on the primary task path and eliminate intermediary pages before the user reaches the Find Doctors flow.",
+        "Put one obvious booking button on the homepage, keep the menu out of its way and take the patient to Find Doctors with no page in between.",
     },
     {
       title: "Availability should appear before commitment",
       issue:
-        "Showing a booking form before surfacing slot availability forces users to commit to a process before confirming their preferred time exists. This increases form abandonment and erodes trust in the booking system.",
+        "If the form comes before the free times, the patient types in their details without knowing whether the time they want exists. I assumed this leads people to give up on the form and to distrust the booking system.",
       response:
-        "Move slot selection to the doctor profile page. Users should see available dates and times before entering any personal details. This makes the commitment feel informed rather than blind.",
+        "Move slot selection to the doctor profile, so dates and times are chosen before any personal details are asked for.",
     },
     {
       title: "Doctor listings should support comparison, not scheduling",
       issue:
-        "Overloading the doctor listing page with slot chips and quick-book options increases cognitive load and discourages comparison. When every card tries to complete the booking, none of them do it well.",
+        "A list full of slot chips and quick-book options gives the patient too much to read on each card and makes doctors harder to weigh against each other. When every card tries to finish the booking, I doubted any would do it well.",
       response:
-        "Design the listing page around comparison: specialty, location, availability summary, and trust signals. Move full slot selection to the doctor profile where the user has more context to commit.",
+        "Build the list around comparing specialty, location, a short availability summary and trust signals. Full slot selection moves to the profile, where the patient knows more about the doctor.",
     },
   ] as ResearchInsight[],
 
   userJourneySteps: ["Home", "Find Doctors", "Doctor Profile", "Select Slot", "Book Appointment", "Confirmation", "Manage Appointment"],
   userJourneyDescription:
-    "The early flow separated the experience into discovery, evaluation, booking, confirmation, and post-booking management. This helped avoid overloading the doctor listing page with full scheduling controls. Each stage has a single primary action. Selected doctor, date, and time pass forward automatically so the user never has to re-enter choices they already made.",
+    "The early flow had separate stages for finding a doctor, looking at one, booking, confirming and managing the booking afterwards, which kept full scheduling controls off the doctor list. Each stage has one main action. The chosen doctor, date and time are passed forward, so the patient does not enter them again.",
 
   uxDecisions: [
     {
       title: "Find Doctors is for comparison",
-      body: "The doctor listing page originally risked becoming overloaded with slot chips and scheduling options. It was refined to focus on comparison: department, doctor information, trust signals, and next available summary. Slot booking happens on the doctor profile page, not in the list. This separation makes the listing scannable and prevents scheduling decisions from interrupting the comparison stage.",
+      body: "The first version of the list was collecting slot chips and scheduling options. I cut it back to what helps someone choose: department, details about the doctor, trust signals and the next available time. Booking a slot happens on the profile, so nobody is asked to schedule while still choosing.",
     },
     {
       title: "Doctor Profile supports real slot selection",
-      body: "The profile page became the place where users evaluate the doctor and select a slot. This makes the interaction feel intentional and closer to real appointment booking behaviour. Users choose date and time after reviewing the doctor and their credentials, not before. The slot picker sits naturally below the doctor summary, making the sequence read top to bottom.",
+      body: "The profile is where the patient reads about the doctor and picks a time, which is closer to how an appointment gets booked in practice. Credentials and the slot picker are on the same page. On desktop the picker sits in a column beside the doctor's details, and on a phone it comes below them.",
     },
     {
       title: "Booking confirms the selected appointment",
-      body: "The booking page should not make users rediscover availability. It confirms the selected doctor, date, and time at the top, then collects patient details below. The selected slot is always visible during form entry, so the user never loses track of what they are booking. This reduces errors and increases confidence before submission.",
+      body: "The booking page repeats the doctor, date and time at the top and asks for patient details underneath, so there is no hunting for availability a second time. On desktop an appointment summary sits next to the form while the patient types, which lets them catch a wrong choice before they submit.",
     },
     {
       title: "Confirmation reduces uncertainty",
-      body: "The confirmation screen provides a booking reference number, full appointment summary, before-visit checklist, copy and download actions, add-to-calendar option, and a clear path to the Manage Appointment screen. The goal is to leave the user with zero open questions. A confirmation screen should feel like proof, not just a receipt.",
+      body: "Confirmation gives a booking reference, the full appointment details, a before-visit checklist, copy and download actions, add to calendar and a route to Manage Appointment. I wanted the page to work as proof of the booking that the patient can come back to.",
     },
     {
       title: "Manage Appointment gives control",
-      body: "The manage flow supports post-booking confidence by allowing users to look up, reschedule, or cancel appointments from a dedicated screen. It is discoverable from the confirmation page and reinforces that the user has ongoing control after committing to the booking.",
+      body: "One screen lets a patient look up a booking, then reschedule or cancel it. It is linked from the confirmation page, so people learn early that they can change their mind later.",
     },
   ],
 
   designSystemDescription:
-    "The design system kept the prototype visually consistent while screens were being rebuilt and refined through multiple iterations. Reusable tokens for colour, spacing, and typography were defined early and applied consistently. Components were built to be composable so that the booking flow could be assembled from shared parts rather than custom-coded per screen.",
+    "I rebuilt screens several times, and the design system stopped them drifting apart. Colour, spacing and type tokens were defined early. The booking flow is assembled from shared components, so screens were not each coded from scratch.",
 
   earlyStructureIntro:
-    "Before any visual decisions were made, the booking experience was structured around three questions: what is the user trying to do, in what order should the screens appear, and what is each screen responsible for. The user flow mapped the end-to-end journey. The information architecture separated browsing from booking. The wireframes defined page layout and content responsibility, not how anything looked.",
+    "Before any visual work I asked three questions about the booking: what is the patient trying to do, what order should the screens come in, and what is each screen responsible for. The user flow maps the journey from start to finish. The information architecture separates browsing from booking. The wireframes set out layout and what content belongs on which page, with no styling.",
 
   iaDescription:
-    "The IA separated general hospital navigation (Find Doctors, Departments) from the focused appointment booking flow (Doctor Profile → Book → Confirm → Manage). The booking journey is kept linear and focused. The IA keeps the appointment path separate from general hospital content so users are never pulled out of the task flow mid-booking.",
+    "The IA puts general hospital navigation (Find Doctors, Departments) on one side and the booking path (Doctor Profile → Book → Confirm → Manage) on the other. The booking path runs in a straight line, so general hospital content does not pull a patient away halfway through.",
 
   wireframesDescription:
-    "Early wireframes explored page responsibility, layout hierarchy, and booking flow structure before any visual design decisions were made. The goal was to establish what each screen should do and in what order, not how it should look. Find Doctors was designed for comparison. Doctor Profile handled evaluation and slot selection. Booking collected patient details. Confirmation reduced uncertainty.",
+    "The early wireframes were about which page does what, what comes first on it and how the booking steps connect. Looks came later. Find Doctors was laid out for comparing, Doctor Profile for reading about a doctor and choosing a slot, Booking for patient details and Confirmation for checking that the booking had worked.",
 
   designSystemImages: [
     { src: "/images/projects/riverside/design-system/00-cover.jpg", label: "Design system overview" },
@@ -162,37 +162,37 @@ export const riversideCaseStudy = {
     {
       stage: "Problem framing",
       title: "Structured the brief with AI",
-      body: "ChatGPT and Claude helped challenge assumptions, explore competitor patterns, and structure the product problem. The AI framing helped define what the project was and was not trying to solve, and kept the scope from drifting.",
+      body: "I used ChatGPT and Claude to challenge my assumptions, look at competitor patterns and organise the problem. That helped me write down what the project would and would not try to solve, and the scope held.",
       note: "Human task: Define scope, validate the problem statement, and decide what to cut",
     },
     {
       stage: "Visual exploration",
       title: "Explored layout directions",
-      body: "Claude Design and reference screenshots were used to explore layout directions, component hierarchy, and visual density. Multiple directions were generated and critiqued before selecting a path forward. None were accepted without manual review.",
+      body: "With Claude Design and reference screenshots I tried different layouts, component hierarchies and levels of density. I critiqued several directions before choosing one, and reviewed everything by hand before keeping it.",
       note: "Human task: Select direction, critique layout, and identify hierarchy issues",
     },
     {
       stage: "Prototype implementation",
       title: "Built with AI-assisted tools",
-      body: "Claude, Roo Code, Cline, Codex, React, and TypeScript supported scoped prototype implementation. Each AI output was reviewed manually before acceptance. Scope was kept tight per session to prevent drift and keep quality reviewable.",
+      body: "Claude, Roo Code, Cline and Codex helped write the React and TypeScript prototype in small, scoped pieces. I read each output before accepting it. Short, narrow sessions kept the work from wandering and small enough to review.",
       note: "Human task: Scope each session, review all outputs, and accept or reject changes",
     },
     {
       stage: "Review and iteration",
       title: "Manual UX and UI critique",
-      body: "Manual review identified layout issues, mobile responsiveness problems, date selection bugs, stepper clarity issues, and confirmation completeness gaps. These were triaged and fixed in targeted iteration rounds.",
+      body: "Going through the screens by hand I found layout problems, mobile responsiveness faults, date selection bugs, an unclear stepper and things missing from the confirmation page. I put them in order and fixed them in focused rounds.",
       note: "Human task: Identify issues, triage priority, test on real screen sizes",
     },
     {
       stage: "Deployment and sharing",
       title: "GitHub and Vercel workflow",
-      body: "GitHub branches and PRs structured the build. Vercel deployment made the prototype shareable with recruiters as a live, testable link. The deploy process was tested to confirm SPA routing worked correctly after production build.",
+      body: "I organised the build through GitHub branches and PRs, and Vercel gave me a live link I could send round. I checked that client-side routes still worked in the production build.",
       note: "Human task: Review each PR, merge to main, confirm Vercel preview and production",
     },
   ],
 
   technicalDescription:
-    "The project was implemented as a React and TypeScript application built with Vite. Mock doctor and appointment data was used to simulate the full booking journey without a real backend. Routes supported Home, Find Doctors, Doctor Profile, Booking, Confirmation, and Manage Appointment. Reusable components were created for buttons, cards, forms, appointment slot selectors, booking summaries, dialogs, and stepper or progress behaviour. CSS custom properties were used throughout for consistent spacing, colour, and typography tokens. The project was deployed as a live portfolio demo on Vercel so recruiters can test the complete working flow directly from a shareable link.",
+    "The app is written in React and TypeScript and built with Vite. There is no backend: mock doctor and appointment data stands in for it through the whole booking journey. There are routes for Home, Find Doctors, Doctor Profile, Booking, Confirmation and Manage Appointment. Buttons, cards, forms, slot selectors, booking summaries, dialogs and the stepper or progress indicator are reusable components. CSS custom properties hold the spacing, colour and type tokens. The demo is live on Vercel, and anyone with the link can go through the flow.",
 
   technicalPoints: [
     "GitHub repository with feature branches and PR-style merge workflow",
@@ -215,7 +215,7 @@ export const riversideCaseStudy = {
     "Did the selected date and time carry correctly into the booking form?",
     "Did the appointment summary in the booking form match the selected slot?",
     "Did patient form validation trigger clearly on empty or invalid fields?",
-    "Did the confirmation screen provide a reference number and actionable next steps?",
+    "Did the confirmation screen give a reference number and say what to do next?",
     "Was Manage Appointment reachable from the confirmation screen?",
     "Did the mobile layout remain fully usable at 390px without horizontal overflow?",
   ],
@@ -227,56 +227,56 @@ export const riversideCaseStudy = {
     {
       num: "01",
       title: "Doctor listing clarity",
-      issue: "Doctor cards showed too many non-actionable slot chips, making the listing page feel like a premature scheduling screen rather than a comparison view.",
-      fix: "Simplified listing to show comparison data: specialty, next available summary, location, and trust signals. Removed inline scheduling from list cards.",
-      why: "Users need to compare doctors before committing to a slot. Mixing scheduling into the listing confused where the real booking step was and discouraged comparison.",
+      issue: "Doctor cards carried a lot of slot chips that did nothing, so the list looked like a scheduling screen before the patient had chosen anyone.",
+      fix: "I cut the cards down to specialty, next available time, location and trust signals, and removed scheduling from the list.",
+      why: "A patient compares doctors before choosing a time. With scheduling mixed into the list, it was unclear where booking actually happened.",
     },
     {
       num: "02",
       title: "Slot selection flow",
-      issue: "The selected slot from the doctor profile did not carry into the booking page. Users were forced to re-enter their time preference on the booking form.",
-      fix: "Selected doctor, date, and time now pass into the Booking page and are shown as a confirmed summary at the top of the form.",
-      why: "Users should not re-confirm choices already made. Showing the selected slot in booking reinforces confidence, reduces re-entry errors, and speeds up form completion.",
+      issue: "A slot picked on the doctor profile did not reach the booking page, so the patient had to enter their time again on the form.",
+      fix: "The chosen doctor, date and time are now passed to Booking and shown as a summary at the top of the form.",
+      why: "Asking twice invites a different answer the second time. Seeing the slot on the form tells the patient it was kept and leaves less to fill in.",
     },
     {
       num: "03",
       title: "Confirmation reassurance",
-      issue: "The confirmation page felt empty. There was no booking reference, no summary of what was booked, and no clear next step for the user.",
-      fix: "Added booking reference number, full appointment summary, before-visit checklist, copy and download actions, and an add-to-calendar option.",
-      why: "A confirmation screen must answer: did this work, and what do I do next? Users need something tangible to refer to before leaving the page.",
+      issue: "The confirmation page was nearly empty. It had no booking reference, no record of what had been booked and no next step.",
+      fix: "I added the reference number, the appointment details, a before-visit checklist, copy and download actions and add to calendar.",
+      why: "The patient needs to know the booking worked and what to do now, and wants something to refer back to before closing the page.",
     },
     {
       num: "04",
       title: "Mobile responsiveness",
-      issue: "The mobile layout felt like a compressed desktop at all breakpoints. Navigation items, form fields, and cards did not adapt to single-column layout.",
-      fix: "Refined header to hamburger menu, added compact progress indicator, stacked cards vertically, and rewrote form layout for single-column mobile use.",
-      why: "A significant portion of users access healthcare sites on mobile devices. The mobile experience needed to feel designed for that context, not shrunken from desktop.",
+      issue: "On a phone the site looked like the desktop layout squeezed. Navigation, form fields and cards did not drop into one column.",
+      fix: "I moved the header menu behind a hamburger button, added a compact progress indicator, stacked the cards and rebuilt the form as a single column.",
+      why: "Many people use healthcare sites on their phones, so the phone layout needed designing in its own right.",
     },
     {
       num: "05",
       title: "Typography and spacing",
-      issue: "Some UI elements were oversized, too heavy, or visually competing with the primary actions on each page.",
-      fix: "Refined the typography scale, spacing rhythm, button sizing, and card hierarchy across the prototype.",
-      why: "Visual clarity directly supports the ability to scan and act. Oversized secondary elements draw attention away from the primary task on each screen.",
+      issue: "Some elements were too big or too heavy and competed with the main button on the page.",
+      fix: "I reworked the type scale, spacing, button sizes and the order of importance within cards across the prototype.",
+      why: "When a secondary item is the biggest thing on screen, people look at it first and have to search for the action they came to take.",
     },
     {
       num: "06",
       title: "Date selector repair",
-      issue: "The date and time picker had touch-target problems on mobile. Slot items were too small to tap reliably, and the layout broke at 390px.",
-      fix: "Rebuilt the horizontal slot picker with larger touch targets, a scrollable row layout on mobile, and correct responsive clipping behaviour.",
-      why: "Slot selection is the most critical interaction in the entire booking flow. Touch-target failures at this step would directly block users from completing the booking.",
+      issue: "On mobile the date and time picker was hard to use: the slots were too small to tap reliably and the layout broke at 390px.",
+      fix: "I rebuilt the horizontal slot picker with bigger touch targets, a row that scrolls on mobile and clipping that behaves at narrow widths.",
+      why: "Nobody can book without choosing a slot, so a missed tap here stops the whole flow.",
     },
     {
       num: "07",
       title: "Stepper and progress refinement",
-      issue: "The booking stepper labels were too long on small screens, causing wrapping and misalignment that made the progress indicator harder to read than the form itself.",
-      fix: "Simplified stepper labels to short keywords and switched to a compact dot-style indicator on mobile rather than a full labelled stepper.",
-      why: "Progress indicators are supporting context, not primary content. They should reassure without dominating the available vertical space on mobile.",
+      issue: "On small screens the stepper labels were long enough to wrap and misalign, and the progress indicator became harder to read than the form.",
+      fix: "I shortened the labels to single words and used a compact dot-style indicator on mobile in place of the full labelled stepper.",
+      why: "The stepper only says where you are. It should not take much of a phone screen away from the form.",
     },
   ] as Iteration[],
 
   responsiveQADescription:
-    "I checked five widths by resizing the live build in Chrome DevTools device emulation: no horizontal overflow, a usable header, a tappable slot picker, single-column forms, and readable appointment summaries. This was a self-check at emulated widths. No physical-device test is recorded.",
+    "I checked five widths by resizing the live build in Chrome DevTools device emulation, looking for horizontal overflow, a usable header, a slot picker that can be tapped, single-column forms and readable appointment summaries. This was a self-check at emulated widths. No physical-device test is recorded.",
 
   responsiveQA: [
     { breakpoint: "1440px", label: "Wide desktop", status: "DevTools check" },
@@ -291,43 +291,43 @@ export const riversideCaseStudy = {
       src: "/images/projects/riverside/clean/desktop-home.jpg",
       caption: "Home",
       title: "Home",
-      purpose: "Introduce the booking service, surface the primary action immediately, and provide quick department navigation without burying the patient in hospital content.",
-      uxNote: "Single prominent CTA above the fold competes with nothing. The hero card shows today's appointment schedule as a live product signal.",
+      purpose: "Say what the service does, offer the way into booking straight away and give quick links to departments without a wall of hospital content.",
+      uxNote: "Find a Doctor is the main button above the fold, with Manage Appointment and a search field next to it. The card on the right lists today's appointments.",
     },
     {
       src: "/images/projects/riverside/clean/desktop-find-doctors.jpg",
       caption: "Find Doctors",
       title: "Find Doctors",
-      purpose: "Allow patients to browse and compare available doctors by specialty, availability, location, and rating before opening a full profile.",
-      uxNote: "Listing designed for comparison. Specialty, next available slot, location, and rating shown together. Full slot selection is intentionally deferred to the profile page.",
+      purpose: "Let patients compare doctors by specialty, availability, type of consultation and rating before opening a profile.",
+      uxNote: "Each card puts specialty, next available time, in-person or video, and rating together for comparing. The full date and time picker is kept for the profile page.",
     },
     {
       src: "/images/projects/riverside/clean/desktop-doctor-profile.jpg",
       caption: "Doctor Profile",
       title: "Doctor Profile",
-      purpose: "Give patients the context needed to evaluate a specific doctor and select a time slot in a single, linear top-to-bottom interaction.",
-      uxNote: "Credentials and availability shown together. Slot picker sits directly below the doctor summary so selection follows evaluation, not the reverse.",
+      purpose: "Tell the patient enough about one doctor to decide, and let them pick a time on the same page.",
+      uxNote: "Credentials and patient ratings are on the left, the date and slot picker on the right. The chosen time is written out above the Book Appointment button.",
     },
     {
       src: "/images/projects/riverside/clean/desktop-booking.jpg",
       caption: "Book Appointment",
       title: "Book Appointment",
-      purpose: "Collect patient details to complete the booking, with the appointment summary kept persistently visible to reduce second-guessing mid-form.",
-      uxNote: "Persistent booking summary stays in view throughout form entry. A progress indicator shows the patient exactly where they are in the booking flow.",
+      purpose: "Take the patient's details to complete the booking, with the appointment summary beside the form so they can check it while typing.",
+      uxNote: "A four-step indicator shows Details as the current step. The summary lists date, time, place and estimated fee, and a notice below says the slot is being held.",
     },
     {
       src: "/images/projects/riverside/clean/desktop-confirmation.jpg",
       caption: "Confirmation",
       title: "Booking Confirmation",
-      purpose: "Resolve all post-booking uncertainty by providing a complete appointment summary, a before-visit checklist, and immediate next-step actions in one place.",
+      purpose: "Show that the booking worked, with the appointment details, what to do before the visit and the next actions on one page.",
       uxNote: "Reference number, date, doctor, location, checklist, and options to add to calendar or manage the booking. The checklist and calendar options sit lower on the page: open the full screen to see them.",
     },
     {
       src: "/images/projects/riverside/clean/desktop-manage.jpg",
       caption: "Manage Appointment",
       title: "Manage Appointment",
-      purpose: "Allow patients to retrieve, review, reschedule, or cancel an existing appointment from a single focused screen reachable from confirmation or main navigation.",
-      uxNote: "Reschedule and cancel actions are clearly separated. Cancel is guarded by an explicit confirmation step to prevent accidental loss of a booked appointment.",
+      purpose: "Let a patient find an existing appointment, check it, reschedule it or cancel it. It is reached from the confirmation page or the main navigation.",
+      uxNote: "Reschedule is a solid button and cancel an outlined red one. Cancelling asks the patient to confirm first, so one stray click cannot lose the booking.",
     },
   ],
 
@@ -336,37 +336,37 @@ export const riversideCaseStudy = {
       src: "/images/projects/riverside/clean/mobile-home.jpg",
       caption: "Home",
       title: "Home",
-      uxNote: "Header collapses to hamburger. Department icons scroll horizontally. Primary CTA remains prominent at the top of the single-column layout.",
+      uxNote: "The menu moves behind a hamburger button. Departments sit in a two-column grid, and search and Find a Doctor stay near the top of the screen.",
     },
     {
       src: "/images/projects/riverside/clean/mobile-find-doctors.jpg",
       caption: "Find Doctors",
       title: "Find Doctors",
-      uxNote: "Single-column listing with tappable cards. Specialty, next available, and rating visible without opening the profile. Filters accessible via a sticky chip row.",
+      uxNote: "One column of tappable cards showing specialty, next available time and rating without opening the profile. Filters are in a sticky row of chips.",
     },
     {
       src: "/images/projects/riverside/clean/mobile-doctor-profile.jpg",
       caption: "Doctor Profile",
       title: "Doctor Profile",
-      uxNote: "Slot picker adapts to a vertical scrollable date and time selection. Book button anchored to the bottom of the screen for reliable one-thumb reach.",
+      uxNote: "Dates are in a row that swipes sideways, with morning and afternoon times below. The Book button is fixed to the bottom, within reach of a thumb.",
     },
     {
       src: "/images/projects/riverside/clean/mobile-booking.jpg",
       caption: "Book Appointment",
       title: "Book Appointment",
-      uxNote: "Appointment summary shown as a compact card above the form. All fields are full-width with 44px minimum tap height throughout.",
+      uxNote: "A compact card above the form shows the appointment. Fields are laid out for a narrow screen, with a minimum tap height of 44px.",
     },
     {
       src: "/images/projects/riverside/clean/mobile-confirmation.jpg",
       caption: "Confirmation",
       title: "Booking Confirmation",
-      uxNote: "Actions rendered as full-width 48px buttons. Reference number displayed prominently. Before-visit checklist stacks cleanly below the appointment summary.",
+      uxNote: "The reference number is large and near the top, and the main action is a full-width 48px button. The before-visit checklist follows the appointment details.",
     },
     {
       src: "/images/projects/riverside/clean/mobile-manage.jpg",
       caption: "Manage",
       title: "Manage Appointment",
-      uxNote: "Reschedule and cancel are clearly separated. Cancel requires confirmation before proceeding to prevent accidental appointment removal.",
+      uxNote: "The lookup form comes first and the booking appears under it. Cancelling asks for confirmation, with Keep appointment as the other choice.",
     },
   ],
 
@@ -419,18 +419,18 @@ export const riversideCaseStudy = {
   ],
 
   finalValidation: [
-    "Home page gives a clear, single booking entry point",
-    "Find Doctors supports comparison across specialties and availability",
-    "Doctor Profile supports slot selection before any commitment",
+    "Home page gives one clear way into booking",
+    "Find Doctors lets me compare across specialties and availability",
+    "Doctor Profile allows a slot to be picked before any commitment",
     "Selected date and time carry through to the Booking page without re-entry",
     "Booking summary always matches the selected appointment",
-    "Patient form includes field-level validation with clear error messages",
-    "Confirmation provides a reference number, summary, and actionable next steps",
+    "Patient form validates each field and shows an error message",
+    "Confirmation gives a reference number, summary and next steps",
     "Manage Appointment is reachable from the confirmation screen",
     "Core pages load correctly after Vercel deployment",
-    "Live prototype link is shareable and testable by recruiters",
+    "The live prototype link opens and can be shared",
   ],
 
   reflection:
-    "The strongest learning from this project was that visual polish alone does not solve the UX problem. Several versions of the prototype looked better visually but still had unclear screen responsibilities and confusing booking flows. The biggest improvements came from two places: defining exactly what each screen should do and cutting everything that did not serve that goal, and checking the full journey in the running build at real viewport sizes rather than only in design tools. Mobile issues like the broken date selector, overlong stepper labels, and compressed navigation were invisible until I resized the live build (in DevTools emulation; no physical-device test is recorded). AI tools helped me move faster on research, layout exploration, and prototype build. The product decisions, critique rounds, and QA all stayed mine.",
+    "What I learned most here is that making the screens look better did not fix them. Several versions looked good and still left it unclear what each screen was for and how to book. Two things made the biggest difference. One was writing down what each screen had to do and cutting whatever did not serve that. The other was going through the whole journey in the running build at real viewport sizes, because design tools had not shown me the broken date selector, the overlong stepper labels or the squeezed navigation. I found those when I resized the live build (in DevTools emulation, and no physical-device test is recorded). AI tools sped up the research, layout exploration and build. The product decisions, critique rounds and QA were my job.",
 };

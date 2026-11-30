@@ -59,7 +59,7 @@ export default function RenewlyCaseStudyPage() {
           heroImageAlt="Renewly dashboard: monthly spend, upcoming renewals, high-risk tools and savings in a SaaS renewal command centre"
           prototypeUrlLabel={URL}
           statusLabel="Working prototype"
-          myPart="UX/UI design, product framing and the React and TypeScript prototype. AI tools supported critique and implementation planning; the decisions were mine."
+          myPart="UX/UI design, product framing and the React and TypeScript prototype. AI tools supported critique and implementation planning. I made the decisions."
           outcome="A live prototype with eight screens on mock data. It has not been usability tested: the issues below came from my own design review."
         />
 
@@ -96,7 +96,7 @@ export default function RenewlyCaseStudyPage() {
               <h2 className="cs-section__title">Problem</h2>
               <p className="cs-section__body">{cs.problem}</p>
               <p className="cs-section__body" style={{ marginTop: 'var(--space-3)' }}>
-                The design challenge was a clearer interface that helps users quickly answer:
+                I wanted an interface where a user could quickly answer these questions:
               </p>
               <div className="cs-question-list">
                 {cs.problemQuestions.map(q => (
@@ -194,7 +194,7 @@ export default function RenewlyCaseStudyPage() {
 
             <section className="cs-section" id="decisions">
               <h2 className="cs-section__title">Key UX decisions</h2>
-              <p className="cs-section__body">Seven decisions shaped the structure and clarity of the renewal management experience.</p>
+              <p className="cs-section__body">Seven decisions settled how the screens are organised and what each one shows.</p>
               <div className="cs-cards-grid cs-cards-grid--decisions">
                 {cs.uxDecisions.map((d, i) => (
                   <div key={d.title} className="cs-card">
@@ -255,7 +255,7 @@ export default function RenewlyCaseStudyPage() {
               </div>
 
               <h3 className="cs-section__subtitle" style={{ marginTop: 'var(--space-8)' }}>Status indicators</h3>
-              <p className="cs-section__body">All risk and approval states include a text label alongside colour, never colour alone.</p>
+              <p className="cs-section__body">All risk and approval states include a text label alongside colour, so colour is never the only signal.</p>
               <div className="renewly-ds-chips-row">
                 {[
                   ...statusColours.slice(0, 3),
@@ -279,7 +279,7 @@ export default function RenewlyCaseStudyPage() {
                   <span className="renewly-ds-btn renewly-ds-btn--secondary">Request changes</span>
                   <span className="renewly-ds-btn renewly-ds-btn--outline">View details</span>
                   <span className="renewly-ds-btn renewly-ds-btn--destructive">Mark for cancellation</span>
-                  <span className="renewly-ds-btn renewly-ds-btn--disabled">Unavailable</span>
+                  <button type="button" className="renewly-ds-btn renewly-ds-btn--disabled" disabled>Unavailable</button>
                 </div>
               </div>
 
@@ -324,7 +324,7 @@ export default function RenewlyCaseStudyPage() {
             <section className="cs-section" id="web-screens">
               <h2 className="cs-section__title">Web UI screens</h2>
               <p className="cs-section__body">
-                Eight screens cover the renewal workflow, from the command-centre overview to decisions, reporting, and configuration. Click any screen to see it in full.
+                Eight screens take a renewal from the dashboard through to the decision, then cover reporting and settings. Click any screen to see it in full.
               </p>
               {cs.desktopScreenshots.map((s, i) => {
                 const isDetail = s.title === 'Subscription Detail';
@@ -354,7 +354,7 @@ export default function RenewlyCaseStudyPage() {
             <section className="cs-section" id="mobile-screens">
               <h2 className="cs-section__title">Mobile UI screens</h2>
               <p className="cs-section__body">
-                The mobile screens adapt the same workflow into a stacked experience. Instead of compressing desktop tables, each screen leads with summary, status, and the main action.
+                The same workflow on a phone, stacked into one column. The desktop tables are gone, and each screen starts with a summary, the status and the main action.
               </p>
               <MobileGallery
                 label="Renewly mobile screens"
@@ -368,7 +368,7 @@ export default function RenewlyCaseStudyPage() {
             <section className="cs-section" id="ai-workflow">
               <h2 className="cs-section__title">AI-assisted workflow</h2>
               <p className="cs-section__body">
-                I used AI tools for research prompts, critique, implementation planning, and code review. Every product decision, UX call, and QA check was mine. The tools accelerated the work; they did not make the calls.
+                AI tools helped me with research prompts, critique, planning the build and reviewing code, which saved time. The product decisions, UX calls and QA checks were all made by me.
               </p>
               <Fold title="The five stages and what stayed human" count={`${cs.aiWorkflow.length} stages`}>
                 <div className="cs-ai-workflow-grid">
@@ -386,7 +386,7 @@ export default function RenewlyCaseStudyPage() {
 
             <section className="cs-section" id="iterations">
               <h2 className="cs-section__title">Design review and iterations</h2>
-              <p className="cs-section__body">Six rounds addressed UX, layout, and responsive issues that I found in my own design review. No usability test was run.</p>
+              <p className="cs-section__body">In six rounds I fixed UX, layout and responsive problems that I found in my own design review. No usability test was run.</p>
               <IterationLog iterations={cs.iterations} />
               <Fold title="Responsive QA" count={`${cs.responsiveQA.length} widths`}>
                 <p className="cs-section__body">{cs.responsiveQADescription}</p>
@@ -397,7 +397,7 @@ export default function RenewlyCaseStudyPage() {
             <section className="cs-section" id="testing">
               <h2 className="cs-section__title">Testing plan</h2>
               <p className="cs-section__body">
-                Planned, not yet run. The next validation pass would test whether finance and admin users can understand the dashboard, find the high-risk renewals, open a detail page, review approval context, and complete a decision on desktop and mobile.
+                Planned, not yet run. The next step would be to see whether finance and admin users can understand the dashboard, find the high-risk renewals, open a detail page, read what an approval depends on and complete a decision, on desktop and on mobile.
               </p>
               <Fold title="Questions to test" count={`${cs.testingChecklist.length} questions, none run yet`}>
                 <p className="cs-section__body">{cs.testingFlow}</p>
@@ -407,7 +407,7 @@ export default function RenewlyCaseStudyPage() {
 
             <section className="cs-section" id="details">
               <h2 className="cs-section__title">Details</h2>
-              <p className="cs-section__body">Reference material, folded so the story above reads quickly.</p>
+              <p className="cs-section__body">Reference material, folded away to keep the page short.</p>
 
               <Fold title="What this case study demonstrates" count={`${cs.demonstrates.length} points`}>
                 <ul className="af-list">
@@ -477,7 +477,7 @@ export default function RenewlyCaseStudyPage() {
         <section className="cs-cta">
           <div className="container">
             <h2 className="cs-cta__title">Explore more product case studies.</h2>
-            <p className="cs-cta__sub">I built Renewly to show how I work: from product flows through Figma and on to a responsive React prototype that runs.</p>
+            <p className="cs-cta__sub">I built Renewly to show how I work, starting with product flows, moving into Figma and ending with a responsive React prototype that runs.</p>
             <div className="cs-cta__actions">
               <Button href="/" variant="dark" size="lg">
                 Back to selected work

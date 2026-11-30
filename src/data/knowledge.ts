@@ -417,7 +417,7 @@ export const knowledge: Entry[] = [
   },
   {
     id: 'c-valgenesis', group: 'Career', q: 'What do you do at ValGenesis?', chip: 'What do you do at ValGenesis?',
-    keys: ['valgenesis', 'val genesis', 'current job', 'current role', 'currently', 'right now', 'present', 'senior ux designer', 'role at valgenesis', 'senior', 'what do you do', 'day to day', 'daily', 'enterprise product', 'current employer'],
+    keys: ['valgenesis', 'val genesis', 'current job', 'current role', 'currently', 'right now', 'present', 'senior ux designer', 'role at valgenesis', 'senior', 'what do you do', 'day to day', 'daily', 'enterprise product', 'current employer', 'where do you work', 'where do you work now', 'work now', 'working now', 'where are you working', 'current company'],
     answer: [
       'I am a Senior UX Designer at ValGenesis in Chennai, since Jul 2026. The work is enterprise product workflows: building and refining React UI screens and components with design-system patterns.',
       'I use Claude and Claude Code for exploration, critique, copy, component planning, documentation and QA review, and I support design-system consistency and handoff.',
@@ -554,7 +554,7 @@ export const knowledge: Entry[] = [
     keys: ['contact', 'email', 'e mail', 'reach', 'reach you', 'message', 'linkedin', 'github profile', 'get in touch', 'touch', 'talk to you', 'write to you', 'address', 'social', 'phone', 'phone number', 'call', 'number', 'whatsapp'],
     answer: [
       `Email is the fastest: ${email}. I am also on LinkedIn and GitHub, and the resume is a download away.`,
-      'I do not publish a phone number on this site, so email is the way in.',
+      'If you would rather call, my phone number is in the resume, in the contact section.',
     ],
     link: { label: 'Open the contact section', href: '/#contact' },
     related: ['hire-start', 'hire-resume', 'hire-roles'],

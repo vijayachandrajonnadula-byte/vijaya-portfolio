@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
 import { isCalm, useCalm } from './lib/calm';
 import HomePage from './pages/HomePage';
@@ -18,6 +18,7 @@ import Guide from './components/studio/Guide';
 import SmoothScroll from './components/motion/SmoothScroll';
 import ScrollProgress from './components/motion/ScrollProgress';
 import CursorLabel from './components/motion/CursorLabel';
+import Reveals from './components/motion/Reveals';
 import { getRouteMeta } from './data/meta';
 import './styles/a11y.css';
 
@@ -84,6 +85,17 @@ function SkipLink() {
   );
 }
 
+// A new page starts at the top. Back and forward (POP) keep the browser's own position, and links with a hash are
+// left to ScrollToHash. 'instant' matters: SmoothScroll sets smooth scrolling on <html>.
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  const type = useNavigationType();
+  useLayoutEffect(() => {
+    if (type !== 'POP' && !hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
+
 // Scrolls to the hash section whenever the URL hash or navigation key changes.
 // location.key changes on every navigation, so clicking the same link twice scrolls twice.
 // Retries once after 80ms to handle cross-page nav where the target
@@ -146,10 +158,12 @@ export default function App() {
       <SkipLink />
       <RouteMeta />
       <PageMode />
+      <ScrollToTop />
       <ScrollToHash />
       <SmoothScroll />
       <ScrollProgress />
       <CursorLabel />
+      <Reveals />
       <RouteFade>
       <Routes>
         <Route path="/" element={<HomePage />} />

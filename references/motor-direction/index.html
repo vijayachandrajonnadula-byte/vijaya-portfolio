@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor direction mock-up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+  :root { --night: #0a0f1c; --dash: #121a2f; --edge: #263252; --ink: #eef2fb; --mute: #aab5cf; --glow: #b4ccff; --navy: #1e3a6e; --needle: #ff4136; --ease: cubic-bezier(.16, 1, .3, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--night); color: var(--ink); font: 400 1.125rem/1.6 Barlow, system-ui, sans-serif; }
+  h1, h2, h3, .num { font-family: 'Barlow Condensed', Barlow, sans-serif; line-height: 1; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+  .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+  .note { background: var(--glow); color: #0f1b3d; font-size: .9375rem; text-align: center; padding: 8px 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 14px; }
+  header strong { font: 600 1.35rem 'Barlow Condensed', sans-serif; }
+  header nav { display: flex; gap: 4px; }
+  header a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 10px; text-decoration: none; }
+
+  /* hero */
+  .hero { padding-block: 8px 64px; }
+  h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); font-weight: 700; }
+  .lede { margin-top: 12px; max-width: 48em; color: var(--mute); }
+  .cluster { margin-top: 22px; display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 18px; align-items: stretch; background: var(--dash); border: 1px solid var(--edge); border-radius: 120px 120px 36px 36px; padding: 20px 30px; }
+  .dial, .shifter { align-self: center; justify-self: center; width: 100%; max-width: 250px; }
+  .dial svg { width: 100%; height: auto; display: block; }
+  .needle { transform-origin: 100px 100px; transition: transform .6s cubic-bezier(.34, 1.35, .64, 1); }
+  .screen { background: #050813; border: 1px solid var(--edge); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+  .screen__pic { height: clamp(200px, 34vh, 380px); position: relative; overflow: hidden; }
+  .screen__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .screen__pic img.enter { animation: enter .45s var(--ease); }
+  @keyframes enter { from { clip-path: inset(0 0 0 100%); transform: translateX(24px); } to { clip-path: inset(0); transform: none; } }
+  .screen__body { padding: 12px 20px 14px; display: grid; gap: 2px; }
+  .screen h2 { font-size: 1.8rem; font-weight: 600; }
+  .screen p { color: var(--mute); font-size: 1rem; line-height: 1.5; }
+  .go { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 20px; margin-top: 8px; border-radius: 99px; background: var(--ink); color: #0f1b3d; font-weight: 600; text-decoration: none; }
+
+  /* gear shifter: a radio group laid out as an H pattern */
+  .gate { position: relative; aspect-ratio: 1; }
+  .gate svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gear { position: absolute; width: 58px; height: 58px; margin: -29px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); font: 700 1.5rem 'Barlow Condensed', sans-serif; cursor: pointer; }
+  .gear:hover { background: rgba(180, 204, 255, .14); }
+  .knob { position: absolute; width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff, #b4ccff 38%, #3d5a99 78%, #1b2a52); box-shadow: 0 14px 22px rgba(0, 0, 0, .55); display: grid; place-items: center; color: #0f1b3d; font: 700 1.6rem 'Barlow Condensed', sans-serif; pointer-events: none; }
+  .hint { text-align: center; color: var(--mute); font-size: .9375rem; margin-top: 8px; }
+
+  /* case study opening */
+  .case { background: #fff; color: #141416; padding-block: 88px; }
+  .case h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); max-width: 18ch; }
+  .case > .wrap > p { max-width: 36em; margin-top: 16px; color: #46464d; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 40px; margin-top: 28px; }
+  .facts div { display: grid; }
+  .facts dt { font-size: .875rem; color: #46464d; }
+  .facts dd { font-weight: 600; }
+  .result { margin-top: 48px; display: grid; gap: 14px; max-width: 760px; }
+  .bar { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 14px; }
+  .bar i { display: block; height: 54px; border-radius: 10px; width: var(--w); font-style: normal; background: #d7dae2; transition: width .9s var(--ease); position: relative; }
+  .bar i b { position: absolute; left: 14px; top: 10px; font: 700 2rem 'Barlow Condensed', sans-serif; }
+  .bar--after i { background: var(--navy); color: #fff; }
+  .result.wait .bar i { width: 90px; }
+  .result small { color: #46464d; font-size: .9375rem; }
+  .route { margin-top: 64px; }
+  .route h3 { font-size: 2rem; }
+  .road { position: relative; margin-top: 26px; display: grid; grid-template-columns: repeat(6, 1fr); }
+  .road::before { content: ''; position: absolute; left: 8.33%; right: 8.33%; top: 25px; height: 14px; border-radius: 7px; background: #23262f; }
+  .road::after { content: ''; position: absolute; left: 8.33%; right: 8.33%; top: 31px; height: 2px; background: repeating-linear-gradient(90deg, #fff 0 12px, transparent 12px 24px); }
+  .stop { position: relative; z-index: 1; border: 0; background: none; display: grid; justify-items: center; gap: 10px; cursor: pointer; font: 500 .9375rem/1.25 Barlow, sans-serif; color: #141416; padding: 8px 4px; min-height: 100px; align-content: start; }
+  .stop i { width: 48px; height: 48px; border-radius: 12px; background: #fff; border: 3px solid var(--navy); color: var(--navy); display: grid; place-items: center; font: 700 1.4rem 'Barlow Condensed', sans-serif; font-style: normal; transition: background .2s, color .2s, translate .3s var(--ease); }
+  .stop[aria-selected='true'] i { background: var(--navy); color: #fff; translate: 0 -8px; }
+  .stop:focus-visible { outline-color: var(--navy); }
+  .panel { margin-top: 18px; background: #f4f4f5; border-radius: 18px; padding: 24px; min-height: 150px; }
+  .panel h4 { font: 600 1.7rem/1.1 'Barlow Condensed', sans-serif; }
+  .panel p { max-width: 36em; margin-top: 8px; color: #46464d; }
+
+  @media (max-width: 960px) {
+    .cluster { grid-template-columns: 1fr 1fr; border-radius: 28px; padding: 16px; }
+    .screen { grid-column: 1 / -1; order: -1; }
+  }
+  @media (max-width: 600px) {
+    .cluster { grid-template-columns: 1fr; }
+    .dial { display: none; }
+    .road { grid-template-columns: repeat(3, 1fr); row-gap: 8px; }
+    .road::before, .road::after { display: none; }
+    .stop { font-size: .875rem; }
+    .bar { grid-template-columns: 70px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<aside class="note">Mock-up of a motor-themed direction. Your site has not been changed.</aside>
+<div class="wrap">
+
+  <header>
+    <strong>Vijaya Chandra Jonnadula</strong>
+    <nav aria-label="Primary"><a href="#top">Work</a><a href="#pulse">PULSE</a></nav>
+  </header>
+</div>
+
+<main>
+<div class="wrap">
+
+  <div class="hero" id="top">
+    <h1>I make complicated software feel obvious.</h1>
+    <p class="lede">Senior UX designer in Hyderabad. I trained as an electronics engineer, and I build working prototypes of what I design. Shift into a gear to look at a project.</p>
+
+    <section class="cluster" aria-label="Choose a project">
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="96" fill="#070b17" stroke="#263252" stroke-width="3"/>
+          <g id="ticks"></g>
+          <path class="needle" id="needle" d="M97 100 L100 28 L103 100 Z" fill="#ff4136"/>
+          <circle cx="100" cy="100" r="12" fill="#b4ccff"/>
+          <text x="100" y="152" text-anchor="middle" fill="#aab5cf" font-size="13" font-family="Barlow">project</text>
+        </svg>
+      </div>
+
+      <div class="screen" aria-live="polite">
+        <div class="screen__pic" id="pic"></div>
+        <div class="screen__body">
+          <h2 id="title"></h2>
+          <p id="line"></p>
+          <a class="go" id="go" href="#">Open case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="shifter">
+        <div class="gate" id="gate" role="radiogroup" aria-label="Gear, one for each project">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <path d="M40 36 V164 M100 36 V164 M160 36 V164 M40 100 H160" stroke="#263252" stroke-width="20" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="knob" id="knob" aria-hidden="true">1</div>
+        </div>
+        <p class="hint">Click a gear, or use the arrow keys</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="case" id="pulse">
+  <div class="wrap">
+    <h2>PULSE: a design system that people and AI can read</h2>
+    <p>A case study opening in the same language: the result first, then the route taken, one stop at a time.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Senior UX Designer</dd></div>
+      <div><dt>Year</dt><dd>2026 to now</dd></div>
+      <div><dt>Built with</dt><dd>Figma, React, Storybook</dd></div>
+      <div><dt>Built by</dt><dd>Me and a developer</dd></div>
+    </dl>
+
+    <div class="result wait" id="result" role="img" aria-label="Colour contrast failures fell from 429 elements to 108">
+      <div class="bar"><span>Before</span><i style="--w: 100%"><b>429</b></i></div>
+      <div class="bar bar--after"><span>After</span><i style="--w: 25%"><b>108</b></i></div>
+      <small>Elements failing colour contrast in an automated axe-core scan of every component demo.</small>
+    </div>
+
+    <div class="route">
+      <h3>The route</h3>
+      <div class="road" id="road" role="tablist" aria-label="Six moves"></div>
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const P = '../../public/images/work/';
+  const projects = [
+    ['PULSE Design System', 'pulse-design-system', 'pulse-design-system', 'A design system for life-science software that AI tools can read.'],
+    ['Electronic execution', 'electronic-execution', 'electronic-execution', 'Record a protocol step on screen, sign it, and have a second person verify it.'],
+    ['Riverside General', 'riverside-general', 'riverside-general', 'Patients find a doctor, pick a slot and confirm an appointment.'],
+    ['CareSync', 'caresync', 'caresync', 'What a clinician needs to see before the next patient walks in.'],
+    ['Renewly', 'renewly', 'renewly', 'Finance teams track software renewals, approvals and savings.'],
+    ['Account Fit Score', 'afs-enterprise-workflow', 'afs-enterprise-workflow', 'Configuring account scoring inside an admin portal.'],
+  ];
+  // gate positions in the 200 x 200 drawing: 1 3 5 across the top, 2 4 6 across the bottom
+  const pos = [[40, 36], [40, 164], [100, 36], [100, 164], [160, 36], [160, 164]];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const gate = $('gate'), knob = $('knob'), needle = $('needle');
+  const angle = i => -125 + i * 50;
+  let cur = 0;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i <= 30; i++) {
+    const a = (-125 + i * (250 / 30)) * Math.PI / 180, major = i % 6 === 0;
+    const l = document.createElementNS(NS, 'line');
+    const r1 = major ? 76 : 82;
+    Object.entries({ x1: 100 + Math.sin(a) * r1, y1: 100 - Math.cos(a) * r1, x2: 100 + Math.sin(a) * 90, y2: 100 - Math.cos(a) * 90, stroke: major ? '#eef2fb' : '#4a5a86', 'stroke-width': major ? 3 : 1.5 }).forEach(([k, v]) => l.setAttribute(k, v));
+    $('ticks').append(l);
+    if (major) {
+      const t = document.createElementNS(NS, 'text');
+      Object.entries({ x: 100 + Math.sin(a) * 62, y: 106 - Math.cos(a) * 62, 'text-anchor': 'middle', fill: '#eef2fb', 'font-size': 18, 'font-family': 'Barlow Condensed', 'font-weight': 700 }).forEach(([k, v]) => t.setAttribute(k, v));
+      t.textContent = i / 6 + 1;
+      $('ticks').append(t);
+    }
+  }
+
+  const buttons = projects.map((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'gear'; b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', `Gear ${i + 1}: ${p[0]}`);
+    b.style.left = pos[i][0] / 2 + '%'; b.style.top = pos[i][1] / 2 + '%';
+    b.textContent = i + 1;
+    b.onclick = () => shift(i);
+    gate.append(b);
+    return b;
+  });
+
+  const at = ([x, y]) => ({ left: x / 2 + '%', top: y / 2 + '%' });
+
+  function shift(i, first) {
+    const from = pos[cur], to = pos[i];
+    cur = i;
+    // the knob follows the gate: back to neutral, across, then into gear
+    if (!first && !still && (from[0] !== to[0] || from[1] !== to[1])) {
+      const path = from[0] === to[0] ? [from, to] : [from, [from[0], 100], [to[0], 100], to];
+      knob.animate(path.map(at), { duration: 140 * (path.length - 1), easing: 'ease-in-out' });
+    }
+    Object.assign(knob.style, at(to));
+    knob.textContent = i + 1;
+    needle.style.transform = `rotate(${angle(i)}deg)`;
+    buttons.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; b.style.opacity = k === i ? 0 : 1; });
+    const [name, img, slug, line] = projects[i];
+    const pic = new Image();
+    pic.src = P + img + '.jpg'; pic.alt = `${name} screen`;
+    if (!first) pic.className = 'enter';
+    const box = $('pic');
+    box.append(pic);
+    while (box.children.length > 2) box.firstChild.remove();
+    $('title').textContent = name;
+    $('line').textContent = line;
+    $('go').href = 'https://vijaya-chandra.vercel.app/projects/' + slug;
+  }
+
+  const arrows = (list, choose) => e => {
+    const k = list.indexOf(e.target);
+    const to = { ArrowRight: k + 1, ArrowDown: k + 1, ArrowLeft: k - 1, ArrowUp: k - 1, Home: 0, End: list.length - 1 }[e.key];
+    if (k < 0 || to === undefined) return;
+    e.preventDefault();
+    const n = (to + list.length) % list.length;
+    list[n].focus(); choose(n);
+  };
+  gate.addEventListener('keydown', arrows(buttons, shift));
+  shift(0, true);
+  // ignition: one sweep of the needle. Nothing waits for it.
+  if (!still) needle.animate([{ transform: 'rotate(-125deg)' }, { transform: 'rotate(125deg)', offset: .55 }, { transform: `rotate(${angle(0)}deg)` }], { duration: 1100, easing: 'ease-in-out' });
+
+  const moves = [
+    ['Read and verify', 'The Figma file has 82 component pages and 4,074 variables. It was a good source, but I found nothing else written down that a program could use.'],
+    ['Write specs', 'I extracted the size, spacing, colour and text style of every variant into data files, so no value is typed from memory.'],
+    ['Build components', 'With a developer, I built 101 React components from those specs, each with a demo and a Storybook story.'],
+    ['Micro templates', 'An app shell and 8 panels for the regions that every enterprise page repeats.'],
+    ['Rules and decisions', 'Rules written in markdown, 17 intents that match a job on the screen to a component, and five page recipes. This work is ongoing.'],
+    ['Govern and adopt', 'Checks that fail the build, a log of differences from Figma, and a rule that product pages import only from the library. This work is ongoing.'],
+  ];
+  const road = $('road'), panel = $('panel');
+  const stops = moves.map(([name], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'stop'; b.setAttribute('role', 'tab');
+    b.innerHTML = `<i aria-hidden="true">${i + 1}</i>${name}`;
+    b.onclick = () => stop(i);
+    road.append(b);
+    return b;
+  });
+  function stop(i) {
+    stops.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    panel.setAttribute('aria-label', moves[i][0]);
+    panel.innerHTML = `<h4>${moves[i][0]}</h4><p>${moves[i][1]}</p>`;
+  }
+  road.addEventListener('keydown', arrows(stops, stop));
+  stop(0);
+
+  const result = $('result');
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { result.classList.remove('wait'); o.disconnect(); } }, { threshold: .4 }).observe(result);
+</script>
+</body>
+</html>

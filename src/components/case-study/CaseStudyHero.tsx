@@ -1,12 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import Button from '../ui/Button';
-import Tag from '../ui/Tag';
-import BlurReveal from '../motion/BlurReveal';
-import TiltCard from '../motion/TiltCard';
-import { useOnScreen } from '../motion/useOnScreen';
-import { fadeUp, staggerParent, EASE, DURATION } from '../motion/motion-presets';
 import { projects } from '../../data/projects';
 import Img from './Img';
 import '../../styles/case-v2.css';
@@ -36,19 +29,14 @@ interface CaseStudyHeroProps {
   statusLabel?: string;
 }
 
-const WORDS_PER_MINUTE = 220;
-
 /**
- * Shared dark hero for every case study.
- *
- * The metadata strip (year, category, format) comes from src/data/projects.ts,
- * matched on the current route, so nothing is duplicated per page. Read time is
- * measured from the rendered content, so it can never drift from the page.
+ * Shared dark opening for the older case studies: title, one sentence, what I did, the outcome, links, facts, screen.
+ * The facts strip (year, category, format) comes from src/data/projects.ts, matched on the current route.
+ * `tags` and `label` are accepted but not shown: a row of keyword pills and a "Case study" eyebrow said nothing new.
  */
 export default function CaseStudyHero({
   title,
   subtitle,
-  tags,
   prototypeUrl,
   githubUrl,
   heroImage,
@@ -56,7 +44,6 @@ export default function CaseStudyHero({
   heroImage2,
   heroImageAlt2,
   prototypeUrlLabel = 'renewly-ux.vercel.app',
-  label = 'Case study',
   prototypeLabel = 'View live prototype ↗',
   githubLabel = 'View GitHub repository ↗',
   meta: metaOverride,
@@ -64,12 +51,7 @@ export default function CaseStudyHero({
   outcome,
   statusLabel,
 }: CaseStudyHeroProps) {
-  const reduced = useReducedMotion();
-  const start = reduced ? false : 'hidden';
   const { pathname } = useLocation();
-  const ref = useRef<HTMLElement>(null);
-  const onScreen = useOnScreen(ref);
-  const [minutes, setMinutes] = useState<number | null>(null);
 
   const project = projects.find(p => p.href === pathname);
   const meta = metaOverride ?? (project
@@ -94,27 +76,13 @@ export default function CaseStudyHero({
     { k: 'Status', v: statusLabel ?? (project ? STATUS[project.status] : undefined) },
   ].filter((d): d is { k: string; v: string } => Boolean(d.v) && !metaHas(d.k));
 
-  useEffect(() => {
-    const text = document.querySelector('.cs-content')?.textContent ?? '';
-    const words = text.trim().split(/\s+/).filter(Boolean).length;
-    setMinutes(words > 0 ? Math.max(1, Math.round(words / WORDS_PER_MINUTE)) : null);
-  }, [pathname]);
-
   return (
-    <section ref={ref} className="cs-hero" data-paused={!onScreen}>
-
-      <motion.div className="container cs-hero__inner" variants={staggerParent(0.08)} initial={start} animate="show">
-        <motion.div className="cs-hero__top" variants={fadeUp(10)}>
-          <p className="cs-hero__label">{label}</p>
-          {minutes && <span className="cs-hero__read">{minutes} min read</span>}
-        </motion.div>
-
-        <h1 className="cs-hero__title">
-          <BlurReveal immediate delay={0.1} text={title} />
-        </h1>
-        <motion.p className="cs-hero__subtitle" variants={fadeUp(16)}>{subtitle}</motion.p>
+    <section className="cs-hero">
+      <div className="container cs-hero__inner">
+        <h1 className="cs-hero__title">{title}</h1>
+        <p className="cs-hero__subtitle">{subtitle}</p>
         {(myPart || outcome) && (
-          <motion.dl className="cs-hero__brief" variants={fadeUp(14)}>
+          <dl className="cs-hero__brief">
             {myPart && (
               <div className="cs-hero__brief-row">
                 <dt>My part</dt>
@@ -127,20 +95,17 @@ export default function CaseStudyHero({
                 <dd>{outcome}</dd>
               </div>
             )}
-          </motion.dl>
+          </dl>
         )}
-        <motion.div className="cs-hero__tags" variants={fadeUp(12)}>
-          {tags.map(t => <Tag key={t}>{t}</Tag>)}
-        </motion.div>
         {(prototypeUrl || githubUrl) && (
-          <motion.div className="cs-hero__actions" variants={fadeUp(12)}>
+          <div className="cs-hero__actions">
             {prototypeUrl && <Button href={prototypeUrl} external size="lg">{prototypeLabel}</Button>}
             {githubUrl && <Button href={githubUrl} variant="secondary" external size="lg">{githubLabel}</Button>}
-          </motion.div>
+          </div>
         )}
 
         {meta.length + datasheet.length > 0 && (
-          <motion.dl className="cs-hero__meta cs-datasheet" variants={fadeUp(12)}>
+          <dl className="cs-hero__meta cs-datasheet">
             {meta.map(m => (
               <div key={m.k} className="cs-hero__meta-item">
                 <dt>{m.k}</dt>
@@ -153,44 +118,23 @@ export default function CaseStudyHero({
                 <dd>{d.v}</dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         )}
 
         {heroImage && (
-          <motion.div
-            className="cs-hero__preview"
-            initial={reduced ? false : { opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: DURATION.slow, ease: EASE, delay: 0.3 }}
-          >
-            <TiltCard className="cs-hero__tilt" max={3}>
-              <div className="cs-hero__browser">
-                <div className="cs-hero__browser-bar">
-                  <span className="cs-hero__browser-dot" />
-                  <span className="cs-hero__browser-dot" />
-                  <span className="cs-hero__browser-dot" />
-                  <span className="cs-hero__browser-url">{prototypeUrlLabel}</span>
-                </div>
-                <div className={`cs-hero__browser-body${heroImage2 ? ' cs-hero__browser-body--dual' : ''}`}>
-                  <Img
-                    src={heroImage}
-                    alt={heroImageAlt ?? title}
-                    className="cs-hero__browser-img"
-                    priority
-                  />
-                  {heroImage2 && (
-                    <Img
-                      src={heroImage2}
-                      alt={heroImageAlt2 ?? title}
-                      className="cs-hero__browser-img"
-                    />
-                  )}
-                </div>
+          <div className="cs-hero__preview">
+            <div className="cs-hero__browser">
+              <div className="cs-hero__browser-bar">
+                <span className="cs-hero__browser-url">{prototypeUrlLabel}</span>
               </div>
-            </TiltCard>
-          </motion.div>
+              <div className={`cs-hero__browser-body${heroImage2 ? ' cs-hero__browser-body--dual' : ''}`}>
+                <Img src={heroImage} alt={heroImageAlt ?? title} className="cs-hero__browser-img" priority />
+                {heroImage2 && <Img src={heroImage2} alt={heroImageAlt2 ?? title} className="cs-hero__browser-img" />}
+              </div>
+            </div>
+          </div>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

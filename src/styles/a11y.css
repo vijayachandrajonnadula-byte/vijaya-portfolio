@@ -71,7 +71,7 @@ html.vj-xfade, html.vj-xfade *, html.vj-xfade *::before, html.vj-xfade *::after 
   html .nav__sep { display: none; }
   html .nav__pill { padding: 4px; }
   html .nav__link { padding: 0 9px; }
-  html .nav__mark { min-width: 40px; padding: 0 4px; }
+  html .nav__mark { min-width: 44px; padding: 0 4px; }
   html .el-power-wrap { margin-left: 0; }
 }
 @media (max-width: 360px) { html .nav__link { padding: 0 6px; font-size: 0.875rem; } html .nav__mark { min-width: 36px; } }

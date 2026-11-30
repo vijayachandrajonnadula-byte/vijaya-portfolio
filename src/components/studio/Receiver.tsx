@@ -18,7 +18,7 @@ const NOT_ON_HERO = new Set(['renewly', 'caresync']);
  * Kept deliberately quiet: a screen, one line (frequency and project), a row of station dots, one link, one dial.
  * - Drag the dial (mouse, pen or finger) or use it as a slider (arrow keys, Home, End). The dots are buttons too.
  *   "Open case study" is a real link.
- * - It tunes itself in once on load, from static to the first station. After that it only moves when you do.
+ * - It starts on the first station and only moves when you do.
  * - Static is a tiny canvas drawn only while the dial is between stations and the hero is on screen. The clip is a
  *   GlimpseVideo (plays on screen only, has its own pause button). Reduced motion: no static, no tuning sweep, the
  *   dial jumps straight to a station, the clip stays a still until you press play.
@@ -85,13 +85,8 @@ export default function Receiver() {
     tweenRaf.current = requestAnimationFrame(step);
   }, [N, apply]);
 
-  // first paint: start between stations (static) and tune in to the first one
-  useEffect(() => {
-    if (calm) { apply(0); return; }
-    apply(0.45 / (N - 1));
-    const t = window.setTimeout(() => tuneTo(0), 900);
-    return () => window.clearTimeout(t);
-  }, [calm, N, apply, tuneTo]);
+  // first paint: already tuned to the first station; static only appears when the visitor turns the dial
+  useEffect(() => { apply(0); }, [apply]);
 
   // no static or tween while off screen or the tab is hidden
   useEffect(() => {

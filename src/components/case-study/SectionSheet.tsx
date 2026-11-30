@@ -5,7 +5,7 @@ import '../../styles/audit-shared.css';
 
 export interface SheetSection { id: string; label: string }
 
-const HERO_TEXT = '.cs-hero__subtitle, .cs-hero__brief, .cs-hero__tags, .cs-hero__actions, .cs-hero__meta, .pk-hero__sum, .pk-hero__actions, .pk-hero__meta';
+const HERO_TEXT = '.cs-hero__subtitle, .cs-hero__brief, .cs-hero__tags, .cs-hero__actions, .cs-hero__meta, .pk-hero__sum, .pk-hero__actions, .pk-hero__meta, .p3-hero__sum, .p3-hero__actions, .p3-hero__meta';
 const CHAPTERS = ['Context', 'Research', 'Design', 'Build', 'Result'];
 const RING_R = 15;
 const RING_C = 2 * Math.PI * RING_R;
@@ -29,7 +29,7 @@ function groupSections(sections: SheetSection[]) {
  * Fed by the same section list as the desktop rail (CaseStudyNav or the PULSE rail).
  * `variant` only decides at which width the chip takes over from the rail.
  */
-export default function SectionSheet({ sections, variant }: { sections: SheetSection[]; variant: 'cs' | 'pk' }) {
+export default function SectionSheet({ sections, variant }: { sections: SheetSection[]; variant: 'cs' | 'pk' | 'full' }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -126,7 +126,7 @@ export default function SectionSheet({ sections, variant }: { sections: SheetSec
   // the sheet is a mobile affordance: close it if the viewport grows past the breakpoint
   useEffect(() => {
     if (!open) return;
-    const mq = window.matchMedia(variant === 'pk' ? '(min-width: 1101px)' : '(min-width: 1025px)');
+    const mq = window.matchMedia(variant === 'full' ? '(min-width: 100000px)' : variant === 'pk' ? '(min-width: 1101px)' : '(min-width: 1025px)');
     const on = () => { if (mq.matches) setOpen(false); };
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);

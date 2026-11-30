@@ -185,7 +185,7 @@ export default function TwoReadings() {
   return (
     <section className="signal two sec" id="signal" aria-labelledby="signal-h" ref={section}>
       <div className="signal__in">
-        <SectionHead n="02" name="two readings" id="signal-h" title="A circuit board and an app screen can share one layout.">
+        <SectionHead id="signal-h" title="A circuit board and an app screen can share one layout.">
           My electronics degree taught me to read a layout like a circuit: what carries the signal, and what is noise.
         </SectionHead>
 

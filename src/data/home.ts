@@ -12,7 +12,7 @@ export const spotlight = [
   { id: 'pulse-design-system', tint: '#a9c0f2', prop: 'blocks', line: 'A design system rebuilt so AI tools can read it: components, rules, governance.' },
   { id: 'electronic-execution', tint: '#f6cdb4', prop: 'calendar', line: 'A validation protocol run on screen. The AI assistant proposes and never signs.' },
   { id: 'afs-enterprise-workflow', tint: '#c9bdf0', prop: 'dial', line: 'Setting up how an AI model scores accounts, in an enterprise admin portal.' },
-  { id: 'ai-workflow', tint: '#b9e3cf', prop: 'spark', line: 'From brief to deployed prototype. AI speeds up the work; I make the calls.' },
+  { id: 'ai-workflow', tint: '#b9e3cf', prop: 'spark', line: 'How I take a brief to a deployed prototype, and where AI tools come in.' },
 ] as const;
 
 /**
@@ -95,6 +95,19 @@ export const workPreviews: WorkPreview[] = [
     stack: ['Claude', 'Codex', 'GitHub PRs'],
   },
 ];
+
+/** The home page work list (StartingGrid). Order is the order on the page. Lines come from each project's own copy. */
+export const gridOrder = [
+  { id: 'pulse-design-system', img: 'pulse-design-system', title: 'PULSE design system', line: 'A design system for life-science software, rebuilt so AI tools can read it.' },
+  { id: 'electronic-execution', img: 'electronic-execution', title: 'Electronic execution', line: 'Run a validation protocol on screen: record, sign, verify. The AI assistant never signs.' },
+  { id: 'afs-enterprise-workflow', img: 'afs-enterprise-workflow', title: 'Account Fit Score', line: 'Setting up how an AI model scores accounts, inside an enterprise admin portal.' },
+  { id: 'zoominfo-schedule', img: 'zoominfo-schedule', title: 'Schedule', line: 'Meeting scheduling built into a sales product, so reps never leave it to book one.' },
+  { id: 'caresync', img: 'caresync', title: 'CareSync', line: 'What an outpatient clinician needs to see before the next patient walks in.' },
+  { id: 'riverside-general', img: 'riverside-general', title: 'Riverside General', line: 'Patients find a doctor, pick a slot and confirm. A working React prototype.' },
+  { id: 'renewly', img: 'renewly', title: 'Renewly', line: 'Finance teams track software renewals, approvals and savings.' },
+  { id: 'ai-workflow', img: 'ai-workflow', title: 'AI-assisted build workflow', line: 'How I take a brief to a deployed prototype, and where AI tools come in.' },
+  { id: 'illustration-systems', img: 'illustration-systems', title: 'Illustration', line: 'Vector portraits drawn by hand in Figma and Illustrator.' },
+] as const;
 
 /** Everything else, shown as a list with a hover preview. */
 export const moreIds = ['zoominfo-schedule', 'riverside-general', 'caresync', 'renewly', 'illustration-systems'] as const;

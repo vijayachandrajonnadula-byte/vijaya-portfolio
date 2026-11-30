@@ -11,6 +11,8 @@ const links = [
   { label: 'Contact', href: '/#contact', key: 'contact' },
 ];
 
+const RESUME = '/Vijaya_Chandra_Jonnadula.pdf';
+
 /**
  * A floating pill: mark, links, theme switch. It sits at the top on large screens and at the
  * bottom on phones (where it slides away while you scroll down). Its colours come from the theme.
@@ -53,7 +55,7 @@ export default function Header() {
     let down = false;
     let raf = 0;
     // With "reduce motion" on, the pill stays in place (no sliding bar while scrolling)
-    const apply = () => { raf = 0; setHidden(phone.matches && !isCalm() && (down || inFooter)); };
+    const apply = () => { raf = 0; setHidden(!isCalm() && (down || (phone.matches && inFooter))); };
     window.addEventListener('vj-calm', apply);
     const onScroll = () => {
       const y = window.scrollY;
@@ -112,6 +114,9 @@ export default function Header() {
             </Link>
           );
         })}
+        <a className="nav__link" href={RESUME} target="_blank" rel="noopener noreferrer" aria-label="Résumé (PDF, opens in a new tab)">
+          Résumé
+        </a>
         <span className="nav__sep nav__sep--tools" aria-hidden="true" />
         <PowerSwitch dark={dark} onToggle={origin => applyThemeWithWipe(dark ? 'light' : 'dark', origin)} />
       </nav>

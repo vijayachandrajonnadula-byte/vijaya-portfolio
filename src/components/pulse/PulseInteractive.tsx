@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { arrowKeys } from '../../lib/arrowKeys';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { Panel } from './PulseKit';
 import type { Slot } from '../../data/pulseImages';
@@ -27,10 +28,10 @@ export function TokenExplorer() {
 
   return (
     <div className="ix ix--dark">
-      <div className="ix__tabs" role="tablist" aria-label="Token groups">
+      <div className="ix__tabs" role="tablist" aria-label="Token groups" onKeyDown={arrowKeys}>
         <LayoutGroup id="tx-tabs">
           {tabs.map(t => (
-            <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'is-on' : undefined} onClick={() => setTab(t)}>
+            <button key={t} type="button" role="tab" aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className={tab === t ? 'is-on' : undefined} onClick={() => setTab(t)}>
               {tab === t && <motion.span layoutId="tx-pill" className="ix__pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
               <span>{t}</span>
             </button>
@@ -38,7 +39,7 @@ export function TokenExplorer() {
         </LayoutGroup>
       </div>
 
-      <div className="ix__stage ix__stage--tx" role="tabpanel">
+      <div className="ix__stage ix__stage--tx" role="tabpanel" aria-label={tab}>
         <AnimatePresence mode="wait">
           <motion.div key={tab} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
             {tab === 'Type' && (
@@ -112,7 +113,7 @@ export function TokenExplorer() {
                   <button type="button" className="tx-tab">Tab</button>
                   <button type="button" className="tx-btn" disabled>Disabled</button>
                 </div>
-                <p className="tx-pick">Focus uses :focus-visible, never plain :focus. Disabled controls are not focusable and sit at 38% opacity.</p>
+                <p className="tx-pick">Focus uses :focus-visible in place of plain :focus. Disabled controls are not focusable and sit at 38% opacity.</p>
               </div>
             )}
           </motion.div>
@@ -165,8 +166,8 @@ export function AtomicBuilder({ counts }: { counts: { atoms: number; molecules: 
     { name: 'Atoms', body: 'The smallest parts: icons, symbols, buttons, icon buttons.', n: counts.atoms },
     { name: 'Molecules', body: 'Parts that only make sense together: a field with its label, a tab, a chip.', n: counts.molecules },
     { name: 'Organisms', body: 'Whole working regions: the data grid with its header and rows.', n: counts.organisms },
-    { name: 'Templates', body: 'The page regions that repeat: shell, context bar, list header, tabs, body.', n: counts.templates },
-    { name: 'Screens', body: 'A real page, filled with real content.', n: 0 },
+    { name: 'Templates', body: 'Page regions that repeat, such as the shell, context bar, list header, tabs and body.', n: counts.templates },
+    { name: 'Screens', body: 'A list page filled with sample content.', n: 0 },
   ];
   const [lv, setLv] = useState(1);
   const [playing, setPlaying] = useState(false);
@@ -187,10 +188,10 @@ export function AtomicBuilder({ counts }: { counts: { atoms: number; molecules: 
   return (
     <div className="ix ab">
       <div className="ab__side">
-        <div role="radiogroup" aria-label="Level"><ol>
+        <div role="radiogroup" aria-label="Level" onKeyDown={arrowKeys}><ol>
           {levels.map((l, i) => (
             <li key={l.name}>
-              <button type="button" role="radio" aria-checked={lv === i + 1} className={lv >= i + 1 ? 'is-on' : undefined} onClick={() => { setPlaying(false); setLv(i + 1); }}>
+              <button type="button" role="radio" aria-checked={lv === i + 1} tabIndex={Math.max(1, lv) === i + 1 ? 0 : -1} className={lv >= i + 1 ? 'is-on' : undefined} onClick={() => { setPlaying(false); setLv(i + 1); }}>
                 <b>{String(i + 1).padStart(2, '0')}</b>
                 <span>{l.name}</span>
                 {l.n > 0 && <em>{l.n}</em>}
@@ -235,9 +236,9 @@ export function StorybookTry({ storybookUrl, galleryUrl }: { storybookUrl: strin
     <div className="pk-try">
       <h3>Start here: the Button playground</h3>
       <ol>
-        <li>Open the Button playground in the real Storybook (link below).</li>
-        <li>In the Controls panel, change variant, colour and size, and turn on disabled. The preview is the real component.</li>
-        <li>Compare each state with the Figma variant. Then open the DataGrid story to see the largest component.</li>
+        <li>Open the Button playground in Storybook using the link below.</li>
+        <li>In the Controls panel, change variant, colour and size, then turn on disabled. The preview is the component itself.</li>
+        <li>Each state was built from its Figma variant. Next, open the DataGrid story to see the largest component.</li>
       </ol>
       <div className="pk-try__links">
         <a className="btn-c" href={play} target="_blank" rel="noopener noreferrer">Button playground (Storybook)</a>
@@ -254,10 +255,10 @@ export function StorybookTry({ storybookUrl, galleryUrl }: { storybookUrl: strin
 const intents = [
   { cue: 'A coloured pill that says Approved', use: 'Status', not: 'A hand-coloured chip', note: 'The status of one record. A pill with text, or a dot with text.', demo: <span className="in-pill in-pill--green">Approved</span> },
   { cue: 'Count pills that filter a list', use: 'StatusFilterBar', not: 'A row of chips', note: 'Filtering a list by status, with a count on each.', demo: <span className="in-bar"><b>Total 19</b><i>5 Approved</i><i>3 Draft</i><i>3 Rejected</i></span> },
-  { cue: 'A tag or label on a record', use: 'Chip', not: 'Status', note: 'A tag is a label, not a state. It carries no workflow meaning.', demo: <span className="in-pill in-pill--line">Life sciences</span> },
+  { cue: 'A tag or label on a record', use: 'Chip', not: 'Status', note: 'A tag describes the record. It has no workflow meaning.', demo: <span className="in-pill in-pill--line">Life sciences</span> },
   { cue: 'A number or dot on an icon', use: 'Badge', not: 'A circle drawn on the page', note: 'Counts and dots that sit on an icon.', demo: <span className="in-badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17ZM10 21h4" /></svg><em>4</em></span> },
   { cue: 'A button with a chevron attached', use: 'ButtonGroup', not: 'A button plus an icon', note: 'A split button. Its menu is a DropdownMenu.', demo: <span className="in-split"><b>Create</b><i aria-hidden="true">▾</i></span> },
-  { cue: 'The AI action', use: 'Button color="ai"', not: 'A custom gradient', note: 'The AI action is the button’s own colour, so it is the same everywhere.', demo: <span className="in-ai">Ask AI</span> },
+  { cue: 'The AI action', use: 'Button color="ai"', not: 'A custom gradient', note: 'AI is one of the button’s own colours, so every AI action looks alike.', demo: <span className="in-ai">Ask AI</span> },
 ];
 
 export function IntentChooser() {
@@ -266,10 +267,10 @@ export function IntentChooser() {
   const cur = intents[i] ?? intents[0]!;
   return (
     <div className="ix in">
-      <div className="in__cues" role="radiogroup" aria-label="What is on the screen?">
+      <div className="in__cues" role="radiogroup" aria-label="What is on the screen?" onKeyDown={arrowKeys}>
         <p className="in__h">What is on the screen?</p>
         {intents.map((it, k) => (
-          <button key={it.cue} type="button" role="radio" aria-checked={i === k} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>{it.cue}</button>
+          <button key={it.cue} type="button" role="radio" aria-checked={i === k} tabIndex={i === k ? 0 : -1} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>{it.cue}</button>
         ))}
       </div>
       <div className="in__out" aria-live="polite">
@@ -392,9 +393,9 @@ export function AssistantCompare({ intents, templates }: { intents: number; temp
     <div className="ix ac">
       <div className="ac__head">
         <p className="ac__prompt"><span>Request</span> Build a list page with a status column</p>
-        <div className="pg__seg" role="radiogroup" aria-label="Which setup">
-          <button type="button" role="radio" aria-checked={!after} className={!after ? 'is-on' : undefined} onClick={() => setAfter(false)}>Before</button>
-          <button type="button" role="radio" aria-checked={after} className={after ? 'is-on' : undefined} onClick={() => setAfter(true)}>After</button>
+        <div className="pg__seg" role="radiogroup" aria-label="Which setup" onKeyDown={arrowKeys}>
+          <button type="button" role="radio" aria-checked={!after} tabIndex={!after ? 0 : -1} className={!after ? 'is-on' : undefined} onClick={() => setAfter(false)}>Before</button>
+          <button type="button" role="radio" aria-checked={after} tabIndex={after ? 0 : -1} className={after ? 'is-on' : undefined} onClick={() => setAfter(true)}>After</button>
         </div>
       </div>
       <AnimatePresence mode="wait">
@@ -409,7 +410,7 @@ export function AssistantCompare({ intents, templates }: { intents: number; temp
           </div>
         </motion.div>
       </AnimatePresence>
-      <p className="ac__note">Illustrative: it shows what each setup makes possible, not a recorded run.</p>
+      <p className="ac__note">This is an illustration of what each setup allows. It is not a recorded run.</p>
     </div>
   );
 }
@@ -424,17 +425,17 @@ export function ScreenShowcase({ screens }: { screens: { name: string; slot: Slo
   const cur = screens[i] ?? screens[0]!;
   return (
     <div className="ss">
-      <div className="ss__tabs" role="tablist" aria-label="Screens built from the system">
+      <div className="ss__tabs" role="tablist" aria-label="Screens built from the system" onKeyDown={arrowKeys}>
         <LayoutGroup id="ss-tabs">
           {screens.map((s, k) => (
-            <button key={s.name} type="button" role="tab" aria-selected={i === k} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>
+            <button key={s.name} type="button" role="tab" aria-selected={i === k} tabIndex={i === k ? 0 : -1} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)}>
               {i === k && <motion.span layoutId="ss-pill" className="ss__pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
               <span>{s.name}</span>
             </button>
           ))}
         </LayoutGroup>
       </div>
-      <div role="tabpanel">
+      <div role="tabpanel" aria-label={cur.name}>
         <AnimatePresence mode="wait">
           <motion.div key={cur.name} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE }}>
             <Panel slot={cur.slot} />
@@ -456,7 +457,7 @@ export function LayersDiagram({ layers }: { layers: { name: string; body: string
   const kind = (k: number) => (k === 0 || k === layers.length - 1 ? 'Control' : 'Knowledge');
   return (
     <div className="ix ld">
-      <div role="radiogroup" aria-label="Layers an assistant reads"><ol className="ld__stack">
+      <div role="radiogroup" aria-label="Layers an assistant reads" onKeyDown={arrowKeys}><ol className="ld__stack">
         {layers.map((l, k) => (
           <motion.li
             key={l.name}
@@ -465,7 +466,7 @@ export function LayersDiagram({ layers }: { layers: { name: string; body: string
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, ease: EASE, delay: k * 0.08 }}
           >
-            <button type="button" role="radio" aria-checked={i === k} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)} onMouseEnter={() => setI(k)} onFocus={() => setI(k)}>
+            <button type="button" role="radio" aria-checked={i === k} tabIndex={i === k ? 0 : -1} className={i === k ? 'is-on' : undefined} onClick={() => setI(k)} onMouseEnter={() => setI(k)} onFocus={() => setI(k)}>
               <b>{String(k + 1).padStart(2, '0')}</b>
               <span>{l.name}</span>
               <em>{kind(k)}</em>
@@ -481,7 +482,7 @@ export function LayersDiagram({ layers }: { layers: { name: string; body: string
             <p className="ld__body">{layers[i]?.body}</p>
           </motion.div>
         </AnimatePresence>
-        <p className="ld__note">Control layers say what must and must not happen. Knowledge layers say what exists.</p>
+        <p className="ld__note">Control layers set what is allowed and what is blocked. Knowledge layers describe what the library holds.</p>
       </div>
     </div>
   );
@@ -554,9 +555,9 @@ export function CodePanel() {
   return (
     <div className="ix cp">
       <div className="cp__bar">
-        <div className="pg__seg" role="tablist" aria-label="Code">
-          <button type="button" role="tab" aria-selected={tab === 'page'} className={tab === 'page' ? 'is-on' : undefined} onClick={() => setTab('page')}>A page</button>
-          <button type="button" role="tab" aria-selected={tab === 'rule'} className={tab === 'rule' ? 'is-on' : undefined} onClick={() => setTab('rule')}>The rule that guards it</button>
+        <div className="pg__seg" role="tablist" aria-label="Code" onKeyDown={arrowKeys}>
+          <button type="button" role="tab" aria-selected={tab === 'page'} tabIndex={tab === 'page' ? 0 : -1} className={tab === 'page' ? 'is-on' : undefined} onClick={() => setTab('page')}>A page</button>
+          <button type="button" role="tab" aria-selected={tab === 'rule'} tabIndex={tab === 'rule' ? 0 : -1} className={tab === 'rule' ? 'is-on' : undefined} onClick={() => setTab('rule')}>The rule that guards it</button>
         </div>
         <button type="button" className="cp__copy" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       </div>

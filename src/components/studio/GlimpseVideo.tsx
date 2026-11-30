@@ -80,7 +80,7 @@ export default function GlimpseVideo({ id, poster, label, className, ratio = '16
         ref={vid}
         className="gv__video"
         src={near && !failed ? `/videos/projects/${id}.webm` : undefined}
-        poster={poster}
+        poster={near ? poster : undefined}
         muted
         loop
         playsInline
